@@ -18,5 +18,8 @@ Treat is a toolkit that bridges a range of existing tools for text retrieval, in
 * How to [install Treat](https://github.com/louismullie/treat/wiki/Installing-Treat).
 * How to [use Treat](https://github.com/louismullie/treat/wiki/Using-Treat).
 * How to [extend Treat](https://github.com/louismullie/treat/wiki/Extending-Treat).
+* How to [contribute to the project](https://github.com/louismullie/treat/wiki/Contributing-to-Treat)
+
+**License**
 
 This software is released under the [GPL License](https://github.com/louismullie/treat/wiki/License-Information) and includes software released under the GPL, Ruby, Apache 2.0, MIT and Creative Commons Attribution-ShareAlike Unported 3.0 licenses.
