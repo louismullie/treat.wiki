@@ -11,8 +11,8 @@ NAT has several gem dependencies, and will try to install all of them by default
 
 On Mac OS X, it is easier to use MacPorts to install the last three libraries, since they each have several dependencies:
 
-`port install ocropus`
-`port install gocr`
+`port install ocropus`,
+`port install gocr`,
 `port install poppler`
 
 Finally, the JAR files for the Stanford must be available under the /bin/ directory of the gem, under the names stanford_parser/, stanford_tagger/ and stanford_corenlp, respectively.
@@ -21,8 +21,6 @@ Finally, the JAR files for the Stanford must be available under the /bin/ direct
 * The [Stanford POS Tagger](http://nlp.stanford.edu/software/tagger.shtml#Download)
 * The [Stanford CoreNLP](http://nlp.stanford.edu/software/corenlp.shtml#Download)
 
-Alternatively, you may specify a directory in which to look for these libraries at runtime:
+Alternatively, you may specify a directory in which to look for these libraries at runtime, for example:
 
-`require Treat
-
-Treat.bin = '/usr/local/bin/'`
+`Treat.bin = '/usr/local/bin/'`
