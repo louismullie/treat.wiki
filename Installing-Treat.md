@@ -2,7 +2,7 @@ To install Treat, you need to [install Ruby](http://www.ruby-lang.org/en/downloa
 
 `(sudo) gem install nat`
 
-NAT has several gem dependencies, and will try to install all of them by default. Additionally, some parts of the library require external programs in the form of executable files. You must install these manually and make available in your path:
+NAT has several gem dependencies, and will try to install all of them by default. Additionally, some parts of the library require external programs in the form of executable files. You must install these manually and make them available in your path:
 
 * The [Enju Parser](http://www-tsujii.is.s.u-tokyo.ac.jp/downloads/downloads.cgi)
 * The [Google Ocropus OCR Engine](http://code.google.com/p/ocropus/downloads/list)
