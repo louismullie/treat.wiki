@@ -1,8 +1,8 @@
-# Step 1: Including Treat
+## Step 1: Including Treat
 
 `require 'treat'`
 
-# Step 2: Configuring Language Options
+## Step 2: Configuring Language Options
 
 A number of options related to how Treat handles languages should be set. If you are only working on English texts, you can skip right to section 3. Otherwise, you may want to set the following options:
 
