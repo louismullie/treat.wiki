@@ -20,7 +20,8 @@ Treat is composed of:
 
 ## Proxies: Creation of Entities
 
-`text = 'The lazy brown dog jumped the fence.'
+`text = 'The lazy brown dog jumped the fence.'`
+
 text.parse.print_tree`
 
 Here, it could look that the function #parse is defined on the String class but it is not. Instead, the String class includes a proxy that catches method that are defined somewhere within Treat. The proxy detects which entity type the string represents (whether it is a text, sentence, token, etc.) and builds such an entity with the content of the string. The method calls is then truly passed to the entity.
