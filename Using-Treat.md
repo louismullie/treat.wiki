@@ -32,6 +32,7 @@ To provide the cleanest syntax possible, Treat provides a "DSL" for the reading 
 ## The basic structure of Treat
 
 Treat is composed of:
+
 * A tree model to represent textual and linguistic entities, from a single word to a collection of texts. These are the classes in the NAT::Entities module. All entities extend the NAT::Tree::Node class, an “abstract” tree node structure.
 * A bunch of classes each dedicated to performing a specific operation, which contain either pure Ruby code, an interface to a C or JAVA code, an adapter for a Ruby gem, or a wrapper for an executable file.
 ** Detectors find out the meta-characteristics of an entity (language, encoding, format). 
