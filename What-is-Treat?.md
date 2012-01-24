@@ -15,6 +15,7 @@ Treat is a toolkit that bridges a range of existing tools for text retrieval, in
 * Linguistic resources, including full ISO639 support and tag alignments and descriptions for the Claws C5, Brown and Penn tag sets
 
 **Resources**
+
 * How to [install Treat](https://github.com/louismullie/treat/wiki/Installing-Treat).
 * How to [test that Treat is working](https://github.com/louismullie/treat/wiki/Testing-Treat).
 * How to [use Treat](https://github.com/louismullie/treat/wiki/Using-Treat).
