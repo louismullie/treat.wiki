@@ -40,6 +40,7 @@ The delegator selects the appropriate class for the requested algorithm and send
 Each class that defines an algorithm is in fact a visitor, which is accepted by the delegator. There are different types of visitors; each performs a different type of action.
 
 * **Computers** compute some value about an entity and do not store it in the entity. These include Formatters.
+
 `entity = 'a phrase'`
 
 `puts entity.serialize     # This is not stored in entity.`
