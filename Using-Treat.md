@@ -32,10 +32,26 @@ To provide the cleanest syntax possible, Treat provides a "DSL" for the reading 
 
 ## Jumping Right In
 
-Let's load in a plain text file, and split it into sections, sentences and tokens:
+### But before starting...
 
-    include 'treat'
+Make sure you have the following lines at the top of your code:
+
+    require 'treat'
     Treat.edulcorate
-    d = Document 'test.txt'
-    d.chunk.segment.tokenize
-    d.print_tree }}}
+
+### Loading text from a document
+
+You can create a document simply by running `doc = Document 'filename.txt'`. Note that, with all libraries installed, you can read TXT, HTML, XML, PDF, PNG, JPG and GIF files, simply by supplying the name of the file to the Document.
+
+### Loading a collection of texts
+
+Most tasks in information extraction and NLP involve working with collections of texts rather than individual text. Loading a collection of texts is done by running as `coll = Collection 'folder'`. Folder will be searched recursively for supported file types, and text will be extracted from each file.
+
+### Serializing an entity
+
+Any entity (for example, a document or a collection) can be serialized by calling `coll.serialize`. You are responsible for saving the file. The default serialization format is YAML. An XML serializer is also available, and can be accessed by calling `coll.serialize(:xml)`.
+
+### Loading serialized entities
+
+Once you have serialized an entity, you can revive it by creating a new entity with a serialized file:
+`coll = Collection 'serialized.xml'`
