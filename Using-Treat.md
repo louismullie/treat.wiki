@@ -30,9 +30,9 @@ To provide the cleanest syntax possible, Treat provides a "DSL" for the reading 
 > `word = Treat::Entities::Word 'grizzly'`.
 > In the rest of this document, we are assuming you have turned syntactic sugar on. If you choose not to, simply prefix the name of entities by `Treat::Entities::`, as above.
 
-## Jumping Right In
+## Input-Output
 
-### But before starting...
+### Before starting...
 
 Make sure you have the following lines at the top of your code:
 
