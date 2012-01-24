@@ -20,7 +20,7 @@ Treat is composed of:
 
 ## Proxies: Creation of Entities
 
-`text = 'The lazy brown dog jumped the fence.'`
+`text = 'The lazy brown dog jumped the fence.'
 
 text.parse.print_tree`
 
