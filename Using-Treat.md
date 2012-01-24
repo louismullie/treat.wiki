@@ -89,3 +89,4 @@ This yields each descendent of the entity that has one of the supplied types (re
 
 ### Magic methods
 
+## Full list of algorithms
