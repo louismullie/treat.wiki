@@ -1,8 +1,8 @@
-To install NAT, you need to install Ruby [http://www.ruby-lang.org/en/downloads/] and run the following command in the terminal (where sudo is optional, depending on your configuration):
+To install NAT, you need to [install Ruby](http://www.ruby-lang.org/en/downloads/) and run the following command in the terminal (where sudo is optional, depending on your configuration):
 
 `(sudo) gem install nat`
 
-NAT has several gem dependencies, and will try to install all of them by default. Additionally, some algorithms require external libraries in the form of executable files, which you must install manually and make available in your path:
+NAT has several gem dependencies, and will try to install all of them by default. Additionally, some parts of the library require external programs in the form of executable files. You must install these manually and make available in your path:
 
 * The [Enju Parser](http://www-tsujii.is.s.u-tokyo.ac.jp/downloads/downloads.cgi)
 * The [Google Ocropus OCR Engine](http://code.google.com/p/ocropus/downloads/list)
@@ -15,8 +15,14 @@ On Mac OS X, it is easier to use MacPorts to install the last three libraries, s
 `port install gocr`
 `port install poppler`
 
-Finally, the JAR files for the Stanford must be available under the /bin/ directory of the gem. 
+Finally, the JAR files for the Stanford must be available under the /bin/ directory of the gem, under the names stanford_parser/, stanford_tagger/ and stanford_corenlp, respectively.
 
 * The [Stanford Parser](http://nlp.stanford.edu/software/lex-parser.shtml#Download)
 * The [Stanford POS Tagger](http://nlp.stanford.edu/software/tagger.shtml#Download)
 * The [Stanford CoreNLP](http://nlp.stanford.edu/software/corenlp.shtml#Download)
+
+Alternatively, you may specify a directory in which to look for these libraries at runtime:
+
+`require Treat
+
+Treat.bin = '/usr/local/bin/'
