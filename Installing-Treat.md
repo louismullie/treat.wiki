@@ -1,4 +1,4 @@
-To install NAT, you need to [install Ruby](http://www.ruby-lang.org/en/downloads/) and run the following command in the terminal (where sudo is optional, depending on your configuration):
+To install Treat, you need to [install Ruby](http://www.ruby-lang.org/en/downloads/) and run the following command in the terminal (where sudo is optional, depending on your configuration):
 
 `(sudo) gem install nat`
 
