@@ -77,11 +77,13 @@ Once you have serialized an entity, you can revive it by creating a new entity w
 
 Entities accept messages in the following standard format:
 
-`entity.message([:delegate[, option1: value], [option2: value])`
+    entity.message([:delegate[, option1: value [, option2: value]]])
+    # or...
+    entity.message([:delegate[, :option1 => value [, :option2 => value]]])
 
-Where both the delegate and the options 
+Where both the delegate name and the options are facultative.
 
-### Basic iteration of entities
+### Basic selection and iteration of entities
 
 This attempts to find the entity with the given ID in the children of the entity:
 
@@ -93,7 +95,7 @@ This yields each first-level child of the entity (non-recursive):
 
 This yields each descendent of the entity that has one of the supplied types (recursive):
 
-`each_entity(:type1, :type2, ...)`	
+`entity.each_entity(:type1, :type2, ...) { |child| ... } `	
 
 ### Magic methods
 
