@@ -42,17 +42,16 @@ Each class that defines an algorithm is in fact a visitor, which is accepted by 
 * **Computers** compute some value about an entity and do not store it in the entity. These include Formatters.
 
 `entity = 'a phrase'`
-
 `puts entity.serialize     # This is not stored in entity.`
 
 * **Annotators** are Computers that compute some value about an entity and attach the result to the entity. These are the Detectors, Inflectors, Extractors and Lexicalizers. 
 
-`entity = 'a phrase'
+`entity = 'champion'
 entity.tag 		        # This is now stored.
 puts entity.tag 		# It will not be computed again.`
 
 The next time entity.tag is called on that instance, the value that has already been computed will be returned and no algorithm will be called.
 
-* **Transformers** transform an entity tree by adding or removing children. These are represented by the Processors. They modify the entity on which they are called and return #self so that method calls may be chained.
+* **Transformers** transform an entity tree by adding or removing children. These are represented by the Processors. They modify the entity on which they are called and return the modified entity, so that method calls may be chained.
 
 `"A super small text\n By E.A.P. Hello world!".chunk.segment.tokenize`
