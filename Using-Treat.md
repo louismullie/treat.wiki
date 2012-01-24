@@ -31,3 +31,11 @@ To provide the cleanest syntax possible, Treat provides a "DSL" for the reading 
 > In the rest of this document, we are assuming you have turned syntactic sugar on. If you choose not to, simply prefix the name of entities by `Treat::Entities::`, as above.
 
 ## Jumping Right In
+
+Let's load in a plain text file, and split it into sections, sentences and tokens:
+
+`include 'treat'`
+`Treat.edulcorate`
+`d = Document 'test.txt'`
+`d.chunk.segment.tokenize`
+`d.print_tree`
