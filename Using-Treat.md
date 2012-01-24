@@ -33,12 +33,11 @@ To provide the cleanest syntax possible, Treat provides a "DSL" for the reading 
 
 Treat is composed of:
 
-* A tree model to represent textual and linguistic entities, from a single word to a collection of texts. These are the classes in the NAT::Entities module. All entities extend the NAT::Tree::Node class, an “abstract” tree node structure.
-* A bunch of classes each dedicated to performing a specific operation, which contain either pure Ruby code, an interface to a C or JAVA code, an adapter for a Ruby gem, or a wrapper for an executable file.
-    - Detectors find out the meta-characteristics of an entity (language, encoding, format). 
-    - Processors perform the building of tree of entities representing texts.
-    - Lexicalizers give lexical information about words (lexicons, taggers).
-    - Extractors extract semantic information about an entity (topic, date, time).
-    - Inflectors allow to retrieve the different inflections of a word (declensions, conjugations, stem, lemma).
-    - Formatters handle the conversion of entities to formats suitable for visualization (directed graphs, ASCII tree representation, standoff format, plain text format) as well as the conversion to and from serializable formats (choice of YAML or XML).
-
+* A tree model to represent textual and linguistic entities, from a single word to a collection of texts. These are the classes in the Treat::Entities module. All entities extend the Treat::Tree::Node class, an “abstract” tree node structure.
+* Six general categories of algorithms performing similar functions, clustered into groups of algorithms performing identical functions.
+    - Detectors find out the meta-characteristics of an entity (language, encoding, format detection). 
+    - Processors perform the building of tree of entities representing texts (chunking, segmenting, tokenizing, parsing).
+    - Lexicalizers give lexical information about words (synsets, tag, word category).
+    - Extractors extract semantic information about an entity (topic, date, time, named entity).
+    - Inflectors allow to retrieve the different inflections of a word (declensors, conjugators, stemmers, lemmatizers).
+    - Formatters handle the conversion of entities to and from different formats (readers, serializers, unserializers, visualizers).
