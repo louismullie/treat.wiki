@@ -1,0 +1,1 @@
+If you now about a ruby gem, C or JAVA program, etc. that would be nice to include in the library, or if you have built your own class that would be useful for inclusion, please let me know! Additionally, check the TODO file for ideas of programs/gems that could be added to the library.
