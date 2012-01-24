@@ -20,6 +20,7 @@ Treat is a toolkit that bridges a range of existing tools for text retrieval, in
 * How to [use Treat](https://github.com/louismullie/treat/wiki/Using-Treat)
 * How to [extend Treat](https://github.com/louismullie/treat/wiki/Extending-Treat)
 * How to [contribute to the project](https://github.com/louismullie/treat/wiki/Contributing-to-Treat)
+* Further resources (journal publications) - see the list of [papers](https://github.com/louismullie/treat/wiki/Papers).
 
 **License**
 
