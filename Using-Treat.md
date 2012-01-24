@@ -34,8 +34,8 @@ To provide the cleanest syntax possible, Treat provides a "DSL" for the reading 
 
 Let's load in a plain text file, and split it into sections, sentences and tokens:
 
-{{{ include 'treat'
-Treat.edulcorate
-d = Document 'test.txt'
-d.chunk.segment.tokenize
-d.print_tree }}}
+    include 'treat'
+    Treat.edulcorate
+    d = Document 'test.txt'
+    d.chunk.segment.tokenize
+    d.print_tree }}}
