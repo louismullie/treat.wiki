@@ -30,7 +30,7 @@ To provide the cleanest syntax possible, Treat provides a "DSL" for the reading 
 > `word = Treat::Entities::Word 'grizzly'`.
 > In the rest of this document, we are assuming you have turned syntactic sugar on. If you choose not to, simply prefix the name of entities by `Treat::Entities::`, as above.
 
-## Input-Output
+## Input/Output
 
 ### Before starting...
 
@@ -70,3 +70,22 @@ You are responsible for saving the file. The default serialization format is YAM
 Once you have serialized an entity, you can revive it by creating a new entity with a serialized file:
 
 `coll = Collection 'serialized.xml'`
+
+## Looking into entities
+
+### Basic iteration of entities
+
+This attempts to find the entity with the given ID in the children of the entity:
+
+`entity.find(id)`	
+
+This yields each first-level child of the entity (non-recursive):
+
+`entity.each { |child| ... }`	
+
+This yields each descendent of the entity that has one of the supplied types (recursive):
+
+`each_entity(:type1, :type2, ...)`	
+
+### Magic methods
+
