@@ -28,27 +28,30 @@ Here, it could look that the function #parse is defined on the String class but 
 
 ## Delegators: Selecting an Algorithm
 
-`When the entity receives the call from the proxy, the call is caught by a delegator, which selects one out of many possible algorithms available to perform that operation. The default algorithm is used when an operation is called without any arguments. A specific algorithm can be chosen by passing to the method an identifier representing the name of the algorithm in not_camel_case form. For example, 
+When the entity receives the call from the proxy, the call is caught by a delegator, which selects one out of many possible algorithms available to perform that operation. The default algorithm is used when an operation is called without any arguments. If the algorithm is language-specific, the default algorithm for the language of the entity will be used. A specific algorithm can also be explicitly chosen by passing to the method an identifier representing the name of the algorithm as a lowercase identifier. For example, 
 
-`w = Word 'fence'`
-`puts w.tag(:brill)`
-`puts w.parse(:stanford)`
+`'fence'.tag(:brill)`
+`'A super short sentence.'.parse(:stanford)`
 
-The delegator selects the appropriate class for the requested algorithm and sends the method call to that class. In this case, the method call is sent, respectively, to the method #self.parse defined in Processors::Taggers:Brill, Processors::Parsers::Stanford.
+The delegator selects the appropriate class for the requested algorithm and sends the method call to that class. In this case, the method call is sent, respectively, to the classes Processors::Taggers:Brill and Processors::Parsers::Stanford.
 
 ## Delegators: Visitors and Types of Algorithms
 
-Each class that defines an algorithm is in fact a visitor, which is accepted by the delegator. There are different types of visitors; each returns a different kinds of variable:
+Each class that defines an algorithm is in fact a visitor, which is accepted by the delegator. There are different types of visitors; each performs a different type of action.
 
-* **Computers** compute some value about one entity and do not store it in the entity (Formatters). They visit only one entity and return the value of the operation on that entity.
-`entity = 'a phrase'
-puts entity.serialize # This is not stored in entity.`
-* **Annotators** are Computers that compute some value about one or more entities and attach the value (stores it in) the entity (Detectors, Inflectors, Extractors, Lexicalizers). They visit one or more entities and return the self of the entity on which they have been called.
+* **Computers** compute some value about an entity and do not store it in the entity. These include Formatters.
+`entity = 'a phrase'`
+
+`puts entity.serialize     # This is not stored in entity.`
+
+* **Annotators** are Computers that compute some value about an entity and attach the result to the entity. These are the Detectors, Inflectors, Extractors and Lexicalizers. 
+
 `entity = 'a phrase'
 entity.tag 		        # This is now stored.
 puts entity.tag 		# It will not be computed again.`
+
 The next time entity.tag is called on that instance, the value that has already been computed will be returned and no algorithm will be called.
 
-* **Transformers** transform an entity tree by adding or removing children. They modify the entity on which they are called and return #self so that method calls may be chained.
+* **Transformers** transform an entity tree by adding or removing children. These are represented by the Processors. They modify the entity on which they are called and return #self so that method calls may be chained.
 
-`'A super small text\n By EAP. Hello world!'.segment.tokenize`
+`"A super small text\n By E.A.P. Hello world!".chunk.segment.tokenize`
