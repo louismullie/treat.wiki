@@ -4,7 +4,7 @@ Treat is a toolkit that bridges a range of existing tools for text retrieval, in
 
 * Language, encoding and format detection
 * Text extractors for PDF, XML, HTML, and images files
-* Text chunkers, sentence segmenters, tokenizers, and parsers
+* Text chunkers, sentence segmenters, tokenizers, and parsers (Stanford and Enju)
 * Word inflectors, including stemmers, lemmatizers, conjugators, declensors, and number inflection
 * Lexical resources (WordNet interface, POS taggers)
 * Date, time, topic and named entity extraction
