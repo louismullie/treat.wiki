@@ -11,7 +11,7 @@ Treat is a toolkit that bridges a range of existing tools for text retrieval, in
 * Simple text statistics (more to come)
 * Serialization of annotated entities to YAML or XML format
 * Visualization in friendly ASCII, directed graph (DOT) and tag-bracketed formats
-* Linguistic resources, including full ISO-639-1 and ISO-639-2 support and tag alignments for the Claws C5, Brown and Penn tag sets
+* Linguistic resources, including full ISO-639-1 and ISO-639-2 support, tag alignments and descriptions
 
 **Resources**
 
