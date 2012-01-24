@@ -18,6 +18,9 @@ The variable Treat.bin holds the path in which the toolkit will look to find the
 
 ### Configuring syntactic sugar
 
+* Turn on syntactic sugar: `Treat.edulcorate`
+* Turn off syntactic sugar: `Treat.unedulcorate`
+
 To provide the cleanest syntax possible, Treat provides a "DSL" for the reading of texts and the creation of entities. This syntax makes entities defined by Treat available under the global namespace. Concretely, this allows you to use the syntax:
 
 `word = Word 'grizzly'`
@@ -25,8 +28,5 @@ To provide the cleanest syntax possible, Treat provides a "DSL" for the reading 
 Instead of:
 
 `word = Treat::Entities::Word 'grizzly'`
-
-* Turn on syntactic sugar: `Treat.edulcorate`
-* Turn off syntactic sugar: `Treat.unedulcorate`
 
 In the rest of this document, we are assuming you have turned . If you choose not to, simply prefix the name of entities by `Treat::Entities::`, as above.
