@@ -20,9 +20,9 @@ Treat is composed of:
 
 ## Proxies: Creation of Entities
 
-`text = 'The lazy brown dog jumped the fence.'
+`text = 'The lazy brown dog jumped the fence.'`
 
-text.parse.print_tree`
+`text.parse.print_tree`
 
 Here, it could look that the function #parse is defined on the String class but it is not. Instead, the String class includes a proxy that catches method that are defined somewhere within Treat. The proxy detects which entity type the string represents (whether it is a text, sentence, token, etc.) and builds such an entity with the content of the string. The method calls is then truly passed to the entity.
 
@@ -30,12 +30,11 @@ Here, it could look that the function #parse is defined on the String class but 
 
 `When the entity receives the call from the proxy, the call is caught by a delegator, which selects one out of many possible algorithms available to perform that operation. The default algorithm is used when an operation is called without any arguments. A specific algorithm can be chosen by passing to the method an identifier representing the name of the algorithm in not_camel_case form. For example, 
 
-`text = 'The lazy brown dog jumped the fence.'
-	text.parse(:enju).print_tree
-	text.parse(:stanford).print_tree
-	text.parse(:link).print_tree`
+`w = Word 'fence'`
+`puts w.tag(:brill)`
+`puts w.parse(:stanford)`
 
-The delegator selects the appropriate class for the requested algorithm and sends the method call to that class. In this case, the method call is sent, respectively, to the method #self.parse defined in Processors::Parsers::Enju, Processors::Parsers::Stanford and Processors::Parsers::Link.
+The delegator selects the appropriate class for the requested algorithm and sends the method call to that class. In this case, the method call is sent, respectively, to the method #self.parse defined in Processors::Taggers:Brill, Processors::Parsers::Stanford.
 
 ## Delegators: Visitors and Types of Algorithms
 
