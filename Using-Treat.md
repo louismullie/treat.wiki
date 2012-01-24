@@ -73,6 +73,14 @@ Once you have serialized an entity, you can revive it by creating a new entity w
 
 ## Looking into entities
 
+### Sending messages to entities
+
+Entities accept messages in the following standard format:
+
+`entity.message([:delegate[, option1: value], [option2: value])`
+
+Where both the delegate and the options 
+
 ### Basic iteration of entities
 
 This attempts to find the entity with the given ID in the children of the entity:
