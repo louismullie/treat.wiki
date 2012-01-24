@@ -10,9 +10,10 @@ NAT has several gem dependencies, and will try to install all of them by default
 * The pdftotext command-line utility which comes with the [Poppler text utilities](http://poppler.freedesktop.org/)
 
 On Mac OS X, it is easier to use MacPorts to install the last three libraries, since they each have several dependencies:
-`port install ocropus
-port install gocr
-port install poppler`
+
+`port install ocropus`
+`port install gocr`
+`port install poppler`
 
 Finally, the JAR files for the Stanford must be available under the /bin/ directory of the gem. 
 
