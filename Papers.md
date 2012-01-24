@@ -1,0 +1,17 @@
+These papers describe some of the algorithms/external libraries that are implemented/used in Treat:
+
+* Enju parser: Takuya Matsuzaki, Yusuke Miyao, and Jun'ichi Tsujii. 2007. Efficient HPSG Parsing with Supertagging and CFG-filtering. In Proceedings of IJCAI 2007.
+
+* Stanford parser: Dan Klein and Christopher D. Manning. 2003. Accurate Unlexicalized Parsing. Proceedings of the 41st Meeting of the Association for Computational Linguistics, pp. 423-430.
+
+* Punkt segmenter: Kiss, Tibor and Strunk, 2006. Unsupervised Multilingual Sentence Boundary Detection. Computational Linguistics 32: 485-525.
+
+* Wordnet lexicon: George A. Miller (1995). WordNet: A Lexical Database for English. Communications of the ACM Vol. 38, No. 11: 39-41.
+
+* Brill tagger: Eric Brill. 1992. A simple rule-based part of speech tagger. In Proceedings of the third conference on Applied natural language processing (ANLC '92). Association for Computational Linguistics, Stroudsburg, PA, USA, pp 152-155. 
+
+* Latent Dirichlet allocation Blei, David M., Ng, Andrew Y., and Jordan, Michael I. 2003. Latent dirichlet allocation. Journal of Machine Learning Research. 3 (Mar. 2003), pp 993-1022.
+
+* Porter stemmer: Porter, 1980. An algorithm for suffix stripping, Program, Vol. 14, no. 3, pp 130-137.
+
+ 
