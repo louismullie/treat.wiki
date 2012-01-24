@@ -5,9 +5,9 @@ To install NAT, you need to install Ruby [http://www.ruby-lang.org/en/downloads/
 NAT has several gem dependencies, and will try to install all of them by default. Additionally, some algorithms require external libraries in the form of executable files, which you must install manually and make available in your path:
 
 * The [Enju Parser](http://www-tsujii.is.s.u-tokyo.ac.jp/downloads/downloads.cgi)
-* The Google Ocropus OCR Engine [http://code.google.com/p/ocropus/downloads/list]
-* The GNU OCR Engine [http://jocr.sourceforge.net/]
-* The pdftotext command-line utility which is bundled with the Poppler text utilities [http://poppler.freedesktop.org/]
+* The [Google Ocropus OCR Engine](http://code.google.com/p/ocropus/downloads/list)
+* The [GNU OCR Engine](http://jocr.sourceforge.net/)
+* The pdftotext command-line utility which comes with the [Poppler text utilities](http://poppler.freedesktop.org/)
 
 On Mac OS X, it is easier to use MacPorts to install the last three libraries, since they each have several dependencies:
 `port install ocropus
