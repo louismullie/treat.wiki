@@ -43,7 +43,7 @@ Make sure you have the following lines at the top of your code:
 
 You can create a document simply by running:
 
-`doc = Document 'filename.txt'`. 
+`doc = Document 'filename.txt'`
 
 Note that, with all libraries installed, you can read TXT, HTML, XML, PDF, PNG, JPG and GIF files, simply by supplying the name of the file to the document.
 
@@ -51,7 +51,7 @@ Note that, with all libraries installed, you can read TXT, HTML, XML, PDF, PNG, 
 
 Loading a collection of texts is done by running:
 
-`coll = Collection 'folder'`. 
+`coll = Collection 'folder'`
 
 The folder will be searched recursively for supported file types, and text will be extracted from each file.
 
@@ -63,7 +63,7 @@ Any entity (for example, a document or a collection, but also a sentence or a wo
 
 You are responsible for saving the file. The default serialization format is YAML. An XML serializer is also available, and can be accessed by calling:
 
-`entity.serialize(:xml)`.
+`entity.serialize(:xml)`
 
 ### Loading serialized entities
 
