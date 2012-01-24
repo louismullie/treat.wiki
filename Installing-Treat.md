@@ -25,4 +25,4 @@ Alternatively, you may specify a directory in which to look for these libraries 
 
 `require Treat
 
-Treat.bin = '/usr/local/bin/'
+Treat.bin = '/usr/local/bin/'`
