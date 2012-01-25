@@ -10,7 +10,7 @@ Treat is composed of:
     - A **Sentence** represents just that.
     - A **Constituent** can be a Phrase or a Clause and represents a syntactical unit.
     - A **Token** can be a Word, a Number, a Punctuation or a Symbol (non-punctuation, non-alphanumeric characters).
-* Six general categories of algorithms performing similar functions, clustered into groups of algorithms performing identical functions.
+* Six general categories of algorithms performing similar functions each contain several groups of algorithms performing identical functions.
     - **Detectors** find out the meta-characteristics of an entity (language, encoding, format detection). 
     - **Processors** perform the building of tree of entities representing texts (chunking, segmenting, tokenizing, parsing).
     - **Lexicalizers** give lexical information about words (synsets, tag, word category).
