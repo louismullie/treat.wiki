@@ -16,5 +16,7 @@ These papers describe some of the algorithms/external libraries that are impleme
 
 * **Google Ocropus Engine:** Breuel, Thomas M. The Ocropus Open Source OCR System. DFKI and U. Kaiserslautern, Germany.
 
-* **UEA stemmer** Jenkins, Marie-Claire and Smith, Dan. Conservative stemming for search and indexing, 2005. http://www.uea.ac.uk/polopoly_fs/1.85493!stemmer25feb.pdf
+* **UEA stemmer:** Jenkins, Marie-Claire and Smith, Dan. Conservative stemming for search and indexing, 2005. [Available online](http://www.uea.ac.uk/polopoly_fs/1.85493!stemmer25feb.pdf).
+
+* **Tactful tokenizer:** Dan Gillick. 2009. Sentence Boundary Detection and the Problem with the U.S. University of California, Berkeley. [Available online](http://dgillick.com/resource/sbd_naacl_2009.pdf).
  
