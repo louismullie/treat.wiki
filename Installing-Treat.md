@@ -11,9 +11,9 @@ Treat has several gem dependencies, and will try to install all of them by defau
 
 On Mac OS X, it is easier to use MacPorts to install the last three libraries, since they each have several dependencies:
 
-`port install ocropus`,
-`port install gocr`,
-`port install poppler`
+    port install ocropus
+    port install gocr
+    port install poppler
 
 Finally, the JAR files for the Stanford NLP utilities must be available under their respective folders in the /bin/ directory of the gem.
 
