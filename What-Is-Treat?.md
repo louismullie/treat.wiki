@@ -15,7 +15,7 @@ Treat is a toolkit that bridges a range of existing tools for text retrieval, in
 
 **Resources**
 
-* Read the [latest documentation]()
+* Read the [latest documentation](http://rubydoc.info/github/louismullie/treat/master/frames)
 * Learn how to [install Treat](https://github.com/louismullie/treat/wiki/Installing-Treat)
 * Learn how to [use Treat](https://github.com/louismullie/treat/wiki/Using-Treat)
 * Learn how to [extend Treat](https://github.com/louismullie/treat/wiki/Extending-Treat)
