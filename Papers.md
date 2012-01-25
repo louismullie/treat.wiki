@@ -14,4 +14,5 @@ These papers describe some of the algorithms/external libraries that are impleme
 
 * **Porter stemmer:** Porter, 1980. An algorithm for suffix stripping, Program, Vol. 14, no. 3, pp 130-137.
 
+* **Google Ocropus Engine:** Breuel, Thomas M. The Ocropus Open Source OCR System. DFKI and U. Kaiserslautern, Germany.
  
