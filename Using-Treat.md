@@ -46,10 +46,13 @@ In the rest of this document, we are assuming you have turned syntactic sugar on
 
 ### Before starting...
 
-Make sure you have the following lines at the top of your code:
-
+Make sure you have at least the following lines at the top of your code:
+    # (optional) set encoding here
     require 'treat'
     Treat.edulcorate
+    # (optional) Treat.default_language = :eng, :ger, :fra, etc.
+    # (optional) Treat.detect_language = true
+    # (optional) Treat.language_detection_level = :word, :sentence, :document, etc.
 
 ### Loading text from a document
 
