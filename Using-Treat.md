@@ -26,10 +26,10 @@ If you are not using the Stanford files, you do not need to worry about this. Th
 
 ### Configuring syntactic sugar
 
-To provide the cleanest syntax possible, Treat provides a "DSL" for the reading of texts and the creation of entities. This syntax makes entities defined by Treat available under the global namespace. 
+To provide the cleanest syntax possible, Treat provides a DSL for the reading of texts and the creation of entities. This syntax makes entities defined by Treat available under the global namespace. 
 
-* Turn on syntactic sugar: `Treat.edulcorate`
-* Turn off syntactic sugar (default): `Treat.unedulcorate`
+* Turn on syntactic sugar: `Treat.sweeten`
+* Turn off syntactic sugar (default): `Treat.unsweeten`
 
 
 > Note: Turning on syntactic sugar allows you to use the syntax `word = Word 'grizzly'`, instead of `word = Treat::Entities::Word 'grizzly'`. In the rest of this document, we are assuming you have turned syntactic sugar on. If you choose not to, simply prefix the name of entities by `Treat::Entities::`, as above.
