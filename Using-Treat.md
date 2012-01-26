@@ -61,7 +61,7 @@ You may also want to put a couple of texts to try stuff on in the same folder as
 
 You can create a document simply by running:
 
-   doc = Document 'filename.txt'
+    doc = Document 'filename.txt'
 
 Supported filetypes are .txt, .pdf, .html, .doc, .odt, .abw, .png, .jpg and .gif. Treat will automatically try to extract the text from the file you supply to it based on its format.
 
