@@ -20,7 +20,9 @@ Treat handles languages based on a few user-set options. If you are only working
 
 ### Configuring the path to the Stanford JAR files
 
-The variable Treat.bin holds the path in which the toolkit will look to find the stanford JAR files (see [installation procedure](https://github.com/louismullie/treat/wiki/Installing-Treat) for more details). The default value is the path of the /bin/ folder in the gem's directory. If you are not using the Stanford files, you do not need to worry about this.
+If you are not using the Stanford files, you do not need to worry about this. The variable Treat.bin holds the path in which the toolkit will look to find the stanford JAR files (see [installation procedure](https://github.com/louismullie/treat/wiki/Installing-Treat) for more details). The default value is the path of the /bin folder in the gem's directory. You can change this by setting (e.g.):
+
+    Treat.bin = '/usr/local/bin'
 
 ### Configuring syntactic sugar
 
