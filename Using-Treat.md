@@ -32,7 +32,15 @@ To provide the cleanest syntax possible, Treat provides a DSL for the reading of
 * Turn off syntactic sugar (default): `Treat.unsweeten`
 
 
-> Note: Turning on syntactic sugar allows you to use the syntax `word = Word 'grizzly'`, instead of `word = Treat::Entities::Word 'grizzly'`. In the rest of this document, we are assuming you have turned syntactic sugar on. If you choose not to, simply prefix the name of entities by `Treat::Entities::`, as above.
+Turning on syntactic sugar allows you to create entities in this fashion: 
+
+    word = Word 'grizzly'
+
+Instead of the longer, unsweetened form:
+
+    word = Treat::Entities::Word 'grizzly' 
+
+In the rest of this document, we are assuming you have turned syntactic sugar on. If you choose not to, simply prefix the name of entities by `Treat::Entities::`, as above.
 
 ## Input/Output
 
