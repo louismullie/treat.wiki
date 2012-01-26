@@ -55,19 +55,21 @@ Make sure you have at least the following lines at the top of your code:
     # (optional) Treat.detect_language = true
     # (optional) Treat.language_detection_level = :word, :sentence, :document, etc.
 
+You may also want to put a couple of texts to try stuff on in the same folder as the script above.
+
 ### Loading text from a document
 
 You can create a document simply by running:
 
-`doc = Document 'filename.txt'`
+   doc = Document 'filename.txt'
 
-Note that, with all libraries installed, you can read TXT, HTML, XML, PDF, PNG, JPG and GIF files, simply by supplying the name of the file to the document.
+Supported filetypes are .txt, .pdf, .html, .doc, .odt, .abw, .png, .jpg and .gif. Treat will automatically try to extract the text from the file you supply to it based on its format.
 
 ### Loading a collection of texts
 
 Loading a collection of texts is done by running:
 
-`coll = Collection 'folder'`
+    coll = Collection 'folder'
 
 The folder will be searched recursively for supported file types, and text will be extracted from each file.
 
@@ -75,17 +77,17 @@ The folder will be searched recursively for supported file types, and text will 
 
 Any entity (for example, a document or a collection, but also a sentence or a word) can be serialized by calling:
 
- `entity.serialize`
+    entity.serialize
 
 You are responsible for saving the file. The default serialization format is YAML. An XML serializer is also available, and can be accessed by calling:
 
-`entity.serialize(:xml)`
+    entity.serialize(:xml)
 
 ### Loading serialized entities
 
-Once you have serialized an entity, you can revive it by creating a new entity with a serialized file:
+Once you have serialized an entity, you can revive it by recreating the same type of entity with the serialized file:
 
-`coll = Collection 'serialized.xml'`
+    coll = Collection 'serialized.xml'
 
 ## Looking into entities
 
