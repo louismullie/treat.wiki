@@ -48,7 +48,7 @@ In the rest of this document, we are assuming you have turned syntactic sugar on
 
 Make sure you have at least the following lines at the top of your code:
 
-    # (optional) set encoding here
+    # (optional) encoding: some-encoding
     require 'treat'
     Treat.edulcorate
     # (optional) Treat.default_language = :eng, :ger, :fra, etc.
