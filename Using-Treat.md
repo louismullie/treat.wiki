@@ -47,6 +47,7 @@ In the rest of this document, we are assuming you have turned syntactic sugar on
 ### Before starting...
 
 Make sure you have at least the following lines at the top of your code:
+
     # (optional) set encoding here
     require 'treat'
     Treat.edulcorate
