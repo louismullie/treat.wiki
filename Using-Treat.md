@@ -1,8 +1,14 @@
 ## Getting started
 
-### Including Treat
+### Including Treat and setting encoding
 
-`require 'treat'`
+Ruby 1.9 does not parse files with non-ASCII characters unless you specify the encoding. You can do so by adding a Ruby comment at the very top of the file, with the appropriate encoding:
+
+    # encoding: utf-8
+
+Then, require Treat to get started:
+
+    require 'treat'
 
 ### Configuring language options
 
