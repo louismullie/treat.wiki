@@ -1,8 +1,8 @@
 These papers describe some of the algorithms/external libraries that are implemented/used in Treat:
 
 * **Enju parser:** 
-- Takuya Matsuzaki, Yusuke Miyao, and Jun'ichi Tsujii. 2007. Efficient HPSG Parsing with Supertagging and CFG-filtering. In Proceedings of IJCAI 2007. [Available online](http://ijcai.org/papers07/Papers/IJCAI07-270.pdf).
-- Yusuke Miyao. 2008. Enju Manual. [Available online](http://www-tsujii.is.s.u-tokyo.ac.jp/enju/enju-manual/index.html).
+ - Takuya Matsuzaki, Yusuke Miyao, and Jun'ichi Tsujii. 2007. Efficient HPSG Parsing with Supertagging and CFG-filtering. In Proceedings of IJCAI 2007. [Available online](http://ijcai.org/papers07/Papers/IJCAI07-270.pdf).
+ - Yusuke Miyao. 2008. Enju Manual. [Available online](http://www-tsujii.is.s.u-tokyo.ac.jp/enju/enju-manual/index.html).
 
 * **Stanford parser:** 
  - Dan Klein and Christopher D. Manning. 2003. Accurate Unlexicalized Parsing. Proceedings of the 41st Meeting of the Association for Computational Linguistics, pp. 423-430.
