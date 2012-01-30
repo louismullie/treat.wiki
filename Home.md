@@ -6,13 +6,14 @@ This is an alpha release; expect things to be broken. A beta release should be a
 
 **Features**
 
-* Language, encoding and format detection
-* Text extractors for PDF, HTML, and images files
-* Text chunkers, sentence segmenters, tokenizers, and parsers for several languages
+* Language, encoding and file format detection
+* Text extractors for PDF, HTML, XML, Word, AbiWord, OpenOffice and image (PNG, JPG, GIF) files
+* Text chunkers, sentence segmenters, tokenizers, and parsers for several languages (Stanford & Enju)
 * Word inflectors, including stemmers, lemmatizers, conjugators, declensors, and number inflection
-* Lexical resources (WordNet interface, POS taggers)
-* Date, time, topic and named entity extraction
-* Simple text statistics (more to come)
+* Lexical resources (WordNet interface, several POS taggers)
+* Date, time and named entity extraction, as well as coreference resolution
+* Topic extraction (Reuters-trained model or LDA)
+* Simple text statistics (frequency, tf/idf - more to come)
 * Serialization of annotated entities to YAML or XML format
 * Visualization in friendly ASCII, directed graph (DOT) and tag-bracketed formats
 * Linguistic resources, including full ISO-639-1 and ISO-639-2 support, tag alignments and descriptions
