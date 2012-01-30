@@ -20,6 +20,7 @@ This is an alpha release; expect things to be broken. A beta release should be a
 * Linguistic and algorithmic independence at all levels
 
 ** Planned features ***
+
 * Java bindings for Wordnet
 * Similarity metrics
 * Classifiers and machine learning
