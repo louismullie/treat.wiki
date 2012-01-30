@@ -6,7 +6,6 @@ Treat has several gem dependencies, and will try to install all of them by defau
 
 * The [Enju Parser](http://www-tsujii.is.s.u-tokyo.ac.jp/downloads/downloads.cgi) to parse English text.
 * The [Google Ocropus OCR Engine](http://code.google.com/p/ocropus/downloads/list) to read image files.
-* The [GNU OCR Engine](http://jocr.sourceforge.net/) to read image files.
 * The [Poppler text utilities](http://poppler.freedesktop.org/) to read PDF files.
 * The [Antiword MS Word Document Reader](http://www.winfield.demon.nl/) to read DOC files.
 * The [Graphviz Graph Visualizer](http://www.graphviz.org/) to visualize and export DOT graphs.
