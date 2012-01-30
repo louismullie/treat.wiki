@@ -12,7 +12,7 @@ Treat has several gem dependencies, and will try to install all of them by defau
 
 On Mac OS X, it is easiest to use MacPorts to install the last five libraries:
 
-    port install ocropus gocr poppler antiword graphviz
+    port install ocropus poppler antiword graphviz
 
 Finally, the JAR files for the Stanford NLP utilities must be available under their respective folders in the /bin/ directory of the gem.
 
