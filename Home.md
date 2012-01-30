@@ -19,7 +19,7 @@ This is an alpha release; expect things to be broken. A beta release should be a
 * Linguistic resources, including full ISO-639-1 and ISO-639-2 support, tag alignments and descriptions
 * Linguistic and algorithmic independence at all levels
 
-** Planned features ***
+**Planned features**
 
 * Java bindings for Wordnet
 * Similarity metrics
