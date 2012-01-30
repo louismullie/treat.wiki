@@ -1,5 +1,8 @@
 Treat is a toolkit that bridges a range of existing tools for text retrieval, information extraction and text annotation. 
 
+**Warning**
+This is an alpha release; expect things to be broken. A beta release should come within the next week.
+
 **Features**
 
 * Language, encoding and format detection
