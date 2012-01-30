@@ -4,7 +4,7 @@ Treat is a toolkit that bridges a range of existing tools for text retrieval, in
 
 This is an alpha release; expect things to be broken. A beta release should be available within the next week.
 
-**Features**
+**Current features**
 
 * Language, encoding and file format detection
 * Text extractors for PDF, HTML, XML, Word, AbiWord, OpenOffice and image (PNG, JPG, GIF) files
@@ -13,11 +13,18 @@ This is an alpha release; expect things to be broken. A beta release should be a
 * Lexical resources (WordNet interface, several POS taggers)
 * Date, time and named entity extraction, as well as coreference resolution
 * Topic extraction (Reuters-trained model or LDA)
-* Simple text statistics (frequency, tf/idf - more to come)
+* Simple text statistics (frequency, tf/idf)
 * Serialization of annotated entities to YAML or XML format
 * Visualization in friendly ASCII, directed graph (DOT) and tag-bracketed formats
 * Linguistic resources, including full ISO-639-1 and ISO-639-2 support, tag alignments and descriptions
 * Linguistic and algorithmic independence at all levels
+
+** Planned features **
+* Java bindings for Wordnet
+* Similarity metrics
+* Classifiers and machine learning
+* Export annotations in RDF format
+* Sentiment analysis
 
 **Resources**
 
