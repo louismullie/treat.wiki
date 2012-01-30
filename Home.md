@@ -38,4 +38,4 @@ This is an alpha release; expect things to be broken. A beta release should be a
 
 **License**
 
-This software is released under the [GPL License](https://github.com/louismullie/treat/wiki/License-Information) and includes software released under the GPL, Ruby, Apache 2.0, MIT and Creative Commons Attribution-ShareAlike Unported 3.0 licenses.
+This software is released under the [GPL License](https://github.com/louismullie/treat/wiki/License-Information) and includes software released under the GPL, Ruby, Apache 2.0 and MIT licenses.
