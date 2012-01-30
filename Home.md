@@ -2,7 +2,7 @@ Treat is a toolkit that bridges a range of existing tools for text retrieval, in
 
 ***Warning***
 
-This is an alpha release; expect things to be broken. A beta release should come within the next week.
+This is an alpha release; expect things to be broken. A beta release should be available within the next week.
 
 **Features**
 
