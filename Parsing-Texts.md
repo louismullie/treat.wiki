@@ -7,7 +7,7 @@ Treat supports two parsers for the parsing of texts: the Stanford Parser, and th
 
 See the [install procedures](https://github.com/louismullie/treat/wiki/Installing-Treat) for how to install the required dependencies for both parsers.
 
->> Note: Loading the Enju or Stanford parsers may take up to 15-20 seconds.
+> Note: Loading the Enju or Stanford parsers may take up to 15-20 seconds.
 
 _Warning_
 
