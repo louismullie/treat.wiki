@@ -12,9 +12,12 @@ See the [install procedures](https://github.com/louismullie/treat/wiki/Installin
 **Using the Stanford Parser**
 
     Treat.sweeten!
+
     s = Sentence 'Obama and Sarkozy met this friday to investigate the possibility of a new rescue plan. ' +
                  'The French president Sarkozy is to meet Merkel next tuesday.'
-    s.parse      # Stanford is default for English.
+
+    s.parse                                # Stanford is default for English.
+    s.annotate(:category)                  # Optional: retrieve tags in natural language.
     s.visualize(:dot, file: 'test.dot')
 
 ![Output of the Stanford Parser](http://www.louismullie.com/sentence-parsed.svg)
