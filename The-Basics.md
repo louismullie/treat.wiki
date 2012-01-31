@@ -22,14 +22,14 @@
 	
 ***Stemming***
 
-	puts 'running'.stem				# => "run"
+	puts 'running'.stem					# => "run"
 	puts 'inflection'.stem				# => "inflect"
 	
 ***Verb inflection***
 
 	puts 'running'.infinitive			# => "run"
 	puts 'run'.present_participle 		        # => "running"
-	puts 'runs'.plural_verb       	 	        # => "run"
+	puts 'runs'.plural_verb       	 	        	# => "run"
 	
 ***Word declension***
 
