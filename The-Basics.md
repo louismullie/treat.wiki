@@ -146,4 +146,4 @@ Each annotator may take in a hash containing options to be passed to it:
 		
 	s.visualize(:dot, file: 'test.dot')
 
-**Next section: [Working with documents](https://github.com/louismullie/treat/wiki/Working-With-Documents) >> **
+Next section: [Working with documents](https://github.com/louismullie/treat/wiki/Working-With-Documents)
