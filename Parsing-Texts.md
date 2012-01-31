@@ -2,7 +2,7 @@
 
 Treat supports two parsers for the parsing of texts: the Stanford Parser, and the Enju Parser.
 
-- The Stanford Parser toolkit has PCFG (Probabilized Context-Free Grammar) and lexicalized dependency parsers for several languages.
+- The Stanford Parser toolkit has PCFG (Probabilized Context-Free Grammar) and lexicalized dependency parsers for several languages. It performs relatively shallow parsing of sentences.
 - The Enju parser does deep parsing of English and is based on HPSG (Head-driven Phrase Structure Grammar) theory. 
 
 See the [install procedures](https://github.com/louismullie/treat/wiki/Installing-Treat) for how to install the required dependencies for both parsers.
@@ -17,7 +17,12 @@ See the [install procedures](https://github.com/louismullie/treat/wiki/Installin
                  'The French president Sarkozy is to meet Merkel next Tuesday.'
              
     s.chunk.segment.parse   # Stanford is default
+    s.annotate(:category)
     s.visualize(:dot, :file => 'test-stanford-parser.dot')
+
+This also introduces two new commands: `chunk` and `segment`. The first command separates a text into titles and paragraphs. The second command separates a text into sentences. As always, you can change the plugins for the algorithm. For example, this performs sentence splitting with the Stanford tools instead of the default, rule-based sentence splitter:
+
+    s.chunk.segment(:stanford).parse
 
 ![Output of the Stanford Parser](http://www.louismullie.com/sentence-parsed-categorized.svg)
 
