@@ -91,6 +91,7 @@
 What it looks like:
 
 ![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized.svg)
+[SVG file](http://www.louismullie.com/sentence-tokenized.svg)
 
 **Adding annotations**
 
@@ -101,6 +102,7 @@ What it looks like:
     s.visualize(:dot, :file => 'test.dot')
 
 ![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized.svg)
+[SVG file](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized.svg)
 
 **Specifying annotators**
 
