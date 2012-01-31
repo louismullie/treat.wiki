@@ -57,7 +57,7 @@
 	
 	# Folder is recursively searched for files with any format above.		
 	c = Collection 'folder'
-	
+
 **Creating a sentence, tokenizing it and viewing with the DOT visualizer.**
 
 	Treat.sweeten!
@@ -88,6 +88,7 @@
 	s2 = Sentence 'test.yaml'
 	puts s.id == s2.id # => Should be true.
 
+![Visualization of test.dot using GraphViz](http://www.louismullie.com/1.jpeg)
 **Adding annotations**
 
     Treat.sweeten!
