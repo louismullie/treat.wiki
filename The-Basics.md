@@ -2,13 +2,15 @@
 
 **0. Operations directly on strings and numbers**
 
-	# Basic lexical information
-	puts 'run'.tag						# => "VB"
-	puts 'run'.category					# => :verb
+***Basic lexical information***
+
+	puts 'run'.tag					# => "VB"
+	puts 'run'.category				# => :verb
 	puts 'inflection'.tag				# => "NN"
 	puts 'inflection'.category			# => :noun
 	
-	# More advanced lexical information
+***More advanced lexical information***
+
 	puts 'ripe'.synonyms.inspect	
 		# => ["mature", "ripe(p)", "good", "right", "advanced"]
 	puts 'ripe'.antonyms.inspect
@@ -18,20 +20,24 @@
 	puts 'juice'.hyponyms.inspect
 		# => ["lemon_juice", "lime_juice", [...], "digestive_fluid"]
 	
-	# Stemming
-	puts 'running'.stem					# => "run"
+***Stemming***
+
+	puts 'running'.stem				# => "run"
 	puts 'inflection'.stem				# => "inflect"
 	
-	# Conjugation
+***Verb inflection***
+
 	puts 'running'.infinitive			# => "run"
-	puts 'run'.present_participle 		# => "running"
-	puts 'runs'.plural_verb       	 	# => "run"
+	puts 'run'.present_participle 		        # => "running"
+	puts 'runs'.plural_verb       	 	        # => "run"
 	
-	# Declension
+***Word declension***
+
 	puts 'inflection'.plural			# => "inflections"
 	puts 'inflections'.singular			# => "inflection"
 	
-	# Number inflection
+***Number inflection***
+
 	puts 20.ordinal_words				# => "twentieth"
 	puts 20.cardinal_words				# => "twenty"
 	
