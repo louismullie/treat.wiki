@@ -22,20 +22,20 @@
 	
 ***Stemming***
 
-	puts 'running'.stem					# => "run"
+	puts 'running'.stem				# => "run"
 	puts 'inflection'.stem				# => "inflect"
 	
 ***Verb inflection***
 
 	puts 'running'.infinitive			# => "run"
-	puts 'run'.present_participle 		    # => "running"
-	puts 'runs'.plural_verb       	 	        # => "run"
+	puts 'run'.present_participle			# => "running"
+	puts 'runs'.plural_verb				# => "run"
 	
 ***Word declension***
 
 	puts 'inflection'.plural			# => "inflections"
 	puts 'inflections'.singular			# => "inflection"
-	
+		
 ***Number inflection***
 
 	puts 20.ordinal_words				# => "twentieth"
@@ -44,7 +44,7 @@
 **Creating Entities**
 	
 	# Enable DSL
-    Treat.sweeten!
+	Treat.sweeten!
 
 	# Create a word
 	w = Word 'run'
