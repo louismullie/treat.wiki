@@ -90,7 +90,7 @@
 
 What it looks like:
 
-![Visualization of test.dot using GraphViz](http://www.louismullie.com/1.jpeg)
+![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized.svg)
 
 **Adding annotations**
 
@@ -100,7 +100,7 @@ What it looks like:
     s.annotate(:stem, :tag, :category)
     s.visualize(:dot, :file => 'test.dot')
 
-![Visualization of test.dot using GraphViz](http://www.louismullie.com/2.jpeg)
+![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized)
 
 **Specifying annotators**
 
