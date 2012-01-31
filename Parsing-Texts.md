@@ -43,4 +43,4 @@ This also introduces two new commands: `chunk` and `segment`. The first command 
 
 ![Output of the Enju Parser](http://www.louismullie.com/sentence-parsed-categorized-enju.svg)
 
-[SVG file](http://www.louismullie.com/sentence-parsed-enju.svg)
+[SVG file](http://www.louismullie.com/sentence-parsed-categorized-enju.svg)
