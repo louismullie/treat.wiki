@@ -8,7 +8,7 @@
 	puts 'run'.category				# => :verb
 	puts 'inflection'.tag				# => "NN"
 	puts 'inflection'.category			# => :noun
-	
+		
 ***More advanced lexical information***
 
 	puts 'ripe'.synonyms.inspect	
