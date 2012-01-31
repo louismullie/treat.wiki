@@ -41,6 +41,8 @@ This also introduces two new commands: `chunk` and `segment`. The first command 
 
 **Example Output of the Enju Parser**
 
+As you will soon realise, Enju performs _deep_ parsing of sentences:
+
 ![Output of the Enju Parser](http://www.louismullie.com/sentence-parsed-categorized-enju.svg)
 
 [SVG file](http://www.louismullie.com/sentence-parsed-categorized-enju.svg)
