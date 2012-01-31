@@ -1,5 +1,3 @@
-*The very basics*
-
 **Operations directly on strings and numbers**
 
 ***Basic lexical information***
@@ -120,7 +118,7 @@ from a default Brill tagger (C extension) to the Stanford tagger
 	s.annotate(:stem => :porter_c, :tag => :stanford, :category => :default)
 	s.visualize(:dot, file: 'test.dot')
 	
-Note that this syntax cannot be mixed with the previous one, i.e.
+Note that this syntax cannot be mixed with the previous one:
 
 	# This is not valid
 	s.annotate(:stem => :porter_c, :tag => :stanford, :category)
