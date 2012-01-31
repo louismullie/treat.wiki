@@ -23,6 +23,7 @@ See the [install procedures](https://github.com/louismullie/treat/wiki/Installin
 This also introduces two new commands: `chunk` and `segment`. The first command separates a text into titles and paragraphs. The second command separates a text into sentences. As always, you can change the plugins for the algorithm. For example, this performs sentence splitting with the Stanford tools instead of the default, rule-based sentence splitter: `s.chunk.segment(:stanford).parse`.
 
 
+**Example Output of the Stanford Parser**
 
 ![Output of the Stanford Parser](http://www.louismullie.com/sentence-parsed-categorized.svg)
 
@@ -37,6 +38,8 @@ This also introduces two new commands: `chunk` and `segment`. The first command 
              
     s.chunk.segment.parse(:enju)
     s.visualize(:dot, :file => 'test-enju-parser.dot')
+
+**Example Output of the Enju Parser**
 
 ![Output of the Enju Parser](http://www.louismullie.com/sentence-parsed-categorized-enju.svg)
 
