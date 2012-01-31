@@ -20,7 +20,7 @@ See the [install procedures](https://github.com/louismullie/treat/wiki/Installin
     s.annotate(:category)                  # Optional: retrieve tags in natural language.
     s.visualize(:dot, file: 'test.dot')
 
-![Output of the Stanford Parser](http://www.louismullie.com/sentence-parsed.svg)
+![Output of the Stanford Parser](http://www.louismullie.com/sentence-parsed-categorized.svg)
 
 [SVG file](http://www.louismullie.com/sentence-parsed.svg)
 
@@ -31,3 +31,7 @@ See the [install procedures](https://github.com/louismullie/treat/wiki/Installin
                  'The French president Sarkozy is to meet Merkel next tuesday.'
     s.parse(:enju)
     s.visualize(:dot, file: 'test.dot')
+
+![Output of the Enju Parser](http://www.louismullie.com/sentence-parsed-categorized-enju.svg)
+
+[SVG file](http://www.louismullie.com/sentence-parsed-enju.svg)
