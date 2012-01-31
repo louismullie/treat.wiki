@@ -41,7 +41,7 @@
 	puts 20.ordinal_words				# => "twentieth"
 	puts 20.cardinal_words				# => "twenty"
 	
-**Creating Entities**
+**Creating entities**
 	
 	# Enable DSL
 	Treat.sweeten!
