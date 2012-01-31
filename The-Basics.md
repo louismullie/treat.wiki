@@ -88,7 +88,10 @@
 	s2 = Sentence 'test.yaml'
 	puts s.id == s2.id # => Should be true.
 
+What it looks like:
+
 ![Visualization of test.dot using GraphViz](http://www.louismullie.com/1.jpeg)
+
 **Adding annotations**
 
     Treat.sweeten!
@@ -96,6 +99,8 @@
     s.tokenize
     s.annotate(:stem, :tag, :category)
     s.visualize(:dot, :file => 'test.dot')
+
+![Visualization of test.dot using GraphViz](http://www.louismullie.com/2.jpeg)
 
 **Specifying annotators**
 
