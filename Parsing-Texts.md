@@ -12,13 +12,12 @@ See the [install procedures](https://github.com/louismullie/treat/wiki/Installin
 **Using the Stanford Parser**
 
     Treat.sweeten!
-
-    s = Sentence 'Obama and Sarkozy met this friday to investigate the possibility of a new rescue plan. ' +
-                 'The French president Sarkozy is to meet Merkel next tuesday.'
-
-    s.parse                                # Stanford is default for English.
-    s.annotate(:category)                  # Optional: retrieve tags in natural language.
-    s.visualize(:dot, file: 'test.dot')
+    s = Section  "A walk in the park\n"+
+                 'Obama and Sarkozy met this friday to investigate the possibility of a new rescue plan. ' +
+                 'The French president Sarkozy is to meet Merkel next Tuesday.'
+             
+    s.chunk.segment.parse   # Stanford is default
+    s.visualize(:dot, :file => 'test-stanford-parser.dot')
 
 ![Output of the Stanford Parser](http://www.louismullie.com/sentence-parsed-categorized.svg)
 
@@ -27,10 +26,12 @@ See the [install procedures](https://github.com/louismullie/treat/wiki/Installin
 **Using the Enju Parser**
 
     Treat.sweeten!
-    s = Sentence 'Obama and Sarkozy met this friday to investigate the possibility of a new rescue plan. ' +
-                 'The French president Sarkozy is to meet Merkel next tuesday.'
-    s.parse(:enju)
-    s.visualize(:dot, file: 'test.dot')
+    s = Section  "A walk in the park\n"+
+                 'Obama and Sarkozy met this friday to investigate the possibility of a new rescue plan. ' +
+                 'The French president Sarkozy is to meet Merkel next Tuesday.'
+             
+    s.chunk.segment.parse(:enju)
+    s.visualize(:dot, :file => 'test-enju-parser.dot')
 
 ![Output of the Enju Parser](http://www.louismullie.com/sentence-parsed-categorized-enju.svg)
 
