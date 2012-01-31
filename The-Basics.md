@@ -1,6 +1,6 @@
 *The very basics*
 
-**0. Operations directly on strings and numbers**
+**Operations directly on strings and numbers**
 
 ***Basic lexical information***
 
@@ -41,7 +41,7 @@
 	puts 20.ordinal_words				# => "twentieth"
 	puts 20.cardinal_words				# => "twenty"
 	
-**1. Creating Entities**
+**Creating Entities**
 	
 	# Enable DSL
     Treat.sweeten!
@@ -58,7 +58,7 @@
 	# Folder is recursively searched for files with any format above.		
 	c = Collection 'folder'
 	
-**1. Creating a sentence, tokenizing it and viewing with the DOT visualizer.**
+**Creating a sentence, tokenizing it and viewing with the DOT visualizer.**
 
 	Treat.sweeten!
 	
@@ -88,7 +88,7 @@
 	s2 = Sentence 'test.yaml'
 	puts s.id == s2.id # => Should be true.
 
-**2. Adding annotations**
+**Adding annotations**
 
     Treat.sweeten!
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
@@ -96,7 +96,7 @@
     s.annotate(:stem, :tag, :category)
     s.visualize(:dot, :file => 'test.dot')
 
-**3. Specifying annotators**
+**Specifying annotators**
 
 You can specify an an annotator to perform the task of retrieving
 Here, we switch from the default Ruby simplified Porter tagger to 
@@ -120,7 +120,7 @@ Note that this syntax cannot be mixed with the previous one, i.e.
 To keep the default annotator which would have been used using the 
 shorter syntax, we supply the :default annotator.
 
-**4. Passing options to annotators**
+**Passing options to annotators**
 
 Each annotator may take in a hash containing options to be passed to it:
 
