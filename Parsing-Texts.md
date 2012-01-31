@@ -1,6 +1,6 @@
 **Introduction**
 
-Treat supports two parsers for the parsing of texts: the Stanford Parser, and the Enju Parser.
+Treat currently supports two parser systems: the Stanford Parser, and the Enju Parser.
 
 - The Stanford Parser toolkit has PCFG (Probabilized Context-Free Grammar) and lexicalized dependency parsers for several languages. It performs relatively shallow parsing of sentences.
 - The Enju parser does deep parsing of English and is based on HPSG (Head-driven Phrase Structure Grammar) theory. 
