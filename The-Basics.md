@@ -1,0 +1,133 @@
+*The very basics*
+
+**0. Operations directly on strings and numbers**
+
+	# Basic lexical information
+	puts 'run'.tag						# => "VB"
+	puts 'run'.category					# => :verb
+	puts 'inflection'.tag				# => "NN"
+	puts 'inflection'.category			# => :noun
+	
+	# More advanced lexical information
+	puts 'ripe'.synonyms.inspect	
+		# => ["mature", "ripe(p)", "good", "right", "advanced"]
+	puts 'ripe'.antonyms.inspect
+		# => ["green", "unripe", "unripened", "immature"]
+	puts 'coffee'.hypernyms.inspect
+		# => ["beverage", "drink",  [...], "drinkable", "potable"]
+	puts 'juice'.hyponyms.inspect
+		# => ["lemon_juice", "lime_juice", [...], "digestive_fluid"]
+	
+	# Stemming
+	puts 'running'.stem					# => "run"
+	puts 'inflection'.stem				# => "inflect"
+	
+	# Conjugation
+	puts 'running'.infinitive			# => "run"
+	puts 'run'.present_participle 		# => "running"
+	puts 'runs'.plural_verb       	 	# => "run"
+	
+	# Declension
+	puts 'inflection'.plural			# => "inflections"
+	puts 'inflections'.singular			# => "inflection"
+	
+	# Number inflection
+	puts 20.ordinal_words				# => "twentieth"
+	puts 20.cardinal_words				# => "twenty"
+	
+**1. Creating Entities**
+	
+	# Enable DSL
+    Treat.sweeten!
+
+	# Create a word
+	w = Word 'run'
+	
+	# Create a sentence
+	s = Sentence 'Welcome to Treat!'
+	
+	# Format X can be txt|xml|doc|html|htm|yaml|yml|abw|odt|pdf|jpg|gif|png		
+	d = Document 'text.X'	
+	
+	# Folder is recursively searched for files with any format above.		
+	c = Collection 'folder'
+	
+**1. Creating a sentence, tokenizing it and viewing with the DOT visualizer.**
+
+	Treat.sweeten!
+	
+	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
+	s.tokenize
+	
+	# Print out an ASCII tree of the sentence.
+	s.print_tree
+	
+	# Return the string value of the sentence.
+	puts s.to_s
+	
+	# Return a debug description of the sentence.
+	puts s.inspect
+	
+	# Return a shortened version of the Sentence 
+	# with max number of words.
+	puts s.short_value(4)
+	
+	# Create a DOT graph (visualize with Graphviz)
+	s.visualize(:dot, file: 'test.dot')
+	
+	# Serialize
+	s.serialize(:yaml, file: 'test.yaml')
+	
+	# Reopen the file
+	s2 = Sentence 'test.yaml'
+	puts s.id == s2.id # => Should be true.
+
+**2. Adding annotations**
+
+    Treat.sweeten!
+    s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
+    s.tokenize
+    s.annotate(:stem, :tag, :category)
+    s.visualize(:dot, :file => 'test.dot')
+
+**3. Specifying annotators**
+
+You can specify an an annotator to perform the task of retrieving
+Here, we switch from the default Ruby simplified Porter tagger to 
+a faster, more precise Porter tagger written in C. We also switch
+from a default Brill tagger (C extension) to the Stanford tagger
+(written in Java). 
+	
+	Treat.sweeten!
+	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
+	s.tokenize
+	s.annotate(:stem => :porter_c, :tag => :stanford, :category => :default)
+	s.visualize(:dot, file: 'test.dot')
+	
+Note that this syntax cannot be mixed with the previous one, i.e.
+
+	# This is not valid
+	s.annotate(:stem => :porter_c, :tag => :stanford, :category)
+	# This is valid
+	s.annotate(:stem => :porter_c, :tag => :stanford, :category => :default)
+	
+To keep the default annotator which would have been used using the 
+shorter syntax, we supply the :default annotator.
+
+**4. Passing options to annotators**
+
+Each annotator may take in a hash containing options to be passed to it:
+
+	Treat.sweeten!
+	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
+	s.tokenize
+	s.annotate(
+			:stem => :porter_c, 
+			:tag => [:stanford, {
+						:silence => true, 
+						:log_to_file => 'log.txt'
+					}], 
+			:category => :from_tag
+		)
+		
+	s.visualize(:dot, file: 'test.dot')
