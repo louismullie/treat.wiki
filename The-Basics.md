@@ -6,8 +6,8 @@
 
 	puts 'run'.tag					# => "VB"
 	puts 'run'.category				# => :verb
-	puts 'inflection'.tag				# => "NN"
-	puts 'inflection'.category			# => :noun
+	puts 'inflection'.tag			# => "NN"
+	puts 'inflection'.category		# => :noun
 		
 ***More advanced lexical information***
 
