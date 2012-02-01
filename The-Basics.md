@@ -103,8 +103,7 @@ What it looks like:
 
 **Specifying annotators**
 
-You can specify an an annotator to perform the task of performing
-any given annotation task.
+You can specify an an annotator to perform any given annotation task.
 
 Here, we switch from the default Ruby simplified Porter tagger to 
 a faster, more precise Porter tagger written in C. We also switch
