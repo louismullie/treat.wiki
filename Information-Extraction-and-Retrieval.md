@@ -33,10 +33,6 @@ This exemplifies well the power of Treat's syntax.
 
     c = Collection 'economist'
 
-    c.each_document do |doc| 
-      doc.chunk.segment.tokenize
-    end
-
     # Get the topic words using LDA and select
     # keywords from the topic words by ranking them
     # by tf*idf.
