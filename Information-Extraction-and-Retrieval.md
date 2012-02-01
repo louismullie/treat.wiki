@@ -15,8 +15,10 @@ Notice that we filter out every section (and their children) when calling the DO
       :tokenize, :keywords,
       :visualize => [
         :dot, 
-        { :file => 'test-lda-tfidf.dot', 
-          :filter_out => [:section] }
+        { 
+          :file => 'test-lda-tfidf.dot', 
+          :filter_out => [:section] 
+        }
       ]
     )
 
