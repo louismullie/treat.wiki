@@ -1,4 +1,10 @@
+**Text Collection**
+
+To test the scripts on this page, you should have a small collection of texts to work with. For example, you can download a small sample collection of texts from The Economist [here](http://www.louismullie.com/economist.zip) to get started.
+
 **Simple Keyword Extraction using TF*IDF**
+
+Notice that we filter out every section (and their children) when calling the DOT visualizer. Otherwise, the graph would be very cluttered.
 
     Treat.sweeten!
 
