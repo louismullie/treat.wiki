@@ -56,8 +56,8 @@ This exemplifies well the power of Treat's syntax. This algorithm retrieves topi
         }
       ],
       :visualize => [
-        :dot, 
-        { :file => 'test-lda-tfidf.dot', 
+        :dot, { 
+           :file => 'test-lda-tfidf.dot', 
            :filter_out => [:section]
         }
       ]
