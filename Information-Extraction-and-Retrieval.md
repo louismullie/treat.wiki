@@ -4,7 +4,7 @@
 
     c = Collection 'economist'
 
-    c.annotate(:chunk, :segment, :tokenize, :keywords)
+    c.do(:chunk, :segment, :tokenize, :keywords)
 
     # Print the title of each document and its keywords.
     c.each_document do |doc|
