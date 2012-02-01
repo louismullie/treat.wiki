@@ -1,5 +1,6 @@
-**Keyword Extraction using LDA combined with TF*IDF**
-Treat.sweeten!
+**Simple Keyword Extraction using TF*IDF**
+
+    Treat.sweeten!
 
     c = Collection 'economist'
 
@@ -20,12 +21,13 @@ Treat.sweeten!
       :filter_out => [:section]
     )
 
-**Keyword Extraction using only TF*IDF**
+**Output of Keyword Extraction using only TF*IDF**
 
 ![Output of Keyword Extraction](http://www.louismullie.com/collection-tfidf-keywords.svg)
 
 [SVG File](http://www.louismullie.com/collection-tfidf-keywords.svg)
 
+**Advanced Keyword Extraction using LDA combined with TF*IDF**
 
 This exemplifies well the power of Treat's syntax.
 
@@ -72,7 +74,6 @@ This exemplifies well the power of Treat's syntax.
 ![Output of Keyword Extraction](http://www.louismullie.com/collection-lda-keywords.svg)
 
 [SVG File](http://www.louismullie.com/collection-lda-keywords.svg)
-
 
 
 **Time Extraction**
