@@ -1,4 +1,4 @@
-**Introduction**
+**Parsers**
 
 Treat currently supports two parser systems: the Stanford Parser, and the Enju Parser.
 
@@ -46,3 +46,5 @@ As you will soon realise, Enju performs _deep_ parsing of sentences:
 ![Output of the Enju Parser](http://www.louismullie.com/sentence-parsed-categorized-enju.svg)
 
 [SVG file](http://www.louismullie.com/sentence-parsed-categorized-enju.svg)
+
+Next section: [Information Extraction and Retrieval](https://github.com/louismullie/treat/wiki/Information-Extraction-and-Retrieval) >>
