@@ -42,3 +42,9 @@
       :file => 'test.dot', 
       :filter_out => [:section]
     )
+
+_Output_
+
+![Output of Keyword Extraction](http://www.louismullie.com/collection-lda-keywords.svg)
+
+[SVG File](http://www.louismullie.com/collection-lda-keywords.svg)
