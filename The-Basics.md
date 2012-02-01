@@ -26,7 +26,7 @@
 ***Verb inflection***
 
 	puts 'running'.infinitive			# => "run"
-	puts 'run'.present_participle			# => "running"
+	puts 'run'.present_participle		# => "running"
 	puts 'runs'.plural_verb				# => "run"
 	
 ***Word declension***
