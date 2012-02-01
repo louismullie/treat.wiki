@@ -6,7 +6,7 @@ These papers describe some of the algorithms/external libraries that are impleme
 
 * **Stanford parser:** 
  - Dan Klein and Christopher D. Manning. 2003. Accurate Unlexicalized Parsing. Proceedings of the 41st Meeting of the Association for Computational Linguistics, pp. 423-430.
- - Marie de Marneffe and Christopher D. Manning. 2008. Stanford typed dependencies manual. [Available online][http://nlp.stanford.edu/software/dependencies_manual.pdf].
+ - Marie de Marneffe and Christopher D. Manning. 2008. Stanford typed dependencies manual. [Available online](http://nlp.stanford.edu/software/dependencies_manual.pdf).
 
 * **Punkt segmenter:** Kiss, Tibor and Strunk, 2006. Unsupervised Multilingual Sentence Boundary Detection. Computational Linguistics 32: 485-525. [Available online](http://www.linguistics.rub.de/~strunk/ks2005FINAL.pdf).
 
