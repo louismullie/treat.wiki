@@ -16,8 +16,7 @@ Notice that we filter out every section (and their children) when calling the DO
       :visualize => [
         :dot, 
         { :file => 'test-lda-tfidf.dot', 
-           :filter_out => [:section]
-        }
+          :filter_out => [:section] }
       ]
     )
 
