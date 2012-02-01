@@ -53,7 +53,7 @@
 	# Format X can be txt|xml|doc|html|htm|yaml|yml|abw|odt|pdf|jpg|gif|png		
 	d = Document 'text.X'	
 	
-	# Folder is recursively searched for files with any format above.		
+	# Folder is recursively searched for files with any of the formats above.		
 	c = Collection 'folder'
 
 **Creating a sentence, tokenizing it and viewing with the DOT visualizer.**
