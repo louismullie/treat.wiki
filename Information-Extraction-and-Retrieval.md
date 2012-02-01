@@ -42,7 +42,7 @@ This exemplifies well the power of Treat's syntax.
     end
 
     # Get the topic words using LDA and select
-    # keywords for each text by ranking them
+    # keywords from the topic words by ranking them
     # by tf*idf.
 
     c.annotate(
