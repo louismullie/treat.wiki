@@ -137,7 +137,7 @@ Each annotator may take in a hash containing options to be passed to it. In that
 	  :stem => :porter_c, 
 	  :tag => [:stanford, {:silence => true, log_to_file => 'log.txt'}], 
 	  :category => :from_tag
-        )
+	)
 		
 	s.visualize(:dot, file: 'test.dot')
 
