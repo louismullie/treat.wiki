@@ -31,6 +31,7 @@ This really shows the power of Treat's syntax.
     )
     # Print the topic words for the collection.
     puts c.topic_words.inspect
+
     # Print the title of each document and its keywords.
     c.each_document do |doc|
       puts doc.titles[0].to_s
