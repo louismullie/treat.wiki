@@ -104,3 +104,7 @@ In the following figure, red indicates a phrase related to an event in the past 
 ![Output of Time Extraction](http://www.louismullie.com/time-extraction.svg)
 
 [SVG File](http://www.louismullie.com/time-extraction.svg)
+
+
+**Semantic Relationships Between Entities**
+
