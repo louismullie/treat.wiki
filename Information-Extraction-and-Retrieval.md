@@ -91,7 +91,7 @@ Notice the use of lambdas to colorize the graph.
 
 **Output of Time Extraction**
 
-In the following figure, red indicates an event in the past ("Obama and Sarkozy met on January 1st...") and green indicates an event in the future ("The French president Sarkozy is to meet Merkel next Tuesday.").
+In the following figure, red indicates a phrase related to an event in the past ("Obama and Sarkozy met on January 1st..."), while green indicates an event in the future ("The French president Sarkozy is to meet Merkel next Tuesday.").
 
 ![Output of Time Extraction](http://www.louismullie.com/time-extraction.svg)
 
