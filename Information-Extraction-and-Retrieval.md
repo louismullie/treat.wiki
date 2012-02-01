@@ -64,6 +64,7 @@ This exemplifies well the power of Treat's syntax. This algorithm retrieves topi
 
 **Time Extraction**
 
+Notice the use of lambdas to colorize the graph.
 
     s = Section  "A walk in the park\n"+
     'Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan. ' +
@@ -87,3 +88,11 @@ This exemplifies well the power of Treat's syntax. This algorithm retrieves topi
         }
       ]
     )
+
+**Output of Time Extraction**
+
+In the following figure, red indicates an event in the past ("Obama and Sarkozy met on January 1st...") and green indicates an event in the future ("The French president Sarkozy is to meet Merkel next Tuesday.").
+
+![Output of Time Extraction](http://www.louismullie.com/time-extraction.svg)
+
+[SVG File](http://www.louismullie.com/time-extraction.svg)
