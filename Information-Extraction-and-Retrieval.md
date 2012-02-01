@@ -1,5 +1,6 @@
 **Load a collection, process it and find keywords using tf*idf:**
 
+This really shows the power of Treat's syntax.
 
     Treat.sweeten!
 
