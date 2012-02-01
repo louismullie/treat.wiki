@@ -72,7 +72,7 @@ This exemplifies well the power of Treat's syntax. This algorithm retrieves topi
 
 **Time Extraction**
 
-Notice the use of lambdas to colorize the graph.
+Notice the use of lambdas to colorize the graph based on whether a time event is in the past or the future.
 
     s = Section  "A walk in the park\n"+
     'Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan. ' +
