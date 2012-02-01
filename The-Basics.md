@@ -56,7 +56,7 @@
 	# Folder is recursively searched for files with any of the formats above.		
 	c = Collection 'folder'
 
-**Creating a sentence, tokenizing it and viewing it in different ways, and serializing it**
+**Creating a sentence, tokenizing it and outputting it in different ways, and serializing it**
 
 	Treat.sweeten!
 	
@@ -90,38 +90,36 @@ What it looks like:
 ![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized.svg)
 [SVG file](http://www.louismullie.com/sentence-tokenized.svg)
 
-**Adding annotations**
+**Doing tasks**
 
     Treat.sweeten!
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-    s.tokenize
-    s.annotate(:stem, :tag, :category)
+    s.do(:tokenize, :stem, :tag, :category)
     s.visualize(:dot, :file => 'test.dot')
 
 ![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized.svg)
 [SVG file](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized.svg)
 
-**Specifying annotators**
+**Specifying workers for individual tasks**
 
-You can specify an an annotator to perform any given annotation task.
+Each possible task (tokenize, stem, tag, etc.) is associated with a number of workers that are individually able to perform that task. You can specify the worker you want by using the following syntax:
 
+	Treat.sweeten!
+	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
+	s.do(:tokenize, :stem => :porter_c, :tag => :stanford, :category => :default)
+	s.visualize(:dot, :file => 'test.dot')
+	
 Here, we switch from the default Ruby simplified Porter tagger to 
 a faster, more precise Porter tagger written in C. We also switch
 from a default Brill tagger (C extension) to the Stanford tagger
 (written in Java). 
 	
-	Treat.sweeten!
-	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-	s.tokenize
-	s.annotate(:stem => :porter_c, :tag => :stanford, :category => :default)
-	s.visualize(:dot, :file => 'test.dot')
-	
-Note that this syntax cannot be mixed with the previous one:
+Note that if you mix both syntaxes, you must put all the variables without the association operator at the beginning:
 
 	# This is not valid
-	s.annotate(:stem => :porter_c, :tag => :stanford, :category)
+	s.do(:stem => :porter_c, :tag, :category => :from_tag)
 	# This is valid
-	s.annotate(:stem => :porter_c, :tag => :stanford, :category => :default)
+	s.do(:stem, :tag => :stanford, :category => :default)
 	
 To keep the default annotator which would have been used using the 
 shorter syntax, we supply the :default annotator.
