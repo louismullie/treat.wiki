@@ -1,4 +1,4 @@
-**Operations directly on strings and numbers**
+**Operations available directly on strings and numbers**
 
 ***Basic lexical information***
 
