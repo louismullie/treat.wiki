@@ -14,12 +14,12 @@ This really shows the power of Treat's syntax.
     # keywords for each text by ranking them
     # by tf*idf.
 
-    c.annotate(
-      :keywords => [
-        :topics_tf_idf,
+    c.annotate(  # with
+      :keywords => [ # using
+        :topics_tf_idf, # with options
         {
           :num_keywords => 5,
-          :topics => 
+          :topics =>   
             c.topic_words(
               :lda,
               :num_topics => 20,
