@@ -29,9 +29,9 @@ To provide the cleanest syntax possible, Treat provides a DSL for the reading, p
 * Turn on syntactic sugar: `Treat.sweeten!`
 * Turn off syntactic sugar (default): `Treat.unsweeten!`
 
-### Before we send you on your way...
+### Recap
 
-Make sure you have at least the following lines at the top of your code:
+Make sure you have at least the following lines at the top of your code before you begin:
 
     # (optional) encoding: some-encoding
     require 'treat'
