@@ -14,17 +14,4 @@ On Mac OS X, it is easiest to use MacPorts to install the last five libraries:
 
     port install ocropus poppler antiword graphviz
 
-Finally, the JAR files for the Stanford NLP utilities must be available under their respective folders in the /bin/ directory of the gem.
-
-* The [Stanford Parser](http://nlp.stanford.edu/software/lex-parser.shtml#Download)
-* The [Stanford POS Tagger](http://nlp.stanford.edu/software/tagger.shtml#Download)
-
-Treat will attempt to find the following files (-X can be anything):
-
-* /bin/stanford-parser-X/stanford-parser-X.jar
-* /bin/stanford-tagger-X/stanford-postagger-X.jar
-
-Alternatively, you may specify a directory in which to look for these libraries at runtime (no trailing slash), for example:
-
-`Treat.bin = '/usr/local/bin'`
-
+Finally, the JAR files for the Stanford NLP utilities must be available under their respective folders in the /bin/ directory of the stanford-core-nlp gem ([more information](https://github.com/louismullie/stanford-core-nlp)).
