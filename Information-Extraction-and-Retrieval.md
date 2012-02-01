@@ -65,3 +65,25 @@ This exemplifies well the power of Treat's syntax. This algorithm retrieves topi
 **Time Extraction**
 
 
+    s = Section  "A walk in the park\n"+
+    'Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan. ' +
+    'The French president Sarkozy is to meet Merkel next Tuesday.'
+
+    s.do(
+      :chunk, :segment, :parse, :time,
+      :visualize => [
+        :dot, {
+          :file => 'time-extraction.dot',
+          :colors => {
+            :red => lambda { |entity| 
+              entity.has?(:time) and
+              entity.time[:start_time] < DateTime.now 
+            },
+            :blue => lambda { |entity| 
+              entity.has?(:time) and
+              entity.time[:start_time] > DateTime.now 
+            }
+          }
+        }
+      ]
+    )
