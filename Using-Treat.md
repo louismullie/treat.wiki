@@ -40,4 +40,4 @@ Make sure you have at least the following lines at the top of your code:
     # (optional) Treat.detect_language = true    # or false
     # (optional) Treat.language_detection_level = :sentence # or :word, etc.
 
-Next section: [The basics >>](https://github.com/louismullie/treat/wiki/The-Basics)
+Next section: [The basics](https://github.com/louismullie/treat/wiki/The-Basics) >>
