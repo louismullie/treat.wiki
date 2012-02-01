@@ -1,6 +1,33 @@
-**Load a collection, process it and find keywords using tf*idf:**
+**Keyword Extraction using LDA combined with TF*IDF**
+Treat.sweeten!
 
-This really shows the power of Treat's syntax.
+    c = Collection 'economist'
+
+    c.each_document do |doc| 
+      doc.chunk.segment.tokenize
+    end
+
+    # Print the title of each document and its keywords.
+    c.each_document do |doc|
+      puts doc.titles[0].to_s
+      puts doc.keywords.inspect
+    end
+
+    # Save a DOT graph
+    c.visualize(
+      :dot, 
+      :file => 'test-tfidf.dot', 
+      :filter_out => [:section]
+    )
+
+**Keyword Extraction using only TF*IDF**
+
+![Output of Keyword Extraction](http://www.louismullie.com/collection-tfidf-keywords.svg)
+
+[SVG File](http://www.louismullie.com/collection-tfidf-keywords.svg)
+
+
+This exemplifies well the power of Treat's syntax.
 
     Treat.sweeten!
 
@@ -14,9 +41,9 @@ This really shows the power of Treat's syntax.
     # keywords for each text by ranking them
     # by tf*idf.
 
-    c.annotate(  # with
-      :keywords => [ # using
-        :topics_tf_idf, # with options
+    c.annotate(
+      :keywords => [
+        :topics_tf_idf,
         {
           :num_keywords => 5,
           :topics =>   
@@ -29,24 +56,25 @@ This really shows the power of Treat's syntax.
         }
       ]
     )
+
     # Print the topic words for the collection.
     puts c.topic_words.inspect
-
-    # Print the title of each document and its keywords.
-    c.each_document do |doc|
-      puts doc.titles[0].to_s
-      puts doc.keywords.inspect
-    end
 
     # Save a DOT graph
     c.visualize(
       :dot, 
-      :file => 'test.dot', 
+      :file => 'test-lda-tfidf.dot', 
       :filter_out => [:section]
     )
 
-_Output_
+**Output of Keyword Extraction using combined LDA and TF*IDF**
 
 ![Output of Keyword Extraction](http://www.louismullie.com/collection-lda-keywords.svg)
 
 [SVG File](http://www.louismullie.com/collection-lda-keywords.svg)
+
+
+
+**Time Extraction**
+
+
