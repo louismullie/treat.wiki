@@ -32,10 +32,8 @@ This exemplifies well the power of Treat's syntax. This algorithm retrieves topi
     Treat.sweeten!
     c = Collection 'economist'
 
-    c.annotate(
-      :chunk => :default,
-      :segment => :punkt,
-      :tokenize => :perl,
+    c.do(
+      :chunk, :segment, :tokenize,
       :keywords => [
         :topics_tf_idf, 
         {
