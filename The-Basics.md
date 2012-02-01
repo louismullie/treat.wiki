@@ -114,7 +114,7 @@ from a default Brill tagger (C extension) to the Stanford tagger
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
 	s.tokenize
 	s.annotate(:stem => :porter_c, :tag => :stanford, :category => :default)
-	s.visualize(:dot, file: 'test.dot')
+	s.visualize(:dot, :file => 'test.dot')
 	
 Note that this syntax cannot be mixed with the previous one:
 
@@ -128,19 +128,19 @@ shorter syntax, we supply the :default annotator.
 
 **Passing options to annotators**
 
-Each annotator may take in a hash containing options to be passed to it:
+Each annotator may take in a hash containing options to be passed to it. In that case, the name of the annotator and the hash of options to use are grouped in an array:
 
 	Treat.sweeten!
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
 	s.tokenize
 	s.annotate(
-			:stem => :porter_c, 
-			:tag => [:stanford, {
-						:silence => true, 
-						:log_to_file => 'log.txt'
-					}], 
-			:category => :from_tag
-		)
+	  :stem => :porter_c, 
+	  :tag => [:stanford, {
+			:silence => true, 
+			log_to_file => 'log.txt'
+		   }], 
+	  :category => :from_tag
+        )
 		
 	s.visualize(:dot, file: 'test.dot')
 
