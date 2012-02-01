@@ -36,8 +36,14 @@ This also introduces two new commands: `chunk` and `segment`. The first command 
                  'Obama and Sarkozy met this friday to investigate the possibility of a new rescue plan. ' +
                  'The French president Sarkozy is to meet Merkel next Tuesday.'
              
-    s.chunk.segment.parse(:enju)
-    s.visualize(:dot, :file => 'test-enju-parser.dot')
+    s.do(
+      :chunk, :segment, 
+      :parse => :enju,
+      :visualize => [
+        :dot,
+        :file => 'test-enju-parser.dot'
+      ]
+    )
 
 **Example Output of the Enju Parser**
 
