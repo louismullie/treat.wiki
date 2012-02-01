@@ -27,22 +27,17 @@
 
 **Advanced Keyword Extraction using LDA combined with TF*IDF**
 
-This exemplifies well the power of Treat's syntax.
+This exemplifies well the power of Treat's syntax. This algorithm retrieves topic words from the collection using LDA and then selects the highest ranking topic words in terms of TF*IDF to assign keywords to a document.
 
     Treat.sweeten!
-
     c = Collection 'economist'
-
-    # Get the topic words using LDA and select
-    # keywords from the topic words by ranking them
-    # by tf*idf.
 
     c.annotate(
       :chunk => :default,
       :segment => :punkt,
       :tokenize => :perl,
       :keywords => [
-        :topics_tf_idf,
+        :topics_tf_idf, 
         {
           :num_keywords => 5,
           :topics =>   
@@ -53,17 +48,12 @@ This exemplifies well the power of Treat's syntax.
               :iterations => 20
             )
         }
-      ]
-    )
-
-    # Print the topic words for the collection.
-    puts c.topic_words.inspect
-
-    # Save a DOT graph
-    c.visualize(
-      :dot, 
-      :file => 'test-lda-tfidf.dot', 
-      :filter_out => [:section]
+      ],
+      :visualize => 
+        [:dot, 
+         { :file => 'test-lda-tfidf.dot', 
+           :filter_out => [:section]
+         }]
     )
 
 **Output of Keyword Extraction using combined LDA and TF*IDF**
