@@ -56,7 +56,7 @@
 	# Folder is recursively searched for files with any of the formats above.		
 	c = Collection 'folder'
 
-**Creating a sentence, tokenizing it and viewing with the DOT visualizer**
+**Creating a sentence, tokenizing it and viewing it in different ways, and serializing it**
 
 	Treat.sweeten!
 	
@@ -72,19 +72,18 @@
 	# Return a debug description of the sentence.
 	puts s.inspect
 	
-	# Return a shortened version of the Sentence 
-	# with max number of words.
-	puts s.short_value(4)
+	# Return a shortened version of the Sentence with [...]
+	puts s.short_value
 	
 	# Create a DOT graph (visualize with Graphviz)
-	s.visualize(:dot, file: 'test.dot')
+	s.visualize(:dot, :file => 'test.dot')
 	
 	# Serialize
-	s.serialize(:yaml, file: 'test.yaml')
+	s.serialize(:yaml, :file => 'test.yaml')
 	
 	# Reopen the file
 	s2 = Sentence 'test.yaml'
-	puts s.id == s2.id # => Should be true.
+	puts s.id == s2.id # => true
 
 What it looks like:
 
