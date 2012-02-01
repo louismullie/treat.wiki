@@ -20,7 +20,7 @@
 	
 ***Stemming***
 
-	puts 'running'.stem# => 			# => "run"
+	puts 'running'.stem				# => "run"
 	puts 'inflection'.stem				# => "inflect"
 	
 ***Verb inflection***
