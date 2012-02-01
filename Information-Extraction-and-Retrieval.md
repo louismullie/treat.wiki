@@ -8,6 +8,8 @@
       doc.chunk.segment.tokenize
     end
 
+    c.annotate(:keywords) # Default is TF*IDF
+
     # Print the title of each document and its keywords.
     c.each_document do |doc|
       puts doc.titles[0].to_s
