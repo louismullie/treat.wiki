@@ -4,20 +4,22 @@
 
     c = Collection 'economist'
 
-    c.do(:chunk, :segment, :tokenize, :keywords)
+    c.do(
+      :chunk, :segment,
+      :tokenize, :keywords,
+      :visualize => [
+        :dot, 
+        { :file => 'test-lda-tfidf.dot', 
+           :filter_out => [:section]
+        }
+      ]
+    )
 
     # Print the title of each document and its keywords.
     c.each_document do |doc|
       puts doc.titles[0].to_s
       puts doc.keywords.inspect
     end
-
-    # Save a DOT graph
-    c.visualize(
-      :dot, 
-      :file => 'test-tfidf.dot', 
-      :filter_out => [:section]
-    )
 
 **Output of Keyword Extraction using only TF*IDF**
 
