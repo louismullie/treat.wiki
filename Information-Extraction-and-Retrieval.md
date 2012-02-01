@@ -42,6 +42,9 @@ This exemplifies well the power of Treat's syntax.
     # by tf*idf.
 
     c.annotate(
+      :chunk => :default,
+      :segment => :stanford,
+      :tokenize => :stanford,
       :keywords => [
         :topics_tf_idf,
         {
