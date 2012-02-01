@@ -56,7 +56,7 @@
 	# Folder is recursively searched for files with any of the formats above.		
 	c = Collection 'folder'
 
-**Creating a sentence, tokenizing it and viewing with the DOT visualizer.**
+**Creating a sentence, tokenizing it and viewing with the DOT visualizer**
 
 	Treat.sweeten!
 	
