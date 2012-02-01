@@ -14,8 +14,7 @@ Notice that we filter out every section (and their children) when calling the DO
       :chunk, :segment,
       :tokenize, :keywords,
       :visualize => [
-        :dot, 
-        { 
+        :dot, { 
           :file => 'test-lda-tfidf.dot', 
           :filter_out => [:section] 
         }
