@@ -4,11 +4,7 @@
 
     c = Collection 'economist'
 
-    c.each_document do |doc| 
-      doc.chunk.segment.tokenize
-    end
-
-    c.annotate(:keywords) # Default is TF*IDF
+    c.annotate(:chunk, :segment, :tokenize, :keywords)
 
     # Print the title of each document and its keywords.
     c.each_document do |doc|
