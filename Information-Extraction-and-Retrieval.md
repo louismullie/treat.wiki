@@ -20,12 +20,6 @@ Notice that we filter out every section (and their children) when calling the DO
       ]
     )
 
-    # Print the title of each document and its keywords.
-    c.each_document do |doc|
-      puts doc.titles[0].to_s
-      puts doc.keywords.inspect
-    end
-
 **Output of Keyword Extraction using only TF*IDF**
 
 ![Output of Keyword Extraction](http://www.louismullie.com/collection-tfidf-keywords.svg)
