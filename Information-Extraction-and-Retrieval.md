@@ -161,3 +161,5 @@ Person names are in green, date/time information is in blue, and location inform
 ![Output of Time Extraction](http://www.louismullie.com/ner-coref-extraction.svg)
 
 [SVG File](http://www.louismullie.com/ner-coref-extraction.svg)
+
+Next section: https://github.com/louismullie/treat/wiki/Working-With-Other-Languages
