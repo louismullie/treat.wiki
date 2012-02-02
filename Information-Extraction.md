@@ -175,7 +175,7 @@ Person names are in green, date/time information is in blue, and location inform
 
 [SVG File](http://www.louismullie.com/ner-coref-extraction.svg)
 
-**Text Categorization using a Reuters-trained Corpus**
+**Text Categorization/Topic Assignment using a Reuters-trained Corpus**
 
     Treat.sweeten!
 
@@ -191,5 +191,9 @@ Person names are in green, date/time information is in blue, and location inform
           }
         ]
     )    
+
+**Output of Text Categorization/Topic Assignment using a Reuters-trained Corpus**
+
+![Output of Text Categorization/Topic Assignment](http://www.louismullie.com/topic-extraction-reuters.svg)
 
 Next section: [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages) >>
