@@ -4,7 +4,7 @@ Here is a list of ideas for contributing to the project, roughly in order of pri
 
   - ABNER - "ABNER is a software tool for molecular biology text analysis." (http://pages.cs.wisc.edu/~bsettles/abner/).
   - Mark Watson has a Java utility to identify human names and locations (http://www.markwatson.com/opensource/)
-
+  - Ariel - "Ariel is a Ruby library that allows you to extract information from semi-structured documents (such as websites)." (http://ariel.rubyforge.org/)
 **Crawling and Indexing**
 
   - Spidr gem - "Spidr is a versatile Ruby web spidering library that can spider a site, multiple domains, certain links or infinitely." (http://spidr.rubyforge.org/)
@@ -28,6 +28,7 @@ Here is a list of ideas for contributing to the project, roughly in order of pri
 **Machine Learning and Artificial Intelligence**
 
   - Here is a good list artificial intelligence libraries in Ruby and Java: http://web.media.mit.edu/~dustin/papers/ai_ruby_plugins/
+  - AI4R - "AI4R is a collection of ruby algorithms implementations, covering several Artificial intelligence fields." (http://ai4r.rubyforge.org/)
   - SVMlight - "SVMlight is an implementation of Support Vector Machines (SVMs) in C." (http://svmlight.joachims.org/)
   - GHMM - "The General Hidden Markov Model library (GHMM) is a freely available C library implementing efficient data structures and algorithms for basic and extended HMMs with discrete and continous emissions." (http://ghmm.org/)
 
@@ -59,8 +60,9 @@ Here is a list of ideas for contributing to the project, roughly in order of pri
 **Taggers**
 
   - Citar - "Citar is a simple part-of-speech tagger, based on a trigram Hidden Markov Model (HMM)." (https://github.com/danieldk/citar)
-  - Mark Watson has some C++ and C# utilities for text tagging (http://www.markwatson.com/opensource/).
-
+  - Mark Watson has some C++ and C# utilities for text tagging (http://www.markwatson.com/opensource/)
+  - ACOPOST - "A free and open source collection of part-of-speech taggers." (http://acopost.sourceforge.net/)
 **Inflection**
+  - Claws tagger - "Part-of-speech tagger for English" (http://ucrel.lancs.ac.uk/claws/)
 
   - NLP gem - "Tools for processing polish language. Tokenization, scanning, categorization." (https://rubygems.org/gems/nlp)
