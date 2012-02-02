@@ -11,16 +11,15 @@
 
 ***Language Detection***
 
-    Treat.sweeten!
-    Treat.detect_language = :true
-
-    a = 'I know not with what weapons World War III will be fought, but World War IV will be fought with sticks and stones. - Albert Einstein'
+    a = 'I want to know God\'s thoughts; the rest are details. - Albert Einstein'
     b = 'El mundo de hoy no tiene sentido, así que ¿por qué debería pintar cuadros que lo tuvieran? - Pablo Picasso'
     c = 'Un bon Allemand ne peut souffrir les Français, mais il boit volontiers les vins de France. - Goethe'
+    d = 'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen. - Friedrich Nietzsche'
 
-    puts a.language # => :ger
-    puts b.language # => :esp
-    puts c.language # => :fra
+    puts a.language
+    puts b.language
+    puts c.language
+    puts d.language
 
 ***Basic lexical information***
 
