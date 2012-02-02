@@ -39,7 +39,7 @@ Here is a list of ideas for contributing to the project, roughly in order of pri
 
 **Math and Graph**
 
-  - Tapas Kanugo has written very nice statistical package in Ruby (http://mastarpj.nict.go.jp/~mutiyama/software.html#docs) as well as a Hidden Markov Toolkit and a K-Means clustering toolkit.
+  - Tapas Kanugo has written a very nice statistical package in Ruby (http://mastarpj.nict.go.jp/~mutiyama/software.html#docs) as well as a Hidden Markov Toolkit and a K-Means clustering toolkit.
   - ROOT - "ROOT is an object-oriented framework aimed at solving the data analysis challenges of high-energy physics" (has very nice Math and Graph modules) (http://root.cern.ch/root/HowtoRuby.html)
 
 **Parsers and Chunkers**
