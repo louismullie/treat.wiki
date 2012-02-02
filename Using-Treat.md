@@ -1,12 +1,10 @@
-## Getting started
-
 ### Including Treat and setting encoding
 
 Ruby 1.9 does not parse files with non-ASCII characters unless you specify the encoding. You can do so by adding a Ruby comment at the very top of the file, with the appropriate encoding, e.g.:
 
     # encoding: utf-8
 
-> Note: Only UTF-8 encoding is tested for all tools at this point.
+> Note: Only UTF-8 and US-ASCII encodings have been tested for all tools at this point.
 
 Then, require Treat to get started:
 
