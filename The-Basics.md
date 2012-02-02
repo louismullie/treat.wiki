@@ -134,10 +134,20 @@ Each annotator may take in a hash containing options to be passed to it. In that
 	s.annotate(
           :tokenize,
 	  :stem => :porter_c, 
-	  :tag => [:stanford, {:silence => true, log_to_file => 'log.txt'}], 
+	  :tag => [
+            :stanford, {
+              :silence => true, 
+              :log_to_file => 'log.txt'
+            }], 
 	  :category => :default,
-          :visualize => [:dot, {:file => 'test.dot'}],
-          :serialize => [:xml, {:file => 'test.xml'}]
+          :visualize => [
+             :dot, 
+             { :file => 'test.dot' }
+            ],
+          :serialize => [
+             :xml, 
+            {:file => 'test.xml'}
+          ]
 	)
 
 Next section: [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts) >>
