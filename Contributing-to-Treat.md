@@ -64,6 +64,9 @@ Here is a list of ideas for contributing to the project, roughly in order of pri
   - Mark Watson has some C++ and C# utilities for text tagging (http://www.markwatson.com/opensource/)
   - ACOPOST - "A free and open source collection of part-of-speech taggers." (http://acopost.sourceforge.net/)
 **Inflection**
-  - Claws tagger - "Part-of-speech tagger for English" (http://ucrel.lancs.ac.uk/claws/)
+  - Claws tagger - Part-of-speech tagger for English. (http://ucrel.lancs.ac.uk/claws/)
+  - FastTag - "- FastTag, a fast Java part of speech tagger." (http://www.markwatson.com/opensource/)
+
+**Inflection**
 
   - NLP gem - "Tools for processing polish language. Tokenization, scanning, categorization." (https://rubygems.org/gems/nlp)
