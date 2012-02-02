@@ -120,7 +120,7 @@ Note that if you mix both syntaxes, you must put all the variables without the a
 	
 To keep the default annotator which would have been used using the shorter syntax, we supply the :default annotator.
 
-**Passing options to annotators**
+**Passing information to workers**
 
 Each annotator may take in a hash containing options to be passed to it. In that case, the name of the annotator and the hash of options to use are grouped in an array:
 
