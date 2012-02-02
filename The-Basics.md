@@ -131,7 +131,7 @@ To keep the default annotator which would have been used using the shorter synta
 
 **Passing information to workers**
 
-Each worker may take in a hash containing options to be passed to it. In that case, the name of the work and the hash of options to use are grouped in an array:
+Each worker may take in a hash containing options to be passed to it. In that case, the name of the worker and the hash of options to use are grouped in an array:
 
     Treat.sweeten!
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
