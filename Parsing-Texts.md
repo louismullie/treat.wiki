@@ -18,8 +18,10 @@ See the [install procedures](https://github.com/louismullie/treat/wiki/Installin
              
     s.do(
       :chunk, :segment, :parse, 
-      :visualize => 
-      [:dot, {:file => 'test-stanford-parser.dot'}]
+      :visualize => [
+        :dot, 
+        {:file => 'test-stanford-parser.dot'} 
+      ]
     )
 
 This also introduces two new commands: `chunk` and `segment`. The first command separates a text into titles and paragraphs. The second command separates a text into sentences. As always, you can change the plugins for the algorithm. For example, this performs sentence splitting with the Stanford tools instead of the default, rule-based sentence splitter: `s.chunk.segment(:stanford).parse`.
