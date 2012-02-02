@@ -151,20 +151,20 @@ Each worker may take in a hash containing options to be passed to it. In that ca
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
     s.tokenize
     s.do(
-        :tokenize,
-        :stem => :porter_c, 
-          :tag => [
+      :tokenize,
+      :stem => :porter_c, 
+      :tag => [
             :stanford, {
             :silence => true, 
             :log_to_file => 'log.txt'
-          }], 
-          :category => :default,
-          :visualize => [
-              :dot, { :file => 'test.dot' }
-          ],
-          :serialize => [
+        }], 
+      :category => :default,
+      :visualize => [
+            :dot, { :file => 'test.dot' }
+         ],
+      :serialize => [
             :xml, {:file => 'test.xml'}
-          ]
+         ]
     )
 
 This completes the basics of Treat.
