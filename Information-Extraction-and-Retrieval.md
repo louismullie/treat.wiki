@@ -2,6 +2,8 @@
 
 To test the scripts on this page, you should have a small collection of texts to work with. For example, to get started, you can download a small sample collection of texts from The Economist [here](http://www.louismullie.com/economist.zip), and put the economist/ folder in the same directory as your script.
 
+> Note: The collection of texts from The Economist contains seven articles from The Economist's financial/international section of similar length (~ 700 words). These articles are provided in a mix of formats (txt/html/doc/abw/odt/pdf).
+
 **Simple Keyword Extraction using TF*IDF**
 
 Notice that we filter out every section (and their children) when calling the DOT visualizer. Otherwise, the graph would be very cluttered.
