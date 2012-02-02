@@ -2,7 +2,7 @@
 
 * [Introduction](https://github.com/louismullie/treat/wiki/Using-Treat)
 * [The Basics](https://github.com/louismullie/treat/wiki/The-Basics)
-* [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Text)
+* [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts)
 * Information Extraction
 * [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages)
 
