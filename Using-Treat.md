@@ -1,6 +1,6 @@
 ### Overview
 
-* Configuration
+* Introduction
 * [The Basics](https://github.com/louismullie/treat/wiki/The-Basics)
 * [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts)
 * [Information Extraction and Retrieval](https://github.com/louismullie/treat/wiki/Information-Extraction-and-Retrieval)
