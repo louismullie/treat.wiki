@@ -194,6 +194,6 @@ Person names are in green, date/time information is in blue, and location inform
 
 **Output of Text Categorization/Topic Assignment using a Reuters-trained Corpus**
 
-<img width="145" height="230" align="center alt="Output of Text Categorization/Topic Assignment" src="http://www.louismullie.com/topic-extraction-reuters.svg">
+View the SVG file [here](http://www.louismullie.com/topic-extraction-reuters.svg). 
 
 Next section: [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages) >>
