@@ -19,7 +19,6 @@ Here is a list of ideas for contributing to the project:
 
   - PET Parser - "A platform for experimentation with efficient HPSG processing techniques." (http://heartofgold.dfki.de/PET.html)
   - Berkeley Parser - "A natural language parser from UC Berkeley" (http://code.google.com/p/berkeleyparser/)
-  - Curran-Clark Parser
   - Alpino Parser - "Alpino is a dependency parser for Dutch" (http://www.let.rug.nl/vannoord/alp/Alpino/)
   - CCG Parser - (http://svn.ask.it.usyd.edu.au/trac/candc/wiki)
 
