@@ -4,7 +4,7 @@
 * The Basics
 * [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts)
 * [Information Extraction](https://github.com/louismullie/treat/wiki/Information-Extraction)
-
+* [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages)
 
 **Operations available directly on strings and numbers**
 
