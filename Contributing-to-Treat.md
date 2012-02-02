@@ -8,7 +8,7 @@ Here is a list of ideas for contributing to the project:
 **Toolkits**
 
   - OpenNLP - "The Apache OpenNLP library is a machine learning based toolkit for the processing of natural language text. "(http://incubator.apache.org/opennlp/)
-  - NLTK -  "Open source Python modules, linguistic data and documentation for research and development in natural language processing and text analytics." (http://www.nltk.org/code)
+  - NLTK -  "Open source Python modules for research and development in natural language processing and text analytics." (http://www.nltk.org/code)
   - LingPipe - "LingPipe is tool kit for processing text using computational linguistics." http://alias-i.com/lingpipe/
 
 **Chunkers**
