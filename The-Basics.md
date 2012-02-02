@@ -126,7 +126,7 @@ Each annotator may take in a hash containing options to be passed to it. In that
 
 	Treat.sweeten!
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-	s.tokenize
+     s.tokenize
 	s.annotate(
           :tokenize,
 	  :stem => :porter_c, 
