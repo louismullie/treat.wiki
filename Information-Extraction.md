@@ -1,3 +1,11 @@
+**Overview**
+
+* [Introduction](https://github.com/louismullie/treat/wiki/Using-Treat)
+* [The Basics](https://github.com/louismullie/treat/wiki/The-Basics)
+* [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Text)
+* Information Extraction
+* [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages)
+
 **Setting up a Text Collection**
 
 To test the scripts on this page, you should have a small collection of texts to work with. For example, to get started, you can download a small sample collection of texts from The Economist [here](http://www.louismullie.com/economist.zip), and put the economist/ folder in the same directory as your script.
