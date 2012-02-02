@@ -8,3 +8,5 @@
 * [Extending Treat](https://github.com/louismullie/treat/wiki/Extending-Treat)
 
 **Under Construction**
+
+This feature is mostly implemented but unstable; support is planned for the next major version number.
