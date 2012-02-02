@@ -7,7 +7,6 @@ To test the scripts on this page, you should have a small collection of texts to
 Notice that we filter out every section (and their children) when calling the DOT visualizer. Otherwise, the graph would be very cluttered.
 
     Treat.sweeten!
-
     c = Collection 'economist'
 
     c.do(
@@ -74,6 +73,7 @@ This exemplifies well the power of Treat's syntax. This algorithm retrieves topi
 
 Notice the use of lambdas to colorize the graph based on whether a time event is in the past or the future.
 
+    Treat.sweeten!
     s = Section  "A walk in the park\n"+
     'Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan. ' +
     'The French president Sarkozy is to meet Merkel next Tuesday.'
@@ -127,3 +127,9 @@ The following code extracts and highlights agent-verb-patient information from s
           }
         ]
     )
+
+![Output of Relationship Extraction](http://www.louismullie.com/test-relationships.svg)
+
+The main verb is in green, the patient is in blue and the agent is in red.
+
+[SVG File](http://www.louismullie.com/test-relationships.svg)
