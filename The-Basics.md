@@ -9,7 +9,9 @@
 
 **Operations available directly on strings and numbers**
 
-***Language Detection***
+***Language detection***
+
+    Treat.detect_language = true
 
     a = 'I want to know God\'s thoughts; the rest are details. - Albert Einstein'
     b = 'El mundo de hoy no tiene sentido, así que ¿por qué debería pintar cuadros que lo tuvieran? - Pablo Picasso'
