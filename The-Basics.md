@@ -127,7 +127,7 @@ Each annotator may take in a hash containing options to be passed to it. In that
     Treat.sweeten!
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
     s.tokenize
-      s.annotate(
+    s.do(
         :tokenize,
         :stem => :porter_c, 
           :tag => [
@@ -135,16 +135,14 @@ Each annotator may take in a hash containing options to be passed to it. In that
             :silence => true, 
             :log_to_file => 'log.txt'
           }], 
-	  :category => :default,
+          :category => :default,
           :visualize => [
-             :dot, 
-             { :file => 'test.dot' }
-            ],
+              :dot, { :file => 'test.dot' }
+          ],
           :serialize => [
-             :xml, 
-            {:file => 'test.xml'}
+            :xml, {:file => 'test.xml'}
           ]
-	)
+    )
 
 This completes the basics of Treat.
 
