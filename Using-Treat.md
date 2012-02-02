@@ -6,6 +6,8 @@ Ruby 1.9 does not parse files with non-ASCII characters unless you specify the e
 
     # encoding: utf-8
 
+> Note: Only UTF-8 encoding is tested for all tools at this point.
+
 Then, require Treat to get started:
 
     require 'treat'
