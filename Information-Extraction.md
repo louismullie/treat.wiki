@@ -175,4 +175,21 @@ Person names are in green, date/time information is in blue, and location inform
 
 [SVG File](http://www.louismullie.com/ner-coref-extraction.svg)
 
+**Text Categorization using a Reuters-trained Corpus**
+
+    Treat.sweeten!
+
+    s = Paragraph 'Michigan, Ohio (Reuters) - Unfortunately, the RadioShack is closing.'
+
+    s.segment.tokenize.topics
+    s.do(
+      :segment, :tokenize, :topics,
+      :visualize => [
+          :dot, {
+            :file => 'test.dot',
+            :filter_out => [:token]
+          }
+        ]
+    )    
+
 Next section: [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages) >>
