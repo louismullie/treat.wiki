@@ -1,4 +1,4 @@
-**Prerequisite: Setting up a Text Collection**
+**Setting up a Text Collection**
 
 To test the scripts on this page, you should have a small collection of texts to work with. For example, to get started, you can download a small sample collection of texts from The Economist [here](http://www.louismullie.com/economist.zip), and put the economist/ folder in the same directory as your script.
 
@@ -134,7 +134,8 @@ The main verb is in green, the patient is in blue and the agent is in red. View 
 **Named Entity and Coreference Resolution Extraction**
 
     Treat.sweeten!
-    p = Paragraph "Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan. President Sarkozy is to meet Merkel next Tuesday in Berlin."
+    p = Paragraph "Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan." +
+        "President Sarkozy is to meet Merkel next Tuesday in Berlin."
 
     p.do(
       :coreferences,
