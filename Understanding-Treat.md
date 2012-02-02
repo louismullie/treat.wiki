@@ -1,22 +1,5 @@
 ## Treat's basic structure
 
-Treat is composed of:
-
-* A tree model to represent textual and linguistic entities, from a single word to a collection of texts. These are the classes in the Treat::Entities module. All entities extend the Treat::Tree::Node class, an “abstract” tree node structure.
-    - A **Collection** represents a folder with different textual documents.
-    - A **Document** represents a file with a textual content.
-    - A **Section** represents a logical subdivision of a document.
-    - A **Zone** can be a Title, a Paragraph or a List and represents an intra-section division of content.
-    - A **Sentence** represents just that.
-    - A **Constituent** can be a Phrase or a Clause and represents a syntactical unit.
-    - A **Token** can be a Word, a Number, a Punctuation or a Symbol (non-punctuation, non-alphanumeric characters).
-* Six general categories of algorithms performing similar functions each contain several groups of algorithms performing identical functions.
-    - **Detectors** find out the meta-characteristics of an entity (language, encoding, format detection). 
-    - **Processors** perform the building of tree of entities representing texts (chunking, segmenting, tokenizing, parsing).
-    - **Lexicalizers** give lexical information about words (synsets, tag, word category).
-    - **Extractors** extract semantic information about an entity (topic, date, time, named entity).
-    - **Inflectors** allow to retrieve the different inflections of a word (declensors, conjugators, stemmers, lemmatizers).
-    - **Formatters** handle the conversion of entities to and from different formats (readers, serializers, unserializers, visualizers).
 
 ## Proxies: Creation of Entities
 
