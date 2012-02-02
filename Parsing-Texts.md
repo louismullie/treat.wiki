@@ -39,10 +39,11 @@ This also introduces two new commands: `chunk` and `segment`. The first command 
     s.do(
       :chunk, :segment, 
       :parse => :enju,
-      :visualize => [
-        :dot,
-        :file => 'test-enju-parser.dot'
-      ]
+      :visualize => 
+        [ :dot, {
+            :file => 'test-enju-parser.dot'
+          }
+        ]
     )
 
 **Example Output of the Enju Parser**
