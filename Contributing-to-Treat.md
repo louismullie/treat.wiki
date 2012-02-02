@@ -1,4 +1,4 @@
-Here is a list of ideas for contributing to the project:
+Here is a list of ideas for contributing to the project, roughly in order of priority.
 
 **Crawling and Indexing**
 
