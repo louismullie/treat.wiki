@@ -4,6 +4,7 @@
 * [The Basics](https://github.com/louismullie/treat/wiki/The-Basics)
 * [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts)
 * [Information Extraction and Retrieval](https://github.com/louismullie/treat/wiki/Information-Extraction)
+* [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages)
 
 ### Including Treat and setting encoding
 
