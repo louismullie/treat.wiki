@@ -9,10 +9,20 @@
 
 **How to Extend Treat Dynamically**
 
-You can dynamically define your own workers by adding them in the right group. Once this is done, the algorithm will be available on the right types of entities. Here is a dummy stemmer that removes the last letter of a word:
+Extending Treat within your program is extremely simple. You can dynamically define your own workers by adding them in the right group. Once this is done, the algorithm will be available on the right types of entities. Here is a dummy stemmer that removes the last letter of a word:
 
     Treat::Inflectors::Stem.add(:dummy) do |word, options={}| 
       word.to_s[0..-2]
     end
 
     puts 'dummy'.stem(:dummy) # => dumm 
+
+Here is a sentence splitter that naively splits on space characters:
+
+    Treat::Processors::Tokenizers.add(:dummy) do |sentence, options={}| 
+      sentence.to_s.split(' ').each do |token|
+        sentence << Treat::Entities::Token.from_string(token)
+      end
+    end
+
+    'A sentence to tokenize.'.tokenize(:dummy).print_tree # => dumm
