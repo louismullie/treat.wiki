@@ -24,10 +24,9 @@ If you want to use any of the Stanford tools, be sure to [download the jar files
 
 ### Configuring syntactic sugar
 
-To provide the cleanest syntax possible, Treat provides a DSL for the reading, processing and annotating of texts and the creation of entities. This syntax makes entities defined by Treat available under the global namespace. 
+Treat provides syntactic sugar for the easy creation of entities, documents and collections. Turn it on as follows: `Treat.sweeten!`.
 
-* Turn on syntactic sugar: `Treat.sweeten!`
-* Turn off syntactic sugar (default): `Treat.unsweeten!`
+> Note: This creates aliases for classes under the global namespace. Disable syntactic sugar by using `Treat.unsweeten!`.
 
 ### Recap
 
