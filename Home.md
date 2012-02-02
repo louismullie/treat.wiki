@@ -26,6 +26,7 @@ This is an alpha release; expect things to be broken. A beta release should be a
 * Learn how to [use Treat](https://github.com/louismullie/treat/wiki/Using-Treat).
 * Help out by [contributing to the project](https://github.com/louismullie/treat/wiki/Contributing-to-Treat).
 * View a list of [papers on NLP, IR and IE](https://github.com/louismullie/treat/wiki/Papers).
+* Tutorials coming soon!
 
 **License**
 
