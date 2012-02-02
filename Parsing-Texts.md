@@ -63,4 +63,4 @@ This also introduces two new commands: `chunk` and `segment`. The first command 
 
 See example output for Enju [here](http://www.louismullie.com/sentence-parsed-categorized-enju.svg)
 
-Next section: [Information Extraction and Retrieval](https://github.com/louismullie/treat/wiki/Information-Extraction-and-Retrieval) >>
+Next section: [Information Extraction](https://github.com/louismullie/treat/wiki/Information-Extraction) >>
