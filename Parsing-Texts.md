@@ -11,6 +11,8 @@ See the [install procedures](https://github.com/louismullie/treat/wiki/Installin
 
 **Using the Stanford Parser**
 
+The Stanford Parser is the default parser for all languages and does not need to be requested explicitly:
+
     Treat.sweeten!
     s = Section  "A walk in the park\n"+
                  'Obama and Sarkozy met this friday to investigate the possibility of a new rescue plan. ' +
