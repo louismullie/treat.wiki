@@ -1,3 +1,10 @@
+### Overview
+
+* [Configuration](https://github.com/louismullie/treat/wiki/Using-Treat/)
+* [The Basics](https://github.com/louismullie/treat/wiki/The-Basics)
+* [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts)
+* [Information Extraction and Retrieval](https://github.com/louismullie/treat/wiki/Information-Extraction-and-Retrieval)
+
 ### Including Treat and setting encoding
 
 Ruby 1.9 does not parse files with non-ASCII characters unless you specify the encoding. You can do so by adding a Ruby comment at the very top of the file, with the appropriate encoding, e.g.:
