@@ -87,7 +87,7 @@ Notice the use of lambdas to colorize the graph based on whether a time event is
       :chunk, :segment, :parse, :time,
       :visualize => [
         :dot, {
-          :file => 'time-extraction-stanford.dot',
+          :file => 'time-extraction.dot',
           :colors => {
             :red => lambda { |entity| 
               entity.has?(:time) and
@@ -122,7 +122,7 @@ The following code extracts and highlights agent-verb-patient information from s
       :patient, :main_verb, :agent, 
       :visualize =>
         [:dot, {
-          :file => 'test-relationships.dot',
+          :file => 'test-relationship-extraction.dot',
           :colors => {
             :green =>  lambda { |entity| entity.is_main_verb? },
             :blue =>   lambda { |entity| entity.is_patient? },
@@ -164,6 +164,8 @@ View the SVG file [here](http://www.louismullie.com/test-relationships.svg). The
         }
       ]
     )    
+
+> Note: this requires a lot of memory.
 
 **Named Entity and Coreference Resolution Extraction Output**
 
