@@ -26,7 +26,7 @@ The Stanford Parser is the default parser for all languages and does not need to
       ]
     )
 
-This also introduces two new commands: `chunk` and `segment`. The first command separates a text into titles and paragraphs. The second command separates a text into sentences. As always, you can change the plugins for the algorithm. For example, this performs sentence splitting with the Stanford tools instead of the default, rule-based sentence splitter: `s.chunk.segment(:stanford).parse`.
+This also introduces two new commands: `chunk` and `segment`. The first command separates a text into titles and paragraphs. The second command separates a text into sentences. 
 
 
 **Example Output of the Stanford Parser**
