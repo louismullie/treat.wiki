@@ -13,7 +13,7 @@ Here is a list of ideas for contributing to the project:
 
 **Chunkers**
 
-  - Tapas Kanugo has written a page segmentation utility (http://www.kanungo.com/software/software.html)
+  - Tapas Kanugo has written a page segmentation utility (http://www.kanungo.com/software/software.html).
 
 **Parsers**
 
