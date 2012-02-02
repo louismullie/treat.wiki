@@ -132,11 +132,12 @@ Each annotator may take in a hash containing options to be passed to it. In that
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
 	s.tokenize
 	s.annotate(
+          :tokenize,
 	  :stem => :porter_c, 
 	  :tag => [:stanford, {:silence => true, log_to_file => 'log.txt'}], 
-	  :category => :from_tag
+	  :category => :default,
+          :visualize => [:dot, {:file => 'test.dot'}],
+          :serialize => [:xml, {:file => 'test.xml'}]
 	)
-		
-	s.visualize(:dot, file: 'test.dot')
 
 Next section: [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts) >>
