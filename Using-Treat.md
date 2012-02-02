@@ -16,7 +16,7 @@ Treat handles languages based on a few user-set options. If you are only working
 
 * `Treat.default_language = :eng`, a three-letter (ISO-639-2) symbol representing the language to default to when detect_language is set to false. 
 * `Treat.detect_language = false`, a boolean value indicating whether Treat should try to detect the language of newly input text.
-* `Treat.language_detection_level = :sentence`,  a symbol representing the finest level at which language detection should be performed.
+* `Treat.language_detection_level = :sentence`,  a symbol representing the finest level at which language detection should be performed if detect_language is true.
 
 ### Configuring the path to the Stanford JAR files
 
