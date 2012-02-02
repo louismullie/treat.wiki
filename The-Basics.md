@@ -102,27 +102,23 @@ What it looks like:
 
 **Specifying workers for individual tasks**
 
-Each possible task (tokenize, stem, tag, etc.) is associated with a number of workers that are individually able to perform that task. You can specify the worker you want by using the following syntax:
+Each possible "task" can be performed on an entity by one or more "workers", which encapsulate knowledge about how to perform that task. You can specify the worker you want to "do" a certain task by using the following syntax:
 
 	Treat.sweeten!
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
 	s.do(:tokenize, :stem => :porter_c, :tag => :stanford, :category => :default)
 	s.visualize(:dot, :file => 'test.dot')
 	
-Here, we switch from the default Ruby simplified Porter tagger to 
-a faster, more precise Porter tagger written in C. We also switch
-from a default Brill tagger (C extension) to the Stanford tagger
-(written in Java). 
+Here, we switch from the default Ruby simplified Porter tagger to a faster, more precise Porter tagger written in C. We also switch from a default Brill tagger (C extension) to the Stanford tagger (written in Java). 
 	
 Note that if you mix both syntaxes, you must put all the variables without the association operator at the beginning:
 
-	# This is not valid
+	# This is not valid.
 	s.do(:stem => :porter_c, :tag, :category => :from_tag)
-	# This is valid
+	# This is valid.
 	s.do(:stem, :tag => :stanford, :category => :default)
 	
-To keep the default annotator which would have been used using the 
-shorter syntax, we supply the :default annotator.
+To keep the default annotator which would have been used using the shorter syntax, we supply the :default annotator.
 
 **Passing options to annotators**
 
@@ -149,5 +145,7 @@ Each annotator may take in a hash containing options to be passed to it. In that
             {:file => 'test.xml'}
           ]
 	)
+
+This completes the basics of Treat.
 
 Next section: [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts) >>
