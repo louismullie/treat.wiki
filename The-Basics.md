@@ -16,10 +16,10 @@
     c = 'Un bon Allemand ne peut souffrir les Français, mais il boit volontiers les vins de France. - Goethe'
     d = 'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen. - Friedrich Nietzsche'
 
-    puts a.language
-    puts b.language
-    puts c.language
-    puts d.language
+    puts a.language    # => :eng
+    puts b.language    # => :spa
+    puts c.language    # => :fre
+    puts d.language    # => :ger
 
 ***Basic lexical information***
 
