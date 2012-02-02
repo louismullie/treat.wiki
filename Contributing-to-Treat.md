@@ -5,6 +5,7 @@ Here is a list of ideas for contributing to the project, roughly in order of pri
   - ABNER - "ABNER is a software tool for molecular biology text analysis." (http://pages.cs.wisc.edu/~bsettles/abner/).
   - Mark Watson has a Java utility to identify human names and locations (http://www.markwatson.com/opensource/)
   - Ariel - "Ariel is a Ruby library that allows you to extract information from semi-structured documents (such as websites)." (http://ariel.rubyforge.org/)
+
 **Crawling and Indexing**
 
   - Spidr gem - "Spidr is a versatile Ruby web spidering library that can spider a site, multiple domains, certain links or infinitely." (http://spidr.rubyforge.org/)
