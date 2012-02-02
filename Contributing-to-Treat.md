@@ -4,7 +4,6 @@ Here is a list of ideas for contributing to the project:
 
   - Spidr gem - "Spidr is a versatile Ruby web spidering library that can spider a site, multiple domains, certain links or infinitely." (http://spidr.rubyforge.org/)
   - Ferret gem - "Ferret is an information retrieval library in the same vein as Apache Lucene[1]." (https://github.com/dbalmain/ferret)
-  - RSemantic gem - "A document vector search with flexible matrix transforms for Ruby." (https://github.com/josephwilk/rsemantic/wiki/)
 
 **Toolkits**
 
@@ -44,7 +43,6 @@ Here is a list of ideas for contributing to the project:
 
   - Mark Watson has a Java utility to identify human names and locations (http://www.markwatson.com/opensource/)
 
-
 **Machine Learning and Artificial Intelligence**
 
   - Here is a good list artificial intelligence libraries in Ruby and Java: http://web.media.mit.edu/~dustin/papers/ai_ruby_plugins/
@@ -64,6 +62,7 @@ Here is a list of ideas for contributing to the project:
 
   - PLDA - "A parallel C++ implementation of fast Gibbs sampling of Latent Dirichlet Allocation" (http://code.google.com/p/plda/)
   - SRILM utilities - Many n-gram utilities (http://www.speech.sri.com/projects/srilm/manpages/)
+  - RSemantic gem - "A document vector search with flexible matrix transforms for Ruby." (https://github.com/josephwilk/rsemantic/wiki/)
 
 **Math and Graph**
   - Tapas Kanugo has written very nice statistical package in Ruby (http://mastarpj.nict.go.jp/~mutiyama/software.html#docs) as well as a Hidden Markov Toolkit and a K-Means clustering toolkit.
