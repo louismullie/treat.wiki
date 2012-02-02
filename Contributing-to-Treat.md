@@ -11,42 +11,6 @@ Here is a list of ideas for contributing to the project:
   - NLTK -  "Open source Python modules for research and development in natural language processing and text analytics." (http://www.nltk.org/code)
   - LingPipe - "LingPipe is tool kit for processing text using computational linguistics." http://alias-i.com/lingpipe/
 
-**Chunkers**
-
-  - Tapas Kanugo has written a page segmentation utility (http://www.kanungo.com/software/software.html).
-
-**Parsers**
-
-  - PET Parser - "A platform for experimentation with efficient HPSG processing techniques." (http://heartofgold.dfki.de/PET.html)
-  - Berkeley Parser - "A natural language parser from UC Berkeley" (http://code.google.com/p/berkeleyparser/)
-  - Alpino Parser - "Alpino is a dependency parser for Dutch" (http://www.let.rug.nl/vannoord/alp/Alpino/)
-
-**Stemmers**
-
-
-  - Fast-stemmer - "Fast-stemmer is simply a wrapping around multithreaded Porter stemming algorithm."(https://github.com/romanbsd/fast-stemmer)
-  - Sphinx Stemmer - (https://github.com/joho/sphinx-stemmer-ruby-port/tree/master/ruby)
-
-**Taggers**
-
-  - Citar - "Citar is a simple part-of-speech tagger, based on a trigram Hidden Markov Model (HMM)." (https://github.com/danieldk/citar)
-  - Mark Watson has some C++ and C# utilities for text tagging (http://www.markwatson.com/opensource/)
-
-**Inflection**
-
-  - NLP gem - "Tools for processing polish language. Tokenization, scanning, categorization." (https://rubygems.org/gems/nlp)
-
-
-**Information Extraction**
-
-  - Mark Watson has a Java utility to identify human names and locations (http://www.markwatson.com/opensource/)
-
-**Machine Learning and Artificial Intelligence**
-
-  - Here is a good list artificial intelligence libraries in Ruby and Java: http://web.media.mit.edu/~dustin/papers/ai_ruby_plugins/
-  - SVMlight - "SVMlight is an implementation of Support Vector Machines (SVMs) in C." (http://svmlight.joachims.org/)
-  - GHMM - "The General Hidden Markov Model library (GHMM) is a freely available C library implementing efficient data structures and algorithms for basic and extended HMMs with discrete and continous emissions." (http://ghmm.org/)
-
 **Semantics, RDF and logical inference**
 
   - JAWS - "Java API for Wordnet Searching" (http://lyle.smu.edu/~tspell/jaws/index.html)
@@ -62,13 +26,41 @@ Here is a list of ideas for contributing to the project:
   - SRILM utilities - Many n-gram utilities (http://www.speech.sri.com/projects/srilm/manpages/)
   - RSemantic gem - "A document vector search with flexible matrix transforms for Ruby." (https://github.com/josephwilk/rsemantic/wiki/)
 
+
+**Machine Learning and Artificial Intelligence**
+
+  - Here is a good list artificial intelligence libraries in Ruby and Java: http://web.media.mit.edu/~dustin/papers/ai_ruby_plugins/
+  - SVMlight - "SVMlight is an implementation of Support Vector Machines (SVMs) in C." (http://svmlight.joachims.org/)
+  - GHMM - "The General Hidden Markov Model library (GHMM) is a freely available C library implementing efficient data structures and algorithms for basic and extended HMMs with discrete and continous emissions." (http://ghmm.org/)
+
+**Information Extraction**
+
+  - Mark Watson has a Java utility to identify human names and locations (http://www.markwatson.com/opensource/)
+
 **Math and Graph**
+
   - Tapas Kanugo has written very nice statistical package in Ruby (http://mastarpj.nict.go.jp/~mutiyama/software.html#docs) as well as a Hidden Markov Toolkit and a K-Means clustering toolkit.
   - ROOT - "ROOT is an object-oriented framework aimed at solving the data analysis challenges of high-energy physics" (has very nice Math and Graph modules) (http://root.cern.ch/root/HowtoRuby.html)
-nguage Modeling Toolkit - Many n-gram and word counting utilities. http://svr-www.eng.cam.ac.uk/~prc14/toolkit_documentation.html#text2wfreq
 
+**Parsers and Chunkers**
 
-**Optimization**
+  - Link Parser - "The Link Grammar Parser is a syntactic parser of English, based on link grammar." (http://www.link.cs.cmu.edu/link/api/index.html)
+  - PET Parser - "A platform for experimentation with efficient HPSG processing techniques." (http://heartofgold.dfki.de/PET.html)
+  - Berkeley Parser - "A natural language parser from UC Berkeley." (http://code.google.com/p/berkeleyparser/)
+  - Alpino Parser - "Alpino is a dependency parser for Dutch." (http://www.let.rug.nl/vannoord/alp/Alpino/)
+  - Tapas Kanugo has written a page chunking utility (http://www.kanungo.com/software/software.html).
 
-  - Optimize some of the algorithms using NArray - "This extension library incorporates fast calculation and easy manipulation of large numerical arrays into the Ruby language. " (http://narray.rubyforge.org/)
+**Stemmers**
+
+  - Fast-stemmer - "Wrappers for a multithreaded Porter stemming algorithm." (https://github.com/romanbsd/fast-stemmer)
+  - Sphinx Stemmer - (https://github.com/joho/sphinx-stemmer-ruby-port/tree/master/ruby)
+
+**Taggers**
+
+  - Citar - "Citar is a simple part-of-speech tagger, based on a trigram Hidden Markov Model (HMM)." (https://github.com/danieldk/citar)
+  - Mark Watson has some C++ and C# utilities for text tagging (http://www.markwatson.com/opensource/).
+
+**Inflection**
+
+  - NLP gem - "Tools for processing polish language. Tokenization, scanning, categorization." (https://rubygems.org/gems/nlp)
 	
