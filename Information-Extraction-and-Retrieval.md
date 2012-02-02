@@ -127,6 +127,40 @@ The following code extracts and highlights agent-verb-patient information from s
         ]
     )
 
-**Output of Relationship Extraction**
+**Semantic Relationship Extraction Output**
 
 The main verb is in green, the patient is in blue and the agent is in red. View the SVG file [here](http://www.louismullie.com/test-relationships.svg).
+
+**Named Entity and Coreference Resolution Extraction**
+
+    Treat.sweeten!
+    p = Paragraph "Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan. President Sarkozy is to meet Merkel next Tuesday in Berlin."
+
+    p.do(
+      :coreferences,
+      :visualize => [
+        :dot, {
+          :file => 'ner-coref-extraction.dot',
+          :colors => {
+            :green => lambda do |entity| 
+              entity.has?(:named_entity_tag) && 
+              entity.named_entity_tag == :person
+            end,
+            :blue => lambda do |entity| 
+              entity.has?(:named_entity_tag) &&
+              entity.named_entity_tag == :date
+            end,
+            :red => lambda do |entity| 
+              entity.has?(:named_entity_tag) &&
+              entity.named_entity_tag == :location
+            end
+          }
+        }
+      ]
+    )    
+
+**Named Entity and Coreference Resolution Extraction Output**
+
+![Output of Time Extraction](http://www.louismullie.com/ner-coref-extraction.svg)
+
+[SVG File](http://www.louismullie.com/ner-coref-extraction.svg)
