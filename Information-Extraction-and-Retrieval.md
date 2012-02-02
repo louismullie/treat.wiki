@@ -1,4 +1,4 @@
-**Text Collection**
+**Prerequisite: Setting up a Text Collection**
 
 To test the scripts on this page, you should have a small collection of texts to work with. For example, to get started, you can download a small sample collection of texts from The Economist [here](http://www.louismullie.com/economist.zip), and put the economist/ folder in the same directory as your script.
 
@@ -108,3 +108,22 @@ In the following figure, red indicates a phrase related to an event in the past 
 
 **Semantic Relationships Between Entities**
 
+The following code extracts and highlights agent-verb-patient information from sentences. Note that this is only available with the Enju parser until grammatical relations are supported for the Stanford Parser.
+
+    s = Sentence 'Merkel subjected Sarkozy to her fury on Monday.'
+
+    s.parse(:enju)
+
+    s.do(
+      :patient, :main_verb, :agent, 
+      :visualize =>
+        [:dot, {
+          :file => 'test-relationships.dot',
+          :colors => {
+            :green =>  lambda { |entity| entity.is_main_verb? },
+            :blue =>   lambda { |entity| entity.is_patient? },
+            :red =>    lambda { |entity| entity.is_agent? }
+            }
+          }
+        ]
+    )
