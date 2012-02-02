@@ -3,7 +3,7 @@
 * [Introduction](https://github.com/louismullie/treat/wiki/Using-Treat)
 * The Basics
 * [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts)
-* [Information Extraction and Retrieval](https://github.com/louismullie/treat/wiki/Information-Extraction-and-Retrieval)
+* [Information Extraction](https://github.com/louismullie/treat/wiki/Information-Extraction)
 
 
 **Operations available directly on strings and numbers**
