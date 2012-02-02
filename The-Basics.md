@@ -9,6 +9,19 @@
 
 **Operations available directly on strings and numbers**
 
+***Language Detection***
+
+    Treat.sweeten!
+    Treat.detect_language = :true
+
+    a = 'I know not with what weapons World War III will be fought, but World War IV will be fought with sticks and stones. - Albert Einstein'
+    b = 'El mundo de hoy no tiene sentido, así que ¿por qué debería pintar cuadros que lo tuvieran? - Pablo Picasso'
+    c = 'Un bon Allemand ne peut souffrir les Français, mais il boit volontiers les vins de France. - Goethe'
+
+    puts a.language # => :ger
+    puts b.language # => :esp
+    puts c.language # => :fra
+
 ***Basic lexical information***
 
 	puts 'run'.tag					# => "VB"
