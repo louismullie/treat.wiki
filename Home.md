@@ -24,7 +24,6 @@ This is an alpha release; expect things to be broken. A beta release should be a
 * Read the [latest documentation](http://rubydoc.info/github/louismullie/treat/master/frames)
 * Learn how to [install Treat](https://github.com/louismullie/treat/wiki/Installing-Treat)
 * Learn how to [use Treat](https://github.com/louismullie/treat/wiki/Using-Treat)
-* Learn how to [extend Treat](https://github.com/louismullie/treat/wiki/Extending-Treat)
 * Help out by [contributing to the project](https://github.com/louismullie/treat/wiki/Contributing-to-Treat)
 * For deeper information, see the list of [papers](https://github.com/louismullie/treat/wiki/Papers)
 
