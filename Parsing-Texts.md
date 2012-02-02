@@ -62,6 +62,6 @@ This also introduces two new commands: `chunk` and `segment`. The first command 
 
 **Example Output of the Enju Parser**
 
-See example output for Enju [here](http://www.louismullie.com/sentence-parsed-categorized-enju.svg)
+See example output for Enju [here](http://www.louismullie.com/sentence-parsed-categorized-enju.svg).
 
 Next section: [Information Extraction](https://github.com/louismullie/treat/wiki/Information-Extraction) >>
