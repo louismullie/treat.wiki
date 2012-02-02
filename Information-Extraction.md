@@ -165,6 +165,7 @@ View the SVG file [here](http://www.louismullie.com/test-relationships.svg). The
       ]
     )    
 
+> Note: to get only named entities (no coreferences) use: `p.do(:named_entity_tag, etc.)`
 > Note: this requires a lot of memory.
 
 **Named Entity and Coreference Resolution Extraction Output**
