@@ -10,12 +10,6 @@ Here is a list of ideas for contributing to the project, roughly in order of pri
   - Spidr gem - "Spidr is a versatile Ruby web spidering library that can spider a site, multiple domains, certain links or infinitely." (http://spidr.rubyforge.org/)
   - Ferret gem - "Ferret is an information retrieval library in the same vein as Apache Lucene." (https://github.com/dbalmain/ferret)
 
-**Toolkits**
-
-  - OpenNLP - "The Apache OpenNLP library is a machine learning based toolkit for the processing of natural language text. "(http://incubator.apache.org/opennlp/)
-  - NLTK -  "Open source Python modules for research and development in natural language processing and text analytics." (http://www.nltk.org/code)
-  - LingPipe - "LingPipe is tool kit for processing text using computational linguistics." http://alias-i.com/lingpipe/
-
 **Semantics, RDF and logical inference**
 
   - JAWS - "Java API for Wordnet Searching" (http://lyle.smu.edu/~tspell/jaws/index.html)
@@ -30,7 +24,6 @@ Here is a list of ideas for contributing to the project, roughly in order of pri
   - PLDA - "A parallel C++ implementation of fast Gibbs sampling of Latent Dirichlet Allocation" (http://code.google.com/p/plda/)
   - SRILM utilities - Many n-gram utilities (http://www.speech.sri.com/projects/srilm/manpages/)
   - RSemantic gem - "A document vector search with flexible matrix transforms for Ruby." (https://github.com/josephwilk/rsemantic/wiki/)
-
 
 **Machine Learning and Artificial Intelligence**
 
@@ -51,6 +44,13 @@ Here is a list of ideas for contributing to the project, roughly in order of pri
   - Alpino Parser - "Alpino is a dependency parser for Dutch." (http://www.let.rug.nl/vannoord/alp/Alpino/)
   - Tapas Kanugo has written a page chunking utility (http://www.kanungo.com/software/software.html).
 
+
+**Toolkits**
+
+  - OpenNLP - "The Apache OpenNLP library is a machine learning based toolkit for the processing of natural language text. "(http://incubator.apache.org/opennlp/)
+  - NLTK -  "Open source Python modules for research and development in natural language processing and text analytics." (http://www.nltk.org/code)
+  - LingPipe - "LingPipe is tool kit for processing text using computational linguistics." http://alias-i.com/lingpipe/
+
 **Stemmers**
 
   - Fast-stemmer - "Wrappers for a multithreaded Porter stemming algorithm." (https://github.com/romanbsd/fast-stemmer)
@@ -64,4 +64,3 @@ Here is a list of ideas for contributing to the project, roughly in order of pri
 **Inflection**
 
   - NLP gem - "Tools for processing polish language. Tokenization, scanning, categorization." (https://rubygems.org/gems/nlp)
-	
