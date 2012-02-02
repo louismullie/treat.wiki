@@ -5,6 +5,7 @@
 * [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts)
 * Information Extraction
 * [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages)
+* [Extending Treat](https://github.com/louismullie/treat/wiki/Extending-Treat)
 
 **Setting up a Text Collection**
 
