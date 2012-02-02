@@ -100,9 +100,9 @@ What it looks like:
 ![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized.svg)
 [SVG file](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized.svg)
 
-**Specifying workers for individual tasks**
+**Specifying workers**
 
-Each possible "task" can be performed on an entity by one or more "workers", which encapsulate knowledge about how to perform that task. You can specify the worker you want to "do" a certain task by using the following syntax:
+A "task" can be performed on an entity by any of several "workers", which encapsulate knowledge about how to perform that task. You can specify the worker you want to use to "do" a certain task by using the following syntax:
 
 	Treat.sweeten!
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
@@ -122,7 +122,7 @@ To keep the default annotator which would have been used using the shorter synta
 
 **Passing information to workers**
 
-Each annotator may take in a hash containing options to be passed to it. In that case, the name of the annotator and the hash of options to use are grouped in an array:
+Each worker may take in a hash containing options to be passed to it. In that case, the name of the work and the hash of options to use are grouped in an array:
 
     Treat.sweeten!
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
