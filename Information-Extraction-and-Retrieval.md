@@ -130,6 +130,4 @@ The following code extracts and highlights agent-verb-patient information from s
 
 **Output of Relationship Extraction**
 
-The main verb is in green, the patient is in blue and the agent is in red.
-
-View the SVG file [here](http://www.louismullie.com/test-relationships.svg)
+The main verb is in green, the patient is in blue and the agent is in red. View the SVG file [here](http://www.louismullie.com/test-relationships.svg).
