@@ -82,7 +82,7 @@ Notice the use of lambdas to colorize the graph based on whether a time event is
       :chunk, :segment, :parse, :time,
       :visualize => [
         :dot, {
-          :file => 'time-extraction.dot',
+          :file => 'time-extraction-stanford.dot',
           :colors => {
             :red => lambda { |entity| 
               entity.has?(:time) and
@@ -101,10 +101,10 @@ Notice the use of lambdas to colorize the graph based on whether a time event is
 
 In the following figure, red indicates a phrase related to an event in the past ("Obama and Sarkozy met on January 1st..."), while blue indicates an event in the future ("The French president Sarkozy is to meet Merkel next Tuesday.").
 
-![Output of Time Extraction](http://www.louismullie.com/time-extraction.svg)
+![Output of Time Extraction](http://www.louismullie.com/time-extraction-stanford.svg)
 
-[SVG File](http://www.louismullie.com/time-extraction.svg)
-
+[SVG File](http://www.louismullie.com/time-extraction-stanford.svg)
+See the corresponding graph had the Enju parser been used instead [here](http://www.louismullie.com/time-extraction-enju.svg).
 
 **Semantic Relationships Between Entities**
 
