@@ -90,7 +90,7 @@ What it looks like:
 ![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized.svg)
 [SVG file](http://www.louismullie.com/sentence-tokenized.svg)
 
-**Performing tasks with default workers**
+**Chaining tasks**
 
     Treat.sweeten!
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
