@@ -7,6 +7,6 @@
 * Working With Other Languages
 * [Extending Treat](https://github.com/louismullie/treat/wiki/Extending-Treat)
 
-**Under Construction**
+**Working With Other Languages**
 
-This feature is mostly implemented but unstable; support is planned for the next major version number.
+Coming soon.
