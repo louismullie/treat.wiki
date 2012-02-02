@@ -21,7 +21,7 @@ Then, require Treat to get started:
 
 ### Configuring language options
 
-Treat handles languages based on a few user-set options. If you are only working on English texts, you can skip right to section 3. Otherwise, you may want to set the following options (shown are default values):
+Treat handles languages based on a few user-set options. If you are only working on English texts, you can skip this. Otherwise, you may want to set the following options (shown are default values):
 
 * `Treat.default_language = :eng`, a three-letter (ISO-639-2) symbol representing the language to default to when detect_language is set to false. 
 * `Treat.detect_language = false`, a boolean value indicating whether Treat should try to detect the language of newly input text.
