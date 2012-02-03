@@ -29,3 +29,4 @@ On Mac OS X, it is easiest to use MacPorts to install the last four libraries:
 
     port install ocropus poppler antiword graphviz
 
+Next section: [Using Treat](https://github.com/louismullie/treat/wiki/Using-Treat) >>
