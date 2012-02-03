@@ -1,6 +1,6 @@
 **Install Treat**
 
-`(sudo) gem install treat`
+    (sudo) gem install treat
 
 This will also install all language-independent dependencies for Treat.
 
