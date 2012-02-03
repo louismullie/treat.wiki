@@ -13,11 +13,11 @@ This will install all default dependencies for English. You will be prompted to 
 
 **Download Stanford JAR files**
 
-To use any of the Stanford tools, the JAR files for the Stanford NLP utilities must be available under their respective folders in the /bin/ directory of the stanford-core-nlp gem ([more information](https://github.com/louismullie/stanford-core-nlp)).
+If you want to use any of the Stanford tools, be sure to [download the jar files](http://louismullie.com/stanford-core-nlp-english.zip) and place them in the /bin/ folder of the stanford-core-nlp gem. The package linked only has models for English, but several other languages are available. See the [stanford-core-nlp gem](https://github.com/louismullie/stanford-core-nlp) for more details.
 
-**Install Executables**
+**Install Binaries**
 
-You may want to install some of these libraries and make the executables available in your path. This is only necessary if you plan on using the corresponding feature:
+You may want to install some of these libraries and make the binary files available in your path. This is only necessary if you plan on using the feature supplied by the relevant binary.
 
 * The [Enju Parser](http://www-tsujii.is.s.u-tokyo.ac.jp/downloads/downloads.cgi) to parse English text.
 * The [Google Ocropus OCR Engine](http://code.google.com/p/ocropus/downloads/list) to read image files.
