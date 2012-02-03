@@ -13,11 +13,11 @@ This will install all default dependencies for English. You will be prompted to 
 
 **Install External Libraries**
 
-***Download Stanford JAR files***
+***1. Download Stanford JAR files***
 
 To use any of the Stanford tools, the JAR files for the Stanford NLP utilities must be available under their respective folders in the /bin/ directory of the stanford-core-nlp gem ([more information](https://github.com/louismullie/stanford-core-nlp)).
 
-***Install Executables***
+***2. Install Executables***
 
 You may want to install some of these libraries and make the executables available in your path. This is only necessary if you plan on using the corresponding feature:
 
