@@ -72,11 +72,14 @@
 	
 	# Create a sentence
 	s = Sentence 'Welcome to Treat!'
-	
+
+	# Create a sentence
+	s = Section "A small text\nHello world!'
+		
 	# Format X can be txt|doc|html|htm|yaml|yml|abw|odt|pdf|jpg|gif|png		
 	d = Document 'text.X'	
 	
-	# Folder is recursively searched for files with any of the formats above.		
+	# Folder is recursively searched for files with any of the formats above		
 	c = Collection 'folder'
 
 **Creating a sentence, tokenizing it and outputting it in different ways, and serializing it**
