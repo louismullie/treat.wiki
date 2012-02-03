@@ -17,7 +17,9 @@ Extending Treat within your program is extremely simple. You can dynamically def
 
     puts 'dummy'.stem(:dummy) # => dumm 
 
-Here is a sentence splitter that naively splits on space characters:
+Here is a tokenizer that naively splits on space characters:
+    
+    Treat.sweeten!
 
     Treat::Processors::Tokenizers.add(:dummy) do |sentence, options={}| 
       sentence.to_s.split(' ').each do |token|
@@ -25,4 +27,5 @@ Here is a sentence splitter that naively splits on space characters:
       end
     end
 
-    'A sentence to tokenize.'.tokenize(:dummy).print_tree # => dumm
+    s = Sentence 'A sentence to tokenize.'
+    s.tokenize(:dummy).print_tree
