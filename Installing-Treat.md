@@ -11,13 +11,11 @@ This will also install all language-independent dependencies for Treat.
 
 This will install all default dependencies for English. You will be prompted to determine whether you want to install additional optional dependencies.
 
-**Install Command-Line Utilities**
-
-***1. Download Stanford JAR files***
+**Download Stanford JAR files**
 
 To use any of the Stanford tools, the JAR files for the Stanford NLP utilities must be available under their respective folders in the /bin/ directory of the stanford-core-nlp gem ([more information](https://github.com/louismullie/stanford-core-nlp)).
 
-***2. Install Executables***
+**Install Executables**
 
 You may want to install some of these libraries and make the executables available in your path. This is only necessary if you plan on using the corresponding feature:
 
