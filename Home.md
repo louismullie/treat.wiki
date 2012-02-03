@@ -6,7 +6,7 @@ This is an alpha release; expect things to be broken. A beta release should be a
 
 **Current features**
 
-* Text extractors for PDF, HTML, XML, Word, AbiWord, OpenOffice and image (PNG, JPG, GIF) files (Ocropus)
+* Text extractors for PDF, HTML, XML, Word, AbiWord, OpenOffice and image files (Ocropus)
 * Text chunkers, sentence segmenters, tokenizers, and parsers for several languages (Stanford & Enju)
 * Word inflectors, including stemmers, conjugators, declensors, and number inflection
 * Lexical resources (WordNet interface, several POS taggers)
