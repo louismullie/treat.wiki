@@ -9,7 +9,7 @@ This will also install all language-independent dependencies for Treat.
     require 'treat'
     Treat.install(:english)
 
-This will install all default dependencies for English. You will be prompted to determine whether to install additional optional dependencies.
+This will install all default dependencies for English. You will be prompted to determine whether you want to install additional optional dependencies.
 
 **Install Command-Line Utilities**
 
