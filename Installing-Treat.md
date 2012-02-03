@@ -11,7 +11,7 @@ This will also install all language-independent dependencies for Treat.
 
 This will install all default dependencies for English. You will be prompted to determine whether to install additional optional dependencies.
 
-**Install External Libraries**
+**Install Command-Line Utilities**
 
 ***1. Download Stanford JAR files***
 
