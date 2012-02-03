@@ -27,10 +27,6 @@ Treat handles languages based on a few user-set options. If you are only working
 * `Treat.detect_language = false`, a boolean value indicating whether Treat should try to detect the language of newly input text.
 * `Treat.language_detection_level = :sentence`,  a symbol representing the finest level at which language detection should be performed if detect_language is true.
 
-### Configuring the path to the Stanford JAR files
-
-If you want to use any of the Stanford tools, be sure to [download the jar files](http://louismullie.com/stanford-core-nlp-english.zip) and place them in the /bin/ folder of the stanford-core-nlp gem. The package linked only has models for English. See the [stanford-core-nlp gem](https://github.com/louismullie/stanford-core-nlp) for more details and for how to add modules for other languages. 
-
 ### Configuring syntactic sugar
 
 Treat provides syntactic sugar for the easy creation of entities, documents and collections. Turn it on as follows: `Treat.sweeten!`.
