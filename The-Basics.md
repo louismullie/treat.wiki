@@ -73,7 +73,7 @@
 	# Create a sentence
 	s = Sentence 'Welcome to Treat!'
 	
-	# Format X can be txt|xml|doc|html|htm|yaml|yml|abw|odt|pdf|jpg|gif|png		
+	# Format X can be txt|doc|html|htm|yaml|yml|abw|odt|pdf|jpg|gif|png		
 	d = Document 'text.X'	
 	
 	# Folder is recursively searched for files with any of the formats above.		
