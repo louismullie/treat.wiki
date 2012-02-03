@@ -1,23 +1,23 @@
-1. Install Treat
+**Install Treat**
 
 `(sudo) gem install treat`
 
 This will also install all language-independent dependencies for Treat.
 
-2. Install Language-Dependent Dependencies
+**Install Language-Dependent Dependencies**
 
     require 'treat'
     Treat.install(:english)
 
 This will install all default dependencies for English. You will be prompted to determine whether to install additional optional dependencies.
 
-3. Install External Libraries
+**Install External Libraries**
 
-a) Download Stanford JAR files
+***Download Stanford JAR files***
 
 To use any of the Stanford tools, the JAR files for the Stanford NLP utilities must be available under their respective folders in the /bin/ directory of the stanford-core-nlp gem ([more information](https://github.com/louismullie/stanford-core-nlp)).
 
-b) Install Executables
+***Install Executables***
 
 You may want to install some of these libraries and make the executables available in your path. This is only necessary if you plan on using the corresponding feature:
 
