@@ -25,7 +25,7 @@ You may want to install some of these libraries and make the executables availab
 * The [Antiword MS Word Document Reader](http://www.winfield.demon.nl/) to read DOC files.
 * The [Graphviz Graph Visualizer](http://www.graphviz.org/) to visualize and export DOT graphs.
 
-On Mac OS X, it is easiest to use MacPorts to install the last five libraries:
+On Mac OS X, it is easiest to use MacPorts to install the last four libraries:
 
     port install ocropus poppler antiword graphviz
 
