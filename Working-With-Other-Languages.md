@@ -9,4 +9,10 @@
 
 **Working With Other Languages**
 
-Coming soon.
+Current support for other languages is as follows:
+
+- Chunkers
+- Parsers
+- Segmenters
+- Tokenizers
+- Taggers
