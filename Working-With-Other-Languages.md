@@ -11,8 +11,21 @@
 
 Current support for other languages is as follows:
 
-- Chunkers
-- Parsers
-- Segmenters
-- Tokenizers
-- Taggers
+- Parsers: English, French, German, [Arabic, Chinese in theory but untested].
+- Segmenters: trained models are available for Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Polish, Portuguese, Russian, Spanish and Swedish.
+- Tokenizers: the English ones will work for most latin languages.
+- Taggers: English, French, German, [Arabic, Chinese in theory, but untested].
+
+Example:
+
+    Treat.sweeten!
+    Treat.detect_language = true
+
+    a = Sentence 'I want to know God\'s thoughts; the rest are details. - Albert Einstein'
+    b = Sentence 'Un bon Allemand ne peut souffrir les Français, mais il boit volontiers les vins de France. - Goethe'
+    c = Sentence 'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen. - Friedrich Nietzsche'
+
+    [a, b, c].each do |s|
+      s.do(:segment, :tokenize, :tag)
+      s.print_tree
+    end
