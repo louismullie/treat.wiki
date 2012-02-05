@@ -33,12 +33,11 @@ Example: segmenting and tokenizing.
 
 Example: 
 
-Treat.sweeten!
-Treat.detect_language = true
-Treat.language_detection_level = :sentence
+    Treat.sweeten!
+    Treat.detect_language = true
+    Treat.language_detection_level = :sentence
 
-p = Paragraph 'I want to know God\'s thoughts; the rest are details - Albert Einstein.' +
-    'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen - Friedrich Nietzsche.' +
-    'Un bon Allemand ne peut souffrir les Français, mais il boit volontiers les vins de France - Goethe.' 
+    p = Paragraph 'I want to know God\'s thoughts; the rest are details - Albert Einstein.' +
+        'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen - Friedrich Nietzsche.'
 
-p.do(:segment, :tokenize, :tag, :category, :visualize => [:dot, {:file => 'test.dot'}])
+    p.do(:segment, :tokenize, :tag, :category, :visualize => [:dot, {:file => 'test.dot'}])
