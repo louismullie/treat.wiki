@@ -46,8 +46,11 @@ In the following figure, red indicates a phrase related to an event in the past 
 
 **Semantic Relationships Between Entities**
 
-The following code extracts and highlights agent-verb-patient information from sentences. Note that this is only available with the Enju parser until grammatical relations are supported for the Stanford Parser.
+The following code extracts and highlights agent-verb-patient information from sentences. 
 
+> Note: This is only available with the Enju parser until grammatical relations are supported for the Stanford Parser.
+
+    Treat.sweeten!
     s = Sentence 'Merkel subjected Sarkozy to her fury on Monday.'
 
     s.parse(:enju)
