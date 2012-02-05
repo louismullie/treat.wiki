@@ -9,7 +9,7 @@ This is an alpha release; expect things to be broken. A beta release should be a
 * Text extractors for PDF, HTML, XML, Word, AbiWord, OpenOffice and image formats (Ocropus)
 * Text chunkers, sentence segmenters, tokenizers, and parsers for several languages (Stanford & Enju)
 * Word inflectors, including stemmers, conjugators, declensors, and number inflection
-* Lexical resources (WordNet interface, several POS taggers)
+* Lexical resources (WordNet interface, several POS taggers for English, Stanford taggers for several languages)
 * Language, date, time and named entity extraction, as well as coreference resolution
 * Topic extraction (LDA or Reuters-trained model)
 * Simple text statistics (frequency, TF*IDF)
