@@ -31,6 +31,8 @@ Notice that we filter out every section (and their children) when calling the DO
       ]
     )
 
+> Warning: TF*IDF is currently pretty slow; it will be optimized soon.
+
 **Output of Keyword Extraction using only TF*IDF**
 
 ![Output of Keyword Extraction](http://www.louismullie.com/collection-tfidf-keywords.svg)
