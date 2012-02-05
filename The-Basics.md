@@ -103,7 +103,7 @@
 	puts s.short_value
 	
 	# Create a DOT graph (visualize with Graphviz)
-	s.visualize(:dot, :file => 'test.dot')
+	s.visualize(:dot, :file => 'test-tokenizing.dot')
 	
 	# Serialize
 	s.serialize(:yaml, :file => 'test.yaml')
@@ -122,7 +122,7 @@ What it looks like:
     Treat.sweeten!
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
     s.do(:tokenize, :stem, :tag, :category)
-    s.visualize(:dot, :file => 'test.dot')
+    s.visualize(:dot, :file => 'test-chaining.dot')
 
 ![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized.svg)
 [SVG file](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized.svg)
@@ -134,7 +134,7 @@ A "task" can be performed on an entity by any of several "workers", which encaps
 	Treat.sweeten!
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
 	s.do(:tokenize, :stem => :porter_c, :tag => :stanford, :category => :default)
-	s.visualize(:dot, :file => 'test.dot')
+	s.visualize(:dot, :file => 'test-alternative-chaining.dot')
 	
 Here, we switch from the default Ruby simplified Porter tagger to a faster, more precise Porter tagger written in C. We also switch from a default Brill tagger (C extension) to the Stanford tagger (written in Java). 
 	
@@ -164,10 +164,10 @@ Each worker may take in a hash containing options to be passed to it. In that ca
         }], 
       :category => :default,
       :visualize => [
-            :dot, { :file => 'test.dot' }
+            :dot, { :file => 'test-chaining-with-opts.dot' }
          ],
       :serialize => [
-            :xml, {:file => 'test.xml'}
+            :xml, {:file => 'test-chaining-with-opts.xml'}
          ]
     )
 
