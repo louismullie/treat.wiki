@@ -8,28 +8,34 @@
 * [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages)
 * [Extending Treat](https://github.com/louismullie/treat/wiki/Extending-Treat)
 
-**Time Extraction**
+**Date and Time Extraction**
 
-Notice the use of lambdas to colorize the graph based on whether a time event is in the past or the future.
+The annotation :date supports a variety of date formats, and the annotation :time parses natural language expressions describing events in time.
 
     Treat.sweeten!
     s = Section  "A walk in the park\n"+
     'Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan. ' +
     'The French president Sarkozy is to meet Merkel next Tuesday.'
 
+require 'date'
+Treat.sweeten!
+s = Section  "A walk in the park\n"+
+'Obama and Sarkozy will announce tomorrow that they will meet every Thursday to investigate the possibility of a new rescue plan. ' + 
+'The French president Sarkozy is to meet Merkel next Wednesday. They will make a press conference at 5:00 PM.'
+
     s.do(
-      :chunk, :segment, :parse, :time,
+      :chunk, :segment, :parse, :time, :date,
       :visualize => [
         :dot, {
-          :file => 'time-extraction.dot',
+          :file => 'test-date-time-extraction.dot',
           :colors => {
             :red => lambda { |entity| 
               entity.has?(:time) and
-              entity.time[:start_time] < DateTime.now 
+              entity.time.start < DateTime.now
             },
             :blue => lambda { |entity| 
               entity.has?(:time) and
-              entity.time[:start_time] > DateTime.now 
+              entity.time.start > DateTime.now
             }
           }
         }
