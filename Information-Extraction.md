@@ -130,4 +130,4 @@ Person names are in green, date/time information is in blue, and location inform
 
 View the SVG file [here](http://www.louismullie.com/topic-extraction-reuters.svg). 
 
-Next section: [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages) >>
+Next section: [Information Retrieval](https://github.com/louismullie/treat/wiki/Information-Retrieval) >>
