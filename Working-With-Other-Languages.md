@@ -15,8 +15,9 @@ Current support for other languages is as follows:
 - Segmenters: trained models are available for Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Polish, Portuguese, Russian, Spanish and Swedish.
 - Tokenizers: the English ones will work for most latin languages.
 - Taggers: English, French, German, [Arabic, Chinese in theory, but untested].
+- Tag sets: Penn for English, Negra for German, Penn Chinese for Chinese, simplified tag set for French.
 
-Example:
+Example: segmenting and tokenizing.
 
     Treat.sweeten!
     Treat.detect_language = true
@@ -29,3 +30,15 @@ Example:
       s.do(:segment, :tokenize, :tag)
       s.print_tree
     end
+
+Example: 
+
+Treat.sweeten!
+Treat.detect_language = true
+Treat.language_detection_level = :sentence
+
+p = Paragraph 'I want to know God\'s thoughts; the rest are details - Albert Einstein.' +
+    'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen - Friedrich Nietzsche.' +
+    'Un bon Allemand ne peut souffrir les Français, mais il boit volontiers les vins de France - Goethe.' 
+
+p.do(:segment, :tokenize, :tag, :category, :visualize => [:dot, {:file => 'test.dot'}])
