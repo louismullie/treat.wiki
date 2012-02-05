@@ -155,21 +155,16 @@ Each worker may take in a hash containing options to be passed to it. In that ca
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
     s.tokenize
     s.do(
-      :tokenize,
       :stem => :porter_c, 
       :tag => [
             :stanford, {
             :silence => true, 
             :log_to_file => 'log.txt'
         }], 
-      :category => :default,
-      :visualize => [
-            :dot, { :file => 'test-chaining-with-opts.dot' }
-         ],
-      :serialize => [
-            :xml, {:file => 'test-xml.xml'}
-         ]
+      :category => :default
     )
+    s.visualize(:dot, :file => 'test-chaining-with-opts.dot')
+    s.serialize(:xml, :file => 'test-xml.xml')
 
 You can see a sample XML output [here](https://gist.github.com/1748343).
 
