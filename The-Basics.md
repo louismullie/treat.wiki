@@ -171,6 +171,6 @@ Each worker may take in a hash containing options to be passed to it. In that ca
          ]
     )
 
-This completes the basics of Treat.
+You can see a sample XML output [here](https://gist.github.com/1748343).
 
 Next section: [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts) >>
