@@ -40,7 +40,7 @@ Here's how to colorize the graph, like in the output example below:
         :blue => lambda { |entity| entity.type == :word && entity.category == :noun },
         :red => lambda { |entity| entity.type == :word && entity.category == :verb }
       }
-   )
+    )
 
 This also introduces two new commands: `chunk` and `segment`. The first command separates a text into titles and paragraphs. The second command separates a text into sentences. 
 
