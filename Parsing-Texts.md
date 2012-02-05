@@ -28,18 +28,19 @@ The Stanford Parser is the default parser for all languages and does not need to
                  'Obama and Sarkozy met this friday to investigate the possibility of a new rescue plan. ' +
                  'The French president Sarkozy is to meet Merkel next Tuesday.'
              
-    s.do(
-      :chunk, :segment, :parse, 
-      :visualize => [
-        :dot, {
-          :file => 'test-stanford-parser.dot',
-          :colors => {
-            :blue => lambda { |entity| entity.type == :word && entity.category == :noun },
-            :red => lambda { |entity| entity.type == :word && entity.category == :verb }
-          }
-        } 
-      ]
-    )
+    s.chunk.segment.parse
+    s.visualize(:dot, file => 'test-stanford-parser.dot')
+
+Here's how to colorize the graph, like in the output example below:
+
+    s.visualize(
+      :dot,
+      :file => 'test-stanford-parser.dot',
+      :colors => {
+        :blue => lambda { |entity| entity.type == :word && entity.category == :noun },
+        :red => lambda { |entity| entity.type == :word && entity.category == :verb }
+      }
+   )
 
 This also introduces two new commands: `chunk` and `segment`. The first command separates a text into titles and paragraphs. The second command separates a text into sentences. 
 
@@ -57,15 +58,9 @@ This also introduces two new commands: `chunk` and `segment`. The first command 
                  'Obama and Sarkozy met this friday to investigate the possibility of a new rescue plan. ' +
                  'The French president Sarkozy is to meet Merkel next Tuesday.'
              
-    s.do(
-      :chunk, :segment, 
-      :parse => :enju,
-      :visualize => 
-        [ :dot, {
-            :file => 'test-enju-parser.dot'
-          }
-        ]
-    )
+
+    s.chunk.segment.parse(:enju)
+    s.visualize(:dot, file => 'test-enju-parser.dot')
 
 **Example Output of the Enju Parser**
 
