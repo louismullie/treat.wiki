@@ -1,4 +1,3 @@
-
 **Setting up a Text Collection**
 
 To test the scripts on this page, you should have a small collection of texts to work with. For example, to get started, you can download a small sample collection of texts from The Economist [here](http://www.louismullie.com/economist.zip), and put the economist/ folder in the same directory as your script.
@@ -66,3 +65,5 @@ This exemplifies well the power of Treat's syntax. This algorithm retrieves topi
 ![Output of Keyword Extraction](http://www.louismullie.com/collection-lda-keywords.svg)
 
 [SVG File](http://www.louismullie.com/collection-lda-keywords.svg)
+
+Next section: [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages) >>
