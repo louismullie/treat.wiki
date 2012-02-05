@@ -17,7 +17,7 @@ Current support for other languages is as follows:
 - Taggers: English, French, German, [Arabic, Chinese in theory, but untested].
 - Tag sets: Penn for English, Negra for German, Penn Chinese for Chinese, simplified tag set for French.
 
-Example: segmenting and tokenizing.
+**Segmenting and tokenizing**
 
     Treat.sweeten!
     Treat.detect_language = true
@@ -31,7 +31,7 @@ Example: segmenting and tokenizing.
       s.print_tree
     end
 
-Example: 
+**POS Tagging with multiple languages in the same text**
 
     Treat.sweeten!
     Treat.detect_language = true
@@ -41,3 +41,9 @@ Example:
         'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen - Friedrich Nietzsche.'
 
     p.do(:segment, :tokenize, :tag, :category, :visualize => [:dot, {:file => 'test.dot'}])
+
+**Example output of POS tagging with multiple languages in the same text**
+
+![Multilingual POS Tagging](http://www.louismullie.com/multilingual-tagging.svg)
+
+[SVG File](http://www.louismullie.com/multilingual-tagging.svg)
