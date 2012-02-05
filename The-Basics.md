@@ -74,7 +74,7 @@
 	s = Sentence 'Welcome to Treat!'
 
 	# Create a sentence
-	s = Section "A small text\nHello world!'
+	s = Section "A small text\nHello world!"
 		
 	# Format X can be txt|doc|html|htm|yaml|yml|abw|odt|pdf|jpg|gif|png		
 	d = Document 'text.X'	
