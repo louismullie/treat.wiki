@@ -80,7 +80,6 @@ View the SVG file [here](http://www.louismullie.com/test-relationships.svg). The
         "President Sarkozy is to meet Merkel next Tuesday in Berlin."
 
     p.do(
-      :segment, :tokenize,
       :coreferences,
       :visualize => [
         :dot, {
