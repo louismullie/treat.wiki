@@ -119,13 +119,11 @@ Person names are in green, date/time information is in blue, and location inform
 
     s = Paragraph 'Michigan, Ohio (Reuters) - Unfortunately, the RadioShack is closing.'
 
-    s.segment.tokenize.topics
     s.do(
       :segment, :tokenize, :topics,
       :visualize => [
           :dot, {
-            :file => 'test.dot',
-            :filter_out => [:token]
+            :file => 'test.dot'
           }
         ]
     )    
