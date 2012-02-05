@@ -31,8 +31,13 @@ The Stanford Parser is the default parser for all languages and does not need to
     s.do(
       :chunk, :segment, :parse, 
       :visualize => [
-        :dot, 
-        {:file => 'test-stanford-parser.dot'} 
+        :dot, {
+          :file => 'test-stanford-parser.dot',
+          :colors => {
+            :blue => lambda { |entity| entity.type == :word && entity.category == :noun },
+            :red => lambda { |entity| entity.type == :word && entity.category == :verb }
+          }
+        } 
       ]
     )
 
