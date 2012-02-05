@@ -44,6 +44,5 @@ Current support for other languages is as follows:
 
 **Example output of POS tagging with multiple languages in the same text**
 
-![Multilingual POS Tagging](http://www.louismullie.com/multilingual-tagging.svg)
 
 [SVG File](http://www.louismullie.com/multilingual-tagging.svg)
