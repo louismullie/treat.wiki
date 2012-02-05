@@ -27,7 +27,7 @@ Notice that we filter out every section (and their children) when calling the DO
       :visualize => [
         :dot, { 
           :file => 'test-tfidf.dot', 
-          :filter_out => [:section] 
+          :remove_types => [:section] 
         }
       ]
     )
@@ -65,7 +65,7 @@ This exemplifies well the power of Treat's syntax. This algorithm retrieves topi
       :visualize => [
         :dot, { 
            :file => 'test-lda-tfidf.dot', 
-           :filter_out => [:section]
+           :remove_types => [:section]
         }
       ]
     )
