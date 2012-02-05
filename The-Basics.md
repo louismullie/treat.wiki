@@ -106,10 +106,10 @@
 	s.visualize(:dot, :file => 'test-tokenizing.dot')
 	
 	# Serialize
-	s.serialize(:yaml, :file => 'test.yaml')
+	s.serialize(:yaml, :file => 'test-yaml.yaml')
 	
 	# Reopen the file
-	s2 = Sentence 'test.yaml'
+	s2 = Sentence 'test-yaml.yaml'
 	puts s.id == s2.id # => true
 
 What it looks like:
@@ -167,7 +167,7 @@ Each worker may take in a hash containing options to be passed to it. In that ca
             :dot, { :file => 'test-chaining-with-opts.dot' }
          ],
       :serialize => [
-            :xml, {:file => 'test-chaining-with-opts.xml'}
+            :xml, {:file => 'test-xml.xml'}
          ]
     )
 
