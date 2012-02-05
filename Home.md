@@ -16,7 +16,6 @@ This is an alpha release; expect things to be broken. A beta release should be a
 * Serialization of annotated entities to YAML or XML format
 * Visualization in friendly ASCII, directed graph (DOT) and tag-bracketed formats
 * Linguistic resources, including full ISO-639-1 and ISO-639-2 support
-* Syntactic sugar to create complex queries intuitively
 
 **Resources**
 
