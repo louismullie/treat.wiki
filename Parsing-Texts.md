@@ -28,7 +28,7 @@ The Stanford Parser is the default parser for all languages and does not need to
                  'Obama and Sarkozy met this friday to investigate the possibility of a new rescue plan. ' +
                  'The French president Sarkozy is to meet Merkel next Tuesday.'
              
-    s.chunk.segment.parse
+    s.do(:chunk, :segment, :parse)
     s.visualize(:dot, :file => 'test-stanford-parser.dot')
 
 Here's how to colorize the graph, like in the output example below, with nouns in blue and verbs in ved:
