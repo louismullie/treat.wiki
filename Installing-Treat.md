@@ -30,7 +30,7 @@ Place the content of the archive /bin/ folder of the stanford-core-nlp gem. See 
 
 You may want to install some of these libraries and make the binary files available in your path. This is only necessary if you plan on using the feature supplied by the relevant binary.
 
-* The [Enju Parser](http://www-tsujii.is.s.u-tokyo.ac.jp/downloads/downloads.cgi) to parse English text.
+* The [Enju Parser](http://www-tsujii.is.s.u-tokyo.ac.jp/downloads/downloads.cgi) for deep parsing of English text.
 * The [Google Ocropus OCR Engine](http://code.google.com/p/ocropus/downloads/list) to read image files.
 * The [Poppler text utilities](http://poppler.freedesktop.org/) to read PDF files.
 * The [Antiword MS Word Document Reader](http://www.winfield.demon.nl/) to read DOC files.
