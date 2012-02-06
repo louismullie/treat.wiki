@@ -10,8 +10,8 @@ Treat is a Ruby toolkit that bridges a range of existing tools for natural langu
 * Topic extraction (LDA or Reuters-trained model)
 * Simple text statistics (frequency, TF*IDF)
 * Serialization of annotated entities to YAML or XML format
-* Visualization in friendly ASCII, directed graph (DOT) and tag-bracketed formats
-* Linguistic resources, including full ISO-639-1 and ISO-639-2 support
+* Visualization in ASCII tree, directed graph (DOT) and tag-bracketed (standoff) formats
+* Linguistic resources, including full ISO-639-1 and ISO-639-2 support, and tag alignments for five treebanks.
 
 **Resources**
 
