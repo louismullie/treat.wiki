@@ -40,7 +40,39 @@ Notice that we filter out every section (and their children) when calling the DO
 
 [SVG File](http://www.louismullie.com/collection-tfidf-keywords.svg)
 
-**Advanced Keyword Extraction using LDA combined with TF*IDF**
+**Getting LDA Topics**
+
+LDA allows you to retrieve clusters of topics within documents.
+
+    require 'treat'
+    Treat.sweeten!
+    c = Collection 'economist'
+
+    c.do(:chunk, :segment, :tokenize)
+
+    puts c.topic_words(
+      :lda,
+      :num_topics => 10,
+      :words_per_topic => 5,
+      :iterations => 20
+    ).inspect
+
+**Sample LDA output**
+
+    {
+      0=>["square", "music", "sunlight", "electric", "consume"], 
+      1=>["solar", "power", "battery", "rukus", "show"], 
+      2=>["euro", "sarkozy", "mr", "merkel", "fiscal"], 
+      3=>["mr", "huntsman", "government", "smaller", "loyalty"], 
+      4=>["risk", "basel", "banks", "trading", "charges"],
+      5=>["mr", "hand", "re-orientation", "readily", "bank"], 
+      6=>["economy", "jan", "recall", "america", "countries"], 
+      7=>["mr", "orban", "government", "bajnai", "bank"], 
+      8=>["'", "america", "ad", "president", "countries"], 
+      9=>["banks", "ecb", "funding", "bank", "loans"]
+    }
+
+**Keyword Extraction using LDA combined with TF*IDF**
 
 This exemplifies well the power of Treat's syntax. This algorithm retrieves topic words from the collection using LDA and then selects the highest ranking topic words in terms of TF*IDF to assign keywords to a document.
 
