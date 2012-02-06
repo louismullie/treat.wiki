@@ -1,8 +1,4 @@
-Treat is a toolkit that bridges a range of existing tools for natural language processing and computational linguistics.
-
-***Warning***
-
-This is an alpha release; expect things to be broken. A beta release should be available within the next week. The Wiki is also currently under construction.
+Treat is a Ruby toolkit that bridges a range of existing tools for natural language processing and computational linguistics.
 
 **Current features**
 
