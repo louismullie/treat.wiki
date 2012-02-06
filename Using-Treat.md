@@ -36,7 +36,7 @@ Treat provides syntactic sugar for the easy creation of entities, documents and 
 
 ### Recap
 
-Make sure you have at least the following lines at the top of your code before you begin:
+Make sure you have at least the following line(s) at the top of your code before you begin:
 
     # (optional) encoding: some-encoding
     require 'treat'
