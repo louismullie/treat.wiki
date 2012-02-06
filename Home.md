@@ -22,6 +22,14 @@ Treat is a toolkit that bridges a range of existing tools for natural language p
 * View a list of [papers](https://github.com/louismullie/treat/wiki/Papers) about tools included in this toolkit.
 * Tutorials coming soon!
 
+**Caveats/Planned features**
+
+* Information retrieval features are currently very limited. I am planning to integrate support for [Ferret](https://github.com/dbalmain/ferret) and [Spider](http://spidr.rubyforge.org/).
+* The few native Ruby statistics algorithms are slow. Some of the highly recursive code in the core Tree and Entity classes will be ported to inline C.
+* XML unserializer is currently broken; it will need to be fixed.
+* The API to the Stanford Coreference Resolver and the NER system will need to be integrated with the parser to allow retrieval of coreferences/tags at the same time as the parse tree. Currently, it is only possible to retrieve them separately.
+* Tests need to be improved for extractors and processors.
+
 **License**
 
 This software is released under the [GPL License](https://github.com/louismullie/treat/wiki/License-Information) and includes software released under the GPL, Ruby, Apache 2.0 and MIT licenses.
