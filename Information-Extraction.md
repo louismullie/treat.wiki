@@ -105,11 +105,11 @@ Person names are in green, date/time information is in blue, and location inform
 
     s.do(
       :segment, :tokenize, :topics,
-      :visualize => [:dot, {:file => 'test.dot'}]
+      :visualize => [:dot, {:file => 'test-topics-reuters.dot'}]
     )    
 
 **Output of Text Categorization/Topic Assignment using a Reuters-trained Corpus**
 
-View the SVG file [here](http://www.louismullie.com/topic-extraction-reuters.svg). 
+View the SVG file [here](http://www.louismullie.com/test-topics-reuters.svg). 
 
 Next section: [Information Retrieval](https://github.com/louismullie/treat/wiki/Information-Retrieval) >>
