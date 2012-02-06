@@ -19,7 +19,7 @@ The annotation :date supports a variety of date formats, and the annotation :tim
     s.do(
       :chunk, :segment, :parse, :time, :date,
       :visualize => [:dot, {:file => 'test-date-time-extraction.dot'}]
-   )
+    )
 
 **Output of Time Extraction**
 
