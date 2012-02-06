@@ -1,4 +1,4 @@
-Treat is a Ruby toolkit that bridges a range of existing tools for natural language processing and computational linguistics.
+Treat is a toolkit that bridges a range of existing tools for natural language processing and computational linguistics.
 
 **Current features**
 
