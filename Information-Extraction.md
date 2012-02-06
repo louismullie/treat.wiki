@@ -15,7 +15,7 @@ The annotation :date supports a variety of date formats, and the annotation :tim
     require 'date'
     Treat.sweeten!
     s = Section  "A bad day for leaders\n2011-12-23 - Obama and Sarkozy announced that they will start meeting every Tuesday."
-
+   
     s.do(
       :chunk, :segment, :parse, :time, :date,
       :visualize => [:dot, {:file => 'test-date-time-extraction.dot'}]
@@ -23,7 +23,7 @@ The annotation :date supports a variety of date formats, and the annotation :tim
 
 **Output of Time Extraction**
 
-In the following figure, red indicates a phrase related to an event in the past, while blue indicates an event in the future, and green indicates a formatted date. See [this gist](https://gist.github.com/1748600) to learn how to colorize the graph like in the example.
+In the following figure, red indicates a phrase related to an event in the past, while blue indicates an event in the future, and green indicates a formatted date (e.g. 2011/02/20). See [this gist](https://gist.github.com/1748600) to learn how to colorize the graph like in the example.
 
 ![Output of Time Extraction](http://www.louismullie.com/time-extraction-stanford.svg)
 
