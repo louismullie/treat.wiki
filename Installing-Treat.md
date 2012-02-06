@@ -6,16 +6,12 @@ This will also install all language-independent dependencies for Treat.
 
 **2. Install Language-Dependent Dependencies**
 
-Create a Ruby script with the following lines:
+Currently, additional dependencies are only required for the English language. If you need to install these, run `(sudo) irb` and type in the following lines:
 
     require 'treat'
     Treat.install(:english)
 
-And run:
-
-    (sudo) ruby script.rb
-
-This will install all default dependencies for English. You will be prompted to determine whether you want to install additional optional dependencies (you can always install them later if you need them).
+You will be prompted to determine whether you want to install additional optional dependencies (you can always install them later if you need them).
 
 **3. Download Stanford JAR files**
 
