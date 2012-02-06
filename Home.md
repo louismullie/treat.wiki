@@ -19,7 +19,7 @@ Treat is a Ruby toolkit that bridges a range of existing tools for natural langu
 * See how to [install Treat](https://github.com/louismullie/treat/wiki/Installing-Treat).
 * Learn how to [use Treat](https://github.com/louismullie/treat/wiki/Using-Treat).
 * Help out by [contributing to the project](https://github.com/louismullie/treat/wiki/Contributing-to-Treat).
-* View a list of [papers on NLP, IR and IE](https://github.com/louismullie/treat/wiki/Papers).
+* View a list of [papers](https://github.com/louismullie/treat/wiki/Papers) about tools included in this toolkit.
 * Tutorials coming soon!
 
 **License**
