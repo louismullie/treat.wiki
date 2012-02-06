@@ -4,7 +4,7 @@
 * [The Basics](https://github.com/louismullie/treat/wiki/The-Basics)
 * [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts)
 * Information Extraction
-* [Information Retrieval](https://github.com/louismullie/treat/wiki/Information-Retrieval)
+* [Keyword Extraction](https://github.com/louismullie/treat/wiki/Keyword-Extraction)
 * [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages)
 * [Extending Treat](https://github.com/louismullie/treat/wiki/Extending-Treat)
 
@@ -81,4 +81,4 @@ Person names are in green, date/time information is in blue, and location inform
 
 [SVG File](http://www.louismullie.com/ner-coref-extraction.svg) 
 
-Next section: [Information Retrieval](https://github.com/louismullie/treat/wiki/Information-Retrieval) >>
+Next section: [Keyword Extraction](https://github.com/louismullie/treat/wiki/Keyword-Extraction) >>
