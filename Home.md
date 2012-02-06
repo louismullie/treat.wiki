@@ -1,4 +1,4 @@
-Treat is a toolkit that bridges a range of existing tools for text retrieval, information extraction and text annotation. 
+Treat is a toolkit that bridges a range of existing tools for natural language processing and computational linguistics.
 
 ***Warning***
 
