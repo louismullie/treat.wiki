@@ -16,7 +16,7 @@ Current support for other languages is as follows:
 - Segmenters: trained models are available for Dutch, English, French, German, Greek, Italian, Polish, Portuguese, Russian, Spanish and Swedish.
 - Tokenizers: the English ones will work for most latin languages.
 - Taggers: English, French, German, [Arabic, Chinese in theory, but untested].
-- Tag sets: Penn for English, Negra for German, Stanford "simplified" tag set for French, Penn Chinese support on the way (([can you help?](https://gist.github.com/1743913)) 
+- Tag sets: Penn for English, Negra for German, Stanford "simplified" tag set for French, Penn Chinese support on the way ([can you help?](https://gist.github.com/1743913)) 
 
 **Example: POS Tagging with multiple languages in the same text**
 
