@@ -10,10 +10,9 @@
 
 **Setting up a Text Collection**
 
-To test the scripts on this page, you should have a small collection of texts to work with. For example, to get started, you can download a small sample collection of texts from The Economist [here](http://www.louismullie.com/economist.zip), and put the economist/ folder in the same directory as your script.
+To test the scripts on this page, you should have a small collection of texts to work with. For example, to get started, you can download a small sample collection of texts from The Economist [here](http://www.louismullie.com/economist.zip), and put the economist/ folder in the same directory as your script. Note that the information retrieval capabilities of Treat are currently limited, but a lot is on the way for future versions!
 
 > Note: The sample collection contains seven articles of similar length (~ 700 words) from The Economist's financial/international section. These articles are provided in a mix of formats (txt/html/doc/abw/odt/pdf) for testing purposes.
-> Note: The information retrieval capabilities of Treat are currently very limited, but a lot is on the way for future versions!
 
 **Simple Keyword Extraction using TF*IDF**
 
