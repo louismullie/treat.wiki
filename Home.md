@@ -32,6 +32,7 @@ Treat is a toolkit that bridges a range of existing tools for natural language p
 * XML unserializer is currently broken; it will need to be fixed.
 * The API to the Stanford Coreference Resolver and the NER system will need to be integrated with the parser to allow retrieval of coreferences/tags at the same time as the parse tree. Currently, it is only possible to retrieve them separately.
 * Tests need to be improved for extractors and processors.
+* A faster WordNet API in Java will be interfaced.
 
 **License**
 
