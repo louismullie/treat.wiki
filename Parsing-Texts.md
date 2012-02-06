@@ -31,14 +31,20 @@ The Stanford Parser is the default parser for all languages and does not need to
     s.chunk.segment.parse
     s.visualize(:dot, :file => 'test-stanford-parser.dot')
 
-Here's how to colorize the graph, like in the output example below:
+Here's how to colorize the graph, like in the output example below, with nouns in blue and verbs in ved:
 
     s.visualize(
       :dot,
       :file => 'test-stanford-parser.dot',
       :colors => {
-        :blue => lambda { |entity| entity.type == :word && entity.category == :noun },
-        :red => lambda { |entity| entity.type == :word && entity.category == :verb }
+        :blue => lambda do |entity|
+          entity.type == :word and 
+          entity.category == :noun
+        end,
+        :red => lambda do |entity|
+          entity.type == :word and
+          entity.category == :verb
+        end
       }
     )
 
