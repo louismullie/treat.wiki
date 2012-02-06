@@ -105,11 +105,7 @@ Person names are in green, date/time information is in blue, and location inform
 
     s.do(
       :segment, :tokenize, :topics,
-      :visualize => [
-          :dot, {
-            :file => 'test.dot'
-          }
-        ]
+      :visualize => [:dot, {:file => 'test.dot'}]
     )    
 
 **Output of Text Categorization/Topic Assignment using a Reuters-trained Corpus**
