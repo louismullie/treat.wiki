@@ -17,11 +17,9 @@ The annotation :date supports a variety of date formats, and the annotation :tim
     'Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan. ' +
     'The French president Sarkozy is to meet Merkel next Tuesday.'
 
-require 'date'
-Treat.sweeten!
-s = Section  "A walk in the park\n"+
-'Obama and Sarkozy will announce tomorrow that they will meet every Thursday to investigate the possibility of a new rescue plan. ' + 
-'The French president Sarkozy is to meet Merkel next Wednesday. They will make a press conference at 5:00 PM.'
+    require 'date'
+    Treat.sweeten!
+    s = Section  "A bad day for leaders\n2011-12-23 - Obama and Sarkozy announced that they will start meeting every Tuesday."
 
     s.do(
       :chunk, :segment, :parse, :time, :date,
@@ -29,19 +27,19 @@ s = Section  "A walk in the park\n"+
         :dot, {
           :file => 'test-date-time-extraction.dot',
           :colors => {
-            :red => lambda { |entity| 
+            :green => lambda { |x| x.has?(:date) },
+            :red => lambda do |entity| 
               entity.has?(:time) and
               entity.time.start < DateTime.now
-            },
-            :blue => lambda { |entity| 
+            end,
+            :blue => lambda do |entity| 
               entity.has?(:time) and
               entity.time.start > DateTime.now
-            }
+            end
           }
         }
       ]
     )
-
 **Output of Time Extraction**
 
 In the following figure, red indicates a phrase related to an event in the past ("Obama and Sarkozy met on January 1st..."), while blue indicates an event in the future ("The French president Sarkozy is to meet Merkel next Tuesday."). Also see an [alternative graph](http://www.louismullie.com/time-extraction-enju.svg) in which the Enju parser, rather than the Stanford parser, has been used.
