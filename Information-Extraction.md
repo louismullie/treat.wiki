@@ -67,9 +67,9 @@ View the SVG file [here](http://www.louismullie.com/test-relationships.svg). The
     p.do(
       :coreferences,
       :visualize => [
-        :dot, {:file => 'ner-coref-extraction.dot'}
-      }
-    )    
+        :dot, { :file => 'ner-coref-extraction.dot' }
+      ]
+    )  
 
 > Tip: to get only named entities (no coreferences) use: `p.do(:segment, :named_entity_tag, etc.)`
 
