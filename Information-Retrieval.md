@@ -76,4 +76,19 @@ This exemplifies well the power of Treat's syntax. This algorithm retrieves topi
 
 [SVG File](http://www.louismullie.com/collection-lda-keywords.svg)
 
+**Text Categorization/Topic Assignment using a Reuters-trained Corpus**
+
+    Treat.sweeten!
+
+    s = Paragraph 'Michigan, Ohio (Reuters) - Unfortunately, the RadioShack is closing.'
+
+    s.do(
+      :segment, :tokenize, :topics,
+      :visualize => [:dot, {:file => 'test-topics-reuters.dot'}]
+    )    
+
+**Output of Text Categorization/Topic Assignment using a Reuters-trained Corpus**
+
+View the SVG file [here](http://www.louismullie.com/test-topics-reuters.svg).
+
 Next section: [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages) >>
