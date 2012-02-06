@@ -31,7 +31,7 @@ The Stanford Parser is the default parser for all languages and does not need to
     s.do(:chunk, :segment, :parse)
     s.visualize(:dot, :file => 'test-stanford-parser.dot')
 
-Here's how to colorize the graph, like in the output example below, with nouns in blue and verbs in ved:
+Here's how to colorize the graph, like in the output example below, with nouns in blue and verbs in red:
 
     s.visualize(
       :dot,
