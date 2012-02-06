@@ -28,7 +28,7 @@ Current support for other languages is as follows:
     c = Sentence 'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen. - Friedrich Nietzsche'
 
     [a, b, c].each do |s|
-      s.do(:segment, :tokenize, :tag)
+      s.do(:segment, :tokenize)
       s.print_tree
     end
 
