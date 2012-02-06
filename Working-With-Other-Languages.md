@@ -13,7 +13,7 @@
 Current support for other languages is as follows:
 
 - Parsers: English, French, German, [Arabic, Chinese in theory but untested].
-- Segmenters: trained models are available for Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Polish, Portuguese, Russian, Spanish and Swedish.
+- Segmenters: trained models are available for Dutch, English, French, German, Greek, Italian, Polish, Portuguese, Russian, Spanish and Swedish.
 - Tokenizers: the English ones will work for most latin languages.
 - Taggers: English, French, German, [Arabic, Chinese in theory, but untested].
 - Tag sets: Penn for English, Negra for German, Penn Chinese for Chinese, simplified tag set for French.
