@@ -6,7 +6,7 @@ This will also install all language-independent dependencies for Treat. This is 
 
 **2. Install Language-Dependent Dependencies**
 
-Currently, additional dependencies are only required for the English language. If you need to install these, run `(sudo) irb` and type in the following lines:
+Additional dependencies are required for the English language. If you need to install these, run `(sudo) irb` and type in the following lines:
 
     require 'treat'
     Treat.install(:english)
