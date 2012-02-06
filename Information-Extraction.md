@@ -12,11 +12,6 @@
 
 The annotation :date supports a variety of date formats, and the annotation :time parses natural language expressions describing events in time.
 
-    Treat.sweeten!
-    s = Section  "A walk in the park\n"+
-    'Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan. ' +
-    'The French president Sarkozy is to meet Merkel next Tuesday.'
-
     require 'date'
     Treat.sweeten!
     s = Section  "A bad day for leaders\n2011-12-23 - Obama and Sarkozy announced that they will start meeting every Tuesday."
