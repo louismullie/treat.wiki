@@ -19,7 +19,11 @@ This will install all default dependencies for English. You will be prompted to 
 
 **3. Download Stanford JAR files**
 
-If you want to use any of the Stanford tools, be sure to [download the jar files](http://louismullie.com/stanford-core-nlp-english.zip) and place them in the /bin/ folder of the stanford-core-nlp gem. The package linked only has models for English, but several other languages are available. See the [stanford-core-nlp gem](https://github.com/louismullie/stanford-core-nlp) for more details.
+If you want to use any of the Stanford tools, be sure to download either:
+- The JAR files [with models for all languages](http://louismullie.com/stanford-core-nlp-all.zip)
+- The JAR files [with models for English only]((http://louismullie.com/stanford-core-nlp-all.zip)
+
+Place the content of the archive /bin/ folder of the stanford-core-nlp gem. See the [stanford-core-nlp gem](https://github.com/louismullie/stanford-core-nlp) for more details.
 
 **4. Install Binaries**
 
