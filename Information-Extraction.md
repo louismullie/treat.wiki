@@ -29,9 +29,9 @@ In the following figure, red indicates a phrase related to an event in the past,
 
 [SVG File](http://www.louismullie.com/time-extraction-stanford.svg)
 
-**Semantic Relationships Between Entities**
+**Semantic Roles in Sentences**
 
-The following code extracts and highlights agent-verb-patient information from sentences. 
+The following code extracts and highlights the agent, patient, main verb, object and subject from phrases.
 
 > Note: This is only available with the Enju parser until grammatical relations are supported for the Stanford Parser.
 
@@ -41,7 +41,7 @@ The following code extracts and highlights agent-verb-patient information from s
     s.parse(:enju)
 
     s.do(
-      :patient, :main_verb, :agent, 
+      :roles,
       :visualize =>
         [:dot, {
           :file => 'test-relationship-extraction.dot',
