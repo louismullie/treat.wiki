@@ -2,7 +2,7 @@
 
     (sudo) gem install treat
 
-This will also install all language-independent dependencies for Treat.
+This will also install all language-independent dependencies for Treat. This is the only required step.
 
 **2. Install Language-Dependent Dependencies**
 
