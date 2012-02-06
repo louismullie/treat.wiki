@@ -67,49 +67,18 @@ View the SVG file [here](http://www.louismullie.com/test-relationships.svg). The
     p.do(
       :coreferences,
       :visualize => [
-        :dot, {
-          :file => 'ner-coref-extraction.dot',
-          :colors => {
-            :green => lambda do |entity| 
-              entity.has?(:named_entity_tag) && 
-              entity.named_entity_tag == :person
-            end,
-            :blue => lambda do |entity| 
-              entity.has?(:named_entity_tag) &&
-              entity.named_entity_tag == :date
-            end,
-            :red => lambda do |entity| 
-              entity.has?(:named_entity_tag) &&
-              entity.named_entity_tag == :location
-            end
-          }
-        }
-      ]
+        :dot, {:file => 'ner-coref-extraction.dot'}
+      }
     )    
 
 > Tip: to get only named entities (no coreferences) use: `p.do(:segment, :named_entity_tag, etc.)`
 
 **Named Entity and Coreference Resolution Extraction Output**
 
-Person names are in green, date/time information is in blue, and location information is in red.
+Person names are in green, date/time information is in blue, and location information is in red. See this [gist](https://gist.github.com/1749281) for how to colorize the graph like in the example.
 
 ![Output of Time Extraction](http://www.louismullie.com/ner-coref-extraction.svg)
 
-[SVG File](http://www.louismullie.com/ner-coref-extraction.svg)
-
-**Text Categorization/Topic Assignment using a Reuters-trained Corpus**
-
-    Treat.sweeten!
-
-    s = Paragraph 'Michigan, Ohio (Reuters) - Unfortunately, the RadioShack is closing.'
-
-    s.do(
-      :segment, :tokenize, :topics,
-      :visualize => [:dot, {:file => 'test-topics-reuters.dot'}]
-    )    
-
-**Output of Text Categorization/Topic Assignment using a Reuters-trained Corpus**
-
-View the SVG file [here](http://www.louismullie.com/test-topics-reuters.svg). 
+[SVG File](http://www.louismullie.com/ner-coref-extraction.svg) 
 
 Next section: [Information Retrieval](https://github.com/louismullie/treat/wiki/Information-Retrieval) >>
