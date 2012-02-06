@@ -8,7 +8,8 @@
 * [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages)
 * [Extending Treat](https://github.com/louismullie/treat/wiki/Extending-Treat)
 
-**Named Entity and Coreference Resolution Extraction**
+
+**Named Entity and Coreference Resolution**
 
     Treat.sweeten!
     p = Paragraph "Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan." +
