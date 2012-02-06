@@ -1,5 +1,16 @@
 Treat is a toolkit that bridges a range of existing tools for natural language processing and computational linguistics.
 
+
+**Resources**
+
+* Read the [latest documentation](http://rubydoc.info/github/louismullie/treat/master/frames).
+* See how to [install Treat](https://github.com/louismullie/treat/wiki/Installing-Treat).
+* Learn how to [use Treat](https://github.com/louismullie/treat/wiki/Using-Treat).
+* Help out by [contributing to the project](https://github.com/louismullie/treat/wiki/Contributing-to-Treat).
+* View a list of [papers](https://github.com/louismullie/treat/wiki/Papers) about tools included in this toolkit.
+* Tutorials coming soon!
+
+
 **Current features**
 
 * Text extractors for PDF, HTML, XML, Word, AbiWord, OpenOffice and image formats (Ocropus)
@@ -13,14 +24,6 @@ Treat is a toolkit that bridges a range of existing tools for natural language p
 * Visualization in ASCII tree, directed graph (DOT) and tag-bracketed (standoff) formats
 * Linguistic resources, including full ISO-639-1 and ISO-639-2 support, and tag alignments for five treebanks.
 
-**Resources**
-
-* Read the [latest documentation](http://rubydoc.info/github/louismullie/treat/master/frames).
-* See how to [install Treat](https://github.com/louismullie/treat/wiki/Installing-Treat).
-* Learn how to [use Treat](https://github.com/louismullie/treat/wiki/Using-Treat).
-* Help out by [contributing to the project](https://github.com/louismullie/treat/wiki/Contributing-to-Treat).
-* View a list of [papers](https://github.com/louismullie/treat/wiki/Papers) about tools included in this toolkit.
-* Tutorials coming soon!
 
 **Caveats/Planned features**
 
