@@ -73,7 +73,7 @@ View the SVG file [here](http://www.louismullie.com/test-relationships.svg). The
 
 > Tip: to get only named entities (no coreferences) use: `p.do(:segment, :named_entity_tag, etc.)`
 
-**Named Entity and Coreference Resolution Extraction Output**
+**Named Entity Recognition and Coreference Resolution Output**
 
 Person names are in green, date/time information is in blue, and location information is in red. See this [gist](https://gist.github.com/1749281) for how to colorize the graph like in the example.
 
