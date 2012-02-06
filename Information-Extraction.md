@@ -8,6 +8,29 @@
 * [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages)
 * [Extending Treat](https://github.com/louismullie/treat/wiki/Extending-Treat)
 
+**Named Entity and Coreference Resolution Extraction**
+
+    Treat.sweeten!
+    p = Paragraph "Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan." +
+        "President Sarkozy is to meet Merkel next Tuesday in Berlin."
+
+    p.do(
+      :coreferences,
+      :visualize => [
+        :dot, { :file => 'ner-coref-extraction.dot' }
+      ]
+    )  
+
+> Tip: to get only named entities (no coreferences) use: `p.do(:segment, :named_entity_tag, etc.)`
+
+**Named Entity Recognition and Coreference Resolution Output**
+
+Person names are in green, date/time information is in blue, and location information is in red. See this [gist](https://gist.github.com/1749281) for how to colorize the graph like in the example.
+
+![Output of Time Extraction](http://www.louismullie.com/ner-coref-extraction.svg)
+
+[SVG File](http://www.louismullie.com/ner-coref-extraction.svg) 
+
 **Date and Time Extraction**
 
 The annotation :date supports a variety of date formats, and the annotation :time parses natural language expressions describing events in time.
@@ -57,28 +80,5 @@ The following code extracts and highlights the agent, patient, main verb, object
 **Semantic Relationship Extraction Output**
 
 View the SVG file [here](http://www.louismullie.com/test-relationships.svg). The main verb is in green, the patient is in blue and the agent is in red (scroll down).
-
-**Named Entity and Coreference Resolution Extraction**
-
-    Treat.sweeten!
-    p = Paragraph "Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan." +
-        "President Sarkozy is to meet Merkel next Tuesday in Berlin."
-
-    p.do(
-      :coreferences,
-      :visualize => [
-        :dot, { :file => 'ner-coref-extraction.dot' }
-      ]
-    )  
-
-> Tip: to get only named entities (no coreferences) use: `p.do(:segment, :named_entity_tag, etc.)`
-
-**Named Entity Recognition and Coreference Resolution Output**
-
-Person names are in green, date/time information is in blue, and location information is in red. See this [gist](https://gist.github.com/1749281) for how to colorize the graph like in the example.
-
-![Output of Time Extraction](http://www.louismullie.com/ner-coref-extraction.svg)
-
-[SVG File](http://www.louismullie.com/ner-coref-extraction.svg) 
 
 Next section: [Keyword Extraction](https://github.com/louismullie/treat/wiki/Keyword-Extraction) >>
