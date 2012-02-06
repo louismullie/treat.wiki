@@ -21,8 +21,8 @@ This will install all default dependencies for English. You will be prompted to 
 
 If you want to use any of the Stanford tools, be sure to download either:
 
-- The JAR files [with models for all languages](http://louismullie.com/stanford-core-nlp-all.zip)
-- The JAR files [with models for English only](http://louismullie.com/stanford-core-nlp-english.zip)
+- The JAR files [with models for English only](http://louismullie.com/stanford-core-nlp-english.zip) (86 MB)
+- The JAR files [with models for all languages](http://louismullie.com/stanford-core-nlp-all.zip) (202 MB)
 
 Place the content of the archive /bin/ folder of the stanford-core-nlp gem. See the [stanford-core-nlp gem](https://github.com/louismullie/stanford-core-nlp) for more details.
 
