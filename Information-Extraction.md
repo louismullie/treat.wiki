@@ -23,26 +23,12 @@ The annotation :date supports a variety of date formats, and the annotation :tim
 
     s.do(
       :chunk, :segment, :parse, :time, :date,
-      :visualize => [
-        :dot, {
-          :file => 'test-date-time-extraction.dot',
-          :colors => {
-            :green => lambda { |x| x.has?(:date) },
-            :red => lambda do |entity| 
-              entity.has?(:time) and
-              entity.time.start < DateTime.now
-            end,
-            :blue => lambda do |entity| 
-              entity.has?(:time) and
-              entity.time.start > DateTime.now
-            end
-          }
-        }
-      ]
-    )
+      :visualize => [:dot, {:file => 'test-date-time-extraction.dot'}]
+   )
+
 **Output of Time Extraction**
 
-In the following figure, red indicates a phrase related to an event in the past ("Obama and Sarkozy met on January 1st..."), while blue indicates an event in the future ("The French president Sarkozy is to meet Merkel next Tuesday."). Also see an [alternative graph](http://www.louismullie.com/time-extraction-enju.svg) in which the Enju parser, rather than the Stanford parser, has been used.
+In the following figure, red indicates a phrase related to an event in the past, while blue indicates an event in the future, and green indicates a formatted date. See [this gist](https://gist.github.com/1748600) to learn how to colorize the graph like in the example.
 
 ![Output of Time Extraction](http://www.louismullie.com/time-extraction-stanford.svg)
 
