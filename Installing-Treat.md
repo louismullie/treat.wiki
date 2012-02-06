@@ -1,10 +1,10 @@
-**Install Treat**
+**1. Install Treat**
 
     (sudo) gem install treat
 
 This will also install all language-independent dependencies for Treat.
 
-**Install Language-Dependent Dependencies**
+**2. Install Language-Dependent Dependencies**
 
 Create a Ruby script with the following lines:
 
@@ -17,11 +17,11 @@ And run:
 
 This will install all default dependencies for English. You will be prompted to determine whether you want to install additional optional dependencies (you can always install them later if you need them).
 
-**Download Stanford JAR files**
+**3. Download Stanford JAR files**
 
 If you want to use any of the Stanford tools, be sure to [download the jar files](http://louismullie.com/stanford-core-nlp-english.zip) and place them in the /bin/ folder of the stanford-core-nlp gem. The package linked only has models for English, but several other languages are available. See the [stanford-core-nlp gem](https://github.com/louismullie/stanford-core-nlp) for more details.
 
-**Install Binaries**
+**4. Install Binaries**
 
 You may want to install some of these libraries and make the binary files available in your path. This is only necessary if you plan on using the feature supplied by the relevant binary.
 
