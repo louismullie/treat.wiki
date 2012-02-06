@@ -68,7 +68,7 @@ LDA allows you to retrieve clusters of topics within documents.
       5=>["mr", "hand", "re-orientation", "readily", "bank"], 
       6=>["economy", "jan", "recall", "america", "countries"], 
       7=>["mr", "orban", "government", "bajnai", "bank"], 
-      8=>["'", "america", "ad", "president", "countries"], 
+      8=>["america", "ad", "president", "countries", "obama"], 
       9=>["banks", "ecb", "funding", "bank", "loans"]
     }
 
