@@ -25,7 +25,7 @@ Treat is a toolkit for natural language processing and computational linguistics
 * Visualization in ASCII tree, directed graph (DOT) and tag-bracketed (standoff) formats
 * Linguistic resources, including full ISO-639-1 and ISO-639-2 support, and tag alignments for five treebanks.
 
-**New in version 0.2.4**
+**New in version 0.2.5**
 
 Here's how to access the Ferret API:
 
