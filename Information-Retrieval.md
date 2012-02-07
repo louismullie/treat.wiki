@@ -39,10 +39,10 @@ Treat.sweeten!
 
 c = Collection 'economist'
 
-query = 'hungary'
+    query = 'hungary'
 
     c.do(
-  :index => :ferret,
+      :index => :ferret,
   
       :search => [
         :ferret, {
