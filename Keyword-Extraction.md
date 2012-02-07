@@ -14,6 +14,33 @@ To test the scripts on this page, you should have a small collection of texts to
 
 > Note: The sample collection contains seven articles of similar length (~ 700 words) from The Economist's financial/international section. These articles are provided in a mix of formats (txt/html/doc/abw/odt/pdf) for testing purposes.
 
+**Collection Indexing and Searching**
+
+    Treat.sweeten!
+
+    # Collection is recursively scanned for files.
+    c = Collection 'economist'
+    # Collection is indexed using ferret 
+    # (stored in economist/.ferret)
+    c.index
+    # Search for the word 'cocked' in the collection
+    c.search(:ferret, :q => 'cocked').each do |doc|
+      # Process the document of interest
+      doc.chunk.segment
+      puts doc.title.value
+    end
+      
+    # Serialize the collection with processed document
+    c.serialize(:yaml, :file => 'economist/economist.yaml')
+ 
+    # Reopen the collection from the serialized file.
+    c2 = Collection 'economist/economist.yaml'
+
+    # Perform the same search again.
+    c2.search(:ferret, :q => 'cocked').each do |doc|
+      puts doc.title.value
+    end
+
 **Simple Keyword Extraction using TF*IDF**
 
 Notice that we filter out every section (and their children) when calling the DOT visualizer. Otherwise, the graph would be very cluttered.
