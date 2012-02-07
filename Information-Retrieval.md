@@ -29,8 +29,51 @@ To test the scripts on this page, you should have a small collection of texts to
     c.search(:ferret, :q => 'cocked').each do |doc|
       # Process the document of interest
       doc.chunk.segment
-      puts doc.title.value
+      puts doc.titles[0].value
     end
+
+**Information Retrieval Combined with Annotation**
+
+require 'treat'
+Treat.sweeten!
+
+c = Collection 'economist'
+
+query = 'hungary'
+
+    c.do(
+  :index => :ferret,
+  
+      :search => [
+        :ferret, {
+          :q => query,
+          :callback => lambda do |doc, score|
+            doc.do :chunk, :segment, :tag, :topics
+            doc.set :score, score
+          end
+        }
+      ],
+  
+      :topic_words => [
+        :lda, {
+          :num_topics => 5,
+          :iterations => 20,
+          :words_per_topic => 5
+          }
+      ],
+  
+      :serialize => [
+        :yaml, {
+          :file => 'test.yml'
+        }
+      ],
+  
+      :visualize => [
+        :dot, {
+          :file => 'test.dot'
+        }
+      ]
+    )
 
 **Simple Keyword Extraction using TF*IDF**
 
