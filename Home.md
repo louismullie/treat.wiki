@@ -2,7 +2,7 @@ Treat is a toolkit for natural language processing and computational linguistics
 
 **Resources**
 
-* Do a [one-minute tutorial](https://github.com/louismullie/treat/wiki/One-Minute-Tutorial).
+* Follow a [one-minute tutorial](https://github.com/louismullie/treat/wiki/One-Minute-Tutorial).
 * Read the [latest documentation](http://rubydoc.info/github/louismullie/treat/master/frames).
 * See how to [install Treat](https://github.com/louismullie/treat/wiki/Installing-Treat).
 * Learn how to [use Treat](https://github.com/louismullie/treat/wiki/Using-Treat).
