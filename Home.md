@@ -13,7 +13,7 @@ Treat is a toolkit for natural language processing and computational linguistics
 **Current features**
 
 * Text extractors for PDF, HTML, XML, Word, AbiWord, OpenOffice and image formats (Ocropus)
-* Document indexation and retrieval (Ferret)
+* Text retrieval with indexation and full-text search (Ferret)
 * Text chunkers, sentence segmenters, tokenizers, and parsers for several languages (Stanford & Enju)
 * Word inflectors, including stemmers, conjugators, declensors, and number inflection
 * Lexical resources (WordNet interface, several POS taggers for English, Stanford taggers for several languages)
