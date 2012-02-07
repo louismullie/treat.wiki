@@ -34,16 +34,13 @@ To test the scripts on this page, you should have a small collection of texts to
 
 **Information Retrieval Combined with Annotation**
 
-require 'treat'
-Treat.sweeten!
-
-c = Collection 'economist'
+    Treat.sweeten!
+    c = Collection 'economist'
 
     query = 'hungary'
 
     c.do(
       :index => :ferret,
-  
       :search => [
         :ferret, {
           :q => query,
@@ -53,7 +50,6 @@ c = Collection 'economist'
           end
         }
       ],
-  
       :topic_words => [
         :lda, {
           :num_topics => 5,
@@ -61,13 +57,11 @@ c = Collection 'economist'
           :words_per_topic => 5
           }
       ],
-  
       :serialize => [
         :yaml, {
           :file => 'test.yml'
         }
       ],
-  
       :visualize => [
         :dot, {
           :file => 'test.dot'
