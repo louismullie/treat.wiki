@@ -24,6 +24,7 @@ Treat is a toolkit for natural language processing and computational linguistics
 * Serialization of annotated entities to YAML or XML format
 * Visualization in ASCII tree, directed graph (DOT) and tag-bracketed (standoff) formats
 * Linguistic resources, including full ISO-639-1 and ISO-639-2 support, and tag alignments for five treebanks.
+
 <br>
 **Caveats/Planned features**
 
@@ -32,6 +33,7 @@ Treat is a toolkit for natural language processing and computational linguistics
 * The API to the Stanford Coreference Resolver and the NER system will need to be integrated with the parser to allow retrieval of coreferences/tags at the same time as the parse tree. Currently, it is only possible to retrieve them separately.
 * Tests need to be improved for extractors and processors.
 * A faster WordNet API in Java will be interfaced.
+
 <br>
 **License**
 
