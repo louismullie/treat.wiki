@@ -55,7 +55,7 @@ To test the scripts on this page, you should have a small collection of texts to
           :num_topics => 5,
           :iterations => 20,
           :words_per_topic => 5
-          }
+        }
       ],
       :serialize => [
         :yaml, {
