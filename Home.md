@@ -14,6 +14,7 @@ Treat is a toolkit that bridges a range of existing tools for natural language p
 **Current features**
 
 * Text extractors for PDF, HTML, XML, Word, AbiWord, OpenOffice and image formats (Ocropus)
+* Fast text indexing and retrieval with Ferret
 * Text chunkers, sentence segmenters, tokenizers, and parsers for several languages (Stanford & Enju)
 * Word inflectors, including stemmers, conjugators, declensors, and number inflection
 * Lexical resources (WordNet interface, several POS taggers for English, Stanford taggers for several languages)
@@ -27,7 +28,6 @@ Treat is a toolkit that bridges a range of existing tools for natural language p
 
 **Caveats/Planned features**
 
-* Information retrieval features are currently very limited. I am almost done setting up support for [Ferret](https://github.com/dbalmain/ferret) and I am planning support for [Spider](http://spidr.rubyforge.org/) or [Anemone](https://github.com/bernd/anemone) pretty soon.
 * The few native Ruby statistics algorithms are slow. Some of the highly recursive code in the core Tree and Entity classes will be ported to inline C.
 * XML unserializer is currently broken; it will need to be fixed.
 * The API to the Stanford Coreference Resolver and the NER system will need to be integrated with the parser to allow retrieval of coreferences/tags at the same time as the parse tree. Currently, it is only possible to retrieve them separately.
