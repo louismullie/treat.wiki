@@ -8,7 +8,7 @@ Treat is a toolkit for natural language processing and computational linguistics
 * Learn how to [use Treat](https://github.com/louismullie/treat/wiki/Using-Treat).
 * Help out by [contributing to the project](https://github.com/louismullie/treat/wiki/Contributing-to-Treat).
 * View a list of [papers](https://github.com/louismullie/treat/wiki/Papers) about tools included in this toolkit.
-* Tutorials coming soon!
+* Open an [issue](https://github.com/louismullie/treat/issues) and get a quick answer.
 
 
 **Current features**
