@@ -1,3 +1,5 @@
+Here's an explained example of what Treat can do:
+
     require 'treat'                                            # Load Treat.
     Treat.sweeten!                                             # Enable DSL.
     c = Collection 'folder'                                    # Find and read all supported formats in folder.
