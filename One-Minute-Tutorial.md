@@ -1,0 +1,35 @@
+    Treat.sweeten!
+    c = Collection 'economist'
+
+    query = 'hungary'
+
+    c.do(
+      :index => :ferret,                                       # Index the collection using Ferret.
+      :search => [                                             # Search for a keyword.
+        :ferret, {                                             # Use Ferret to search.
+          :limit => 1,                                         # Retrieve only 1 document.
+          :q => query,                                         # Tell Ferret to search for query.
+          :callback => lambda do |doc, score|                  # Apply a callback to documents that are retrieved.
+            doc.do :chunk, :segment, :tokenize, :topics        # Split the text into zones, sentences and words.
+            doc.set :score, score                              # Set the search score of the document.
+          end
+        }
+      ],
+      :topic_words => [                                        # Get clusters of topics words for the collection.
+        :lda, {                                                # Use LDA (Latent Dirichlet Allocation) to do this.
+          :num_topics => 5,                                    # Retrieve five clusters of topics.
+          :iterations => 20,                                   # Apply 20 iterations of the EM algorithm.
+          :words_per_topic => 5                                # Get 5 words per topic.
+        }
+      ],
+      :serialize => [                                          # Serialize the annotated collection.
+        :yaml, {                                               # Use YAML as a serialization format.
+          :file => 'test.yml'                                  # Store in file 'test.yml'.
+        }
+      ],
+      :visualize => [                                          # Visualize the annotated collection.
+        :dot, {                                                # Generate a DOT graph.
+          :file => 'test.dot'                                  # Store the DOT graph in file 'test.dot'.
+        }                                                      # You can open this with GraphViz.
+      ]
+    )
