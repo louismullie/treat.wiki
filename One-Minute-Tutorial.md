@@ -11,7 +11,8 @@
           :limit => 1,                                         # Retrieve only 1 document.
           :q => query,                                         # Tell Ferret to search for query.
           :callback => lambda do |doc, score|                  # Apply a callback to documents that are retrieved.
-            doc.do :chunk, :segment, :tokenize, :topics        # Split the retrieved doc into zones, sentences and words.
+            doc.do :chunk, :segment, :tokenize                 # Split the retrieved doc into zones, sentences and words.
+            doc.do :keywords, :tf_idf                          # Get the keywords in the document using TF*IDF.
             doc.set :score, score                              # Set the search score of the document.
           end
         }
