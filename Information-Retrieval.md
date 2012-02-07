@@ -32,7 +32,7 @@ To test the scripts on this page, you should have a small collection of texts to
       puts doc.titles[0].value
     end
 
-**Information Retrieval Combined with Annotation**
+**Information Retrieval Combined with Processing and Annotation**
 
     Treat.sweeten!
     c = Collection 'economist'
