@@ -1,7 +1,8 @@
-    Treat.sweeten!
-    c = Collection 'economist'
+    require 'treat'                                            # Load Treat.
+    Treat.sweeten!                                             # Enable DSL.
+    c = Collection 'folder'                                    # Find and read all supported formats in folder.
 
-    query = 'hungary'
+    query = 'hungary'                                          # The query we want to search the collection with.
 
     c.do(
       :index => :ferret,                                       # Index the collection using Ferret.
