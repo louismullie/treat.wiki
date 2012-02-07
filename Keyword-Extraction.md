@@ -31,17 +31,6 @@ To test the scripts on this page, you should have a small collection of texts to
       doc.chunk.segment
       puts doc.title.value
     end
-      
-    # Serialize the collection with processed document
-    c.serialize(:yaml, :file => 'economist/economist.yaml')
- 
-    # Reopen the collection from the serialized file.
-    c2 = Collection 'economist/economist.yaml'
-
-    # Perform the same search again.
-    c2.search(:ferret, :q => 'cocked').each do |doc|
-      puts doc.title.value
-    end
 
 **Simple Keyword Extraction using TF*IDF**
 
