@@ -9,8 +9,8 @@ Treat is a toolkit for natural language processing and computational linguistics
 * Help out by [contributing to the project](https://github.com/louismullie/treat/wiki/Contributing-to-Treat).
 * View a list of [papers](https://github.com/louismullie/treat/wiki/Papers) about tools included in this toolkit.
 * Open an [issue](https://github.com/louismullie/treat/issues) and get a quick answer.
-
-
+ 
+ 
 **Current features**
 
 * Text extractors for PDF, HTML, XML, Word, AbiWord, OpenOffice and image formats (Ocropus)
