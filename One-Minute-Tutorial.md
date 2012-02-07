@@ -4,7 +4,7 @@
 
     query = 'hungary'                                          # The query we want to search the collection with.
 
-    c.do(
+    c.do(                                                      # Apply macros to the collection successively.
       :index => :ferret,                                       # Index the collection using Ferret.
       :search => [                                             # Search for a keyword.
         :ferret, {                                             # Use Ferret to search.
