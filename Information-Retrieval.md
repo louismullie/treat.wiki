@@ -22,7 +22,7 @@ To test the scripts on this page, you should have a small collection of texts to
     c = Collection 'economist'
 
     # Collection is indexed using ferret 
-    # (stored in economist/.ferret)
+    # (stored in economist/.index)
     c.index
 
     # Search for the word 'cocked' in the collection
