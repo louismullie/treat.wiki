@@ -82,4 +82,4 @@ The following code extracts and highlights the agent, patient, main verb, object
 
 View the SVG file [here](http://www.louismullie.com/test-relationships.svg). The main verb is in green, the patient is in blue and the agent is in red (scroll down).
 
-Next section: [Keyword Extraction](https://github.com/louismullie/treat/wiki/Keyword-Extraction) >>
+Next section: [Information Retrieval](https://github.com/louismullie/treat/wiki/Information-Retrieval) >>
