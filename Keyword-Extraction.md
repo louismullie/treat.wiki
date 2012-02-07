@@ -20,9 +20,11 @@ To test the scripts on this page, you should have a small collection of texts to
 
     # Collection is recursively scanned for files.
     c = Collection 'economist'
+
     # Collection is indexed using ferret 
     # (stored in economist/.ferret)
     c.index
+
     # Search for the word 'cocked' in the collection
     c.search(:ferret, :q => 'cocked').each do |doc|
       # Process the document of interest
