@@ -40,17 +40,17 @@ To test the scripts on this page, you should have a small collection of texts to
     query = 'hungary'
 
     c.do(
-      :index => :ferret,
-      :search => [
+      :index => :ferret,                                       # Index the collection using Ferret.
+      :search => [                                             # Search for a keyword.
         :ferret, {
           :q => query,
-          :callback => lambda do |doc, score|
+          :callback => lambda do |doc, score|                  # Apply a callback to documents that are retrieved.
             doc.do :chunk, :segment, :tag, :topics
             doc.set :score, score
           end
         }
       ],
-      :topic_words => [
+      :topic_words => [                                        # Get clusters of topics for the collection with LDA.
         :lda, {
           :num_topics => 5,
           :iterations => 20,
