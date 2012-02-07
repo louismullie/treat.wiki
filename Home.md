@@ -25,20 +25,6 @@ Treat is a toolkit for natural language processing and computational linguistics
 * Visualization in ASCII tree, directed graph (DOT) and tag-bracketed (standoff) formats
 * Linguistic resources, including full ISO-639-1 and ISO-639-2 support, and tag alignments for five treebanks.
 
-**New in version 0.2.5**
-
-Here's how to access the Ferret API:
-
-    c = Collection 'folder'                                    # Recursively searched for supported file types.
-    c.index                                                    # Indexes are stored under foler/.index
-    c.search(:ferret, :q => 'hungary').each do |doc|           # Search for a document with the word "hungary".
-      # Do processing/annotation/extraction
-      puts doc.file         
-    end
-    c.serialize(:yaml, :file => 'test.yaml')                   # Save annotated entities to reopen later.
-                              
-Pretty sweet, no?
-
 **Caveats/Planned features**
 
 * The few native Ruby statistics algorithms are slow. Some of the highly recursive code in the core Tree and Entity classes will be ported to inline C.
