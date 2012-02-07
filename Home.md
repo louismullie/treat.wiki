@@ -14,7 +14,7 @@ Treat is a toolkit that bridges a range of existing tools for natural language p
 **Current features**
 
 * Text extractors for PDF, HTML, XML, Word, AbiWord, OpenOffice and image formats (Ocropus)
-* Fast text indexing and retrieval with Ferret
+* Document indexation and retrieval (Ferret)
 * Text chunkers, sentence segmenters, tokenizers, and parsers for several languages (Stanford & Enju)
 * Word inflectors, including stemmers, conjugators, declensors, and number inflection
 * Lexical resources (WordNet interface, several POS taggers for English, Stanford taggers for several languages)
@@ -25,6 +25,19 @@ Treat is a toolkit that bridges a range of existing tools for natural language p
 * Visualization in ASCII tree, directed graph (DOT) and tag-bracketed (standoff) formats
 * Linguistic resources, including full ISO-639-1 and ISO-639-2 support, and tag alignments for five treebanks.
 
+**New in version 0.2.4**
+
+Here's how to access the Ferret API:
+
+    c = Collection 'folder'                                    # Recursively searched for supported file types.
+    c.index                                                    # Indexes are stored under foler/.index
+    c.search(:ferret, :q => 'hungary').each do |doc|           # Search for a document with the word "hungary".
+      # Do processing/annotation/extraction
+      puts doc.file         
+    end
+    c.serialize(:yaml, :file => 'test.yaml')                   # Save annotated entities to reopen later.
+                              
+Pretty sweet, no?
 
 **Caveats/Planned features**
 
