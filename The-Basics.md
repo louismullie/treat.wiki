@@ -142,9 +142,9 @@ Here, we switch from the default Ruby simplified Porter tagger to a faster, more
 Note that if you mix both syntaxes, you must put all the variables without the association operator at the beginning:
 
 	# This is not valid.
-	s.do(:stem => :porter_c, :tag, :category => :from_tag)
+	s.do(:stem => :porter_c, :category)
 	# This is valid.
-	s.do(:stem, :tag => :stanford, :category => :default)
+	s.do(:stem, :category => :from_tag)
 	
 To keep the default annotator which would have been used using the shorter syntax, we supply the :default annotator.
 
