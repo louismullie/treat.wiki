@@ -2,7 +2,7 @@
 
     gem install treat
 
-This will also install all language-independent dependencies for Treat. This is the only required step.
+This will also install all language-independent dependencies for Treat. The next steps are optional.
 
 **_Warning_**
 
