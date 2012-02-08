@@ -154,15 +154,14 @@ Each worker may take in a hash containing options to be passed to it. In that ca
 
     Treat.sweeten!
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-    s.tokenize
     s.do(
-      :stem => :porter_c, 
       :tag => [
             :stanford, {
             :silence => true, 
             :log_to_file => 'log.txt'
         }], 
-      :category => :default
+      :category => :default,
+      :stem => :porter_c
     )
     s.visualize(:dot, :file => 'test-chaining-with-opts.dot')
     s.serialize(:xml, :file => 'test-xml.xml')
