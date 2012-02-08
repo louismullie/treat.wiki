@@ -27,7 +27,7 @@ Current support for other languages is as follows:
     p = Paragraph 'I want to know God\'s thoughts; the rest are details - Albert Einstein.' +
         'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen - Friedrich Nietzsche.'
 
-    p.do(:segment, :tokenize, :tag, :category, :visualize => [:dot, {:file => 'test.dot'}])
+    p.do(:segment, :tag, :category, :visualize => [:dot, {:file => 'test.dot'}])
 
 **Example output of POS tagging with multiple languages in the same text**
 
