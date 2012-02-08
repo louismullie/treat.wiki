@@ -122,7 +122,7 @@ What it looks like:
 
     Treat.sweeten!
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-    s.do(:tokenize, :stem, :tag, :category)
+    s.do(:tag, :stem, :category)
     s.visualize(:dot, :file => 'test-chaining.dot')
 
 ![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized.svg)
