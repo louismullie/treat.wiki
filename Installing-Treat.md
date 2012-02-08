@@ -4,13 +4,13 @@
 
 This will also install all language-independent dependencies for Treat. This is the only required step.
 
-_Warning_
+**_Warning_**
 
 The Ferret gem is currently broken on Ruby 1.9.1 and above. You can download a patched version [here](http://pennysmalls.com/ferret-on-ruby-191) (download the .gem file and run `gem install ferret-0.11.6.19.gem`).
 
 **2. Install Language-Dependent Dependencies**
 
-Additional dependencies are required for the English language. If you need to install these, run `irb` and type in the following lines:
+Additional dependencies are required only for the English language. If you need to install these, run `irb` and type in the following lines:
 
     require 'treat'
     Treat.install(:english)
