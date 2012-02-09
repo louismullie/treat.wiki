@@ -12,9 +12,8 @@ Only language-independent dependencies will be installed. Optionally, install th
 
 **_Warning_**
 
-The Ferret gem is currently broken on Ruby 1.9.1 and above. You can download a patched version [here](http://pennysmalls.com/ferret-on-ruby-191) (download the .gem file and run `gem install ferret-0.11.6.19.gem`).
+The Ferret gem is currently broken on Ruby 1.9.1 and above. You need to install it manually. You can download a patched version [here](http://pennysmalls.com/ferret-on-ruby-191) (download the .gem file and run `gem install ferret-0.11.6.19.gem`).
 
-[Need help installing Rjb?](http://paulschreiber.com/blog/2010/08/07/howto-install-the-rjb-gem-on-ubuntu-and-mac-os-x/)
 
 **2. Download Stanford JAR files**
 
