@@ -1,11 +1,14 @@
 **1. Install Treat**
 
+Install Ruby and run:
+
     gem install treat
 
-Additional dependencies are required only for the English language. If you need to install these, run `irb` and type in the following lines:
-
-    require 'treat'
-    Treat.install(:english)
+Only language-independent dependencies will be installed. Optionally, install the tools for the English language:
+    
+    irb
+    > require 'treat'
+    > Treat.install(:english)
 
 **_Warning_**
 
