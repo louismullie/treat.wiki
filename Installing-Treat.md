@@ -2,22 +2,16 @@
 
     gem install treat
 
-This will also install all language-independent dependencies for Treat. The next steps are optional.
-
-**_Warning_**
-
-The Ferret gem is currently broken on Ruby 1.9.1 and above. You can download a patched version [here](http://pennysmalls.com/ferret-on-ruby-191) (download the .gem file and run `gem install ferret-0.11.6.19.gem`).
-
-**2. Install Language-Dependent Dependencies**
-
 Additional dependencies are required only for the English language. If you need to install these, run `irb` and type in the following lines:
 
     require 'treat'
     Treat.install(:english)
 
-You will be prompted to determine whether you want to install additional optional dependencies (you can always install them later if you need them).
+**_Warning_**
 
-**3. Download Stanford JAR files**
+The Ferret gem is currently broken on Ruby 1.9.1 and above. You can download a patched version [here](http://pennysmalls.com/ferret-on-ruby-191) (download the .gem file and run `gem install ferret-0.11.6.19.gem`).
+
+**2. Download Stanford JAR files**
 
 If you want to use any of the Stanford tools, be sure to download either:
 
@@ -26,7 +20,7 @@ If you want to use any of the Stanford tools, be sure to download either:
 
 Place the content of the archive /bin/ folder of the stanford-core-nlp gem. See the [stanford-core-nlp gem](https://github.com/louismullie/stanford-core-nlp) for more details.
 
-**4. Install Binaries**
+**3. Install Binaries**
 
 You may want to install some of these libraries and make the binary files available in your path. This is only necessary if you plan on using the feature supplied by the relevant binary.
 
