@@ -1,5 +1,5 @@
 Here's an explained example of what Treat can do (this is one out of many more possibilities!):
-
+```ruby
     require 'treat'                                            # Load Treat.
     Treat.sweeten!                                             # Enable DSL.
     c = Collection 'folder'                                    # Find and read all supported formats in folder.
@@ -37,3 +37,4 @@ Here's an explained example of what Treat can do (this is one out of many more p
         }                                                      # You can open this with GraphViz.
       ]
     )
+```
