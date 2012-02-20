@@ -1,4 +1,4 @@
-Here's an explained example of what Treat can do:
+Here's an explained example of what Treat can do (this is one out of many more possibilities!):
 
     require 'treat'                                            # Load Treat.
     Treat.sweeten!                                             # Enable DSL.
