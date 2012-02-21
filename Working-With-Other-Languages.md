@@ -25,7 +25,7 @@ Current support for other languages is as follows:
     Treat.detect_language = true
     Treat.language_detection_level = :sentence
 
-    p = Paragraph 'I want to know God's thoughts; the rest are details - Albert Einstein.' +
+    p = Paragraph "I want to know God's thoughts; the rest are details - Albert Einstein." +
         'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen - Friedrich Nietzsche.'
 
     p.do(:segment, :tag, :category, :visualize => [:dot, {:file => 'test.dot'}])
