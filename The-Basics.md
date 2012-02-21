@@ -12,7 +12,7 @@
 
 ***Language detection***
 
-```ruby
+```
     Treat.detect_language = true
 
     a = 'I want to know God\'s thoughts; the rest are details. - Albert Einstein'
