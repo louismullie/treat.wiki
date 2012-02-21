@@ -12,6 +12,7 @@
 
 ***Language detection***
 
+```ruby
     Treat.detect_language = true
 
     a = 'I want to know God\'s thoughts; the rest are details. - Albert Einstein'
@@ -23,16 +24,20 @@
     puts b.language    # => :spa
     puts c.language    # => :fre
     puts d.language    # => :ger
+```
 
 ***Basic lexical information***
 
+```ruby
 	puts 'run'.tag					# => "VB"
 	puts 'run'.category				# => :verb
 	puts 'inflection'.tag			# => "NN"
 	puts 'inflection'.category		# => :noun
-		
+```
+
 ***More advanced lexical information***
 
+```ruby
 	puts 'ripe'.synonyms.inspect	
 		# => ["mature", "ripe(p)", "good", "right", "advanced"]
 	puts 'ripe'.antonyms.inspect
@@ -41,30 +46,40 @@
 		# => ["beverage", "drink",  [...], "drinkable", "potable"]
 	puts 'juice'.hyponyms.inspect
 		# => ["lemon_juice", "lime_juice", [...], "digestive_fluid"]
-	
+```
+
 ***Stemming***
 
+```ruby
 	puts 'running'.stem					# => "run"
 	puts 'inflection'.stem				# => "inflect"
-	
+```
+
 ***Verb inflection***
 
+```ruby
 	puts 'running'.infinitive			# => "run"
 	puts 'run'.present_participle		# => "running"
 	puts 'runs'.plural_verb				# => "run"
-	
+```
+
 ***Word declension***
 
+```ruby
 	puts 'inflection'.plural			# => "inflections"
 	puts 'inflections'.singular			# => "inflection"
-		
+```
+	
 ***Number inflection***
 
+```ruby
 	puts 20.ordinal_words				# => "twentieth"
 	puts 20.cardinal_words				# => "twenty"
-	
+```
+
 **Creating entities**
-	
+
+```ruby
 	# Enable DSL
 	Treat.sweeten!
 
@@ -83,9 +98,11 @@
 	
 	# Folder is recursively searched for files with any of the formats above		
 	c = Collection 'folder'
+```
 
 **Creating a sentence, tokenizing it and outputting it in different ways, and serializing it**
 
+```ruby
 	Treat.sweeten!
 	
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
@@ -112,6 +129,7 @@
 	# Reopen the file
 	s2 = Sentence 'test-yaml.yaml'
 	puts s.id == s2.id # => true
+```
 
 What it looks like:
 
@@ -120,10 +138,12 @@ What it looks like:
 
 **Chaining tasks**
 
+```ruby
     Treat.sweeten!
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
     s.do(:tag, :stem, :category)
     s.visualize(:dot, :file => 'test-chaining.dot')
+```
 
 ![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized.svg)
 [SVG file](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized.svg)
@@ -132,26 +152,31 @@ What it looks like:
 
 A "task" can be performed on an entity by any of several "workers", which encapsulate knowledge about how to perform that task. You can specify the worker you want to use to "do" a certain task by using the following syntax:
 
+```ruby
 	Treat.sweeten!
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
 	s.do(:tokenize, :stem => :porter_c, :tag => :stanford, :category => :default)
 	s.visualize(:dot, :file => 'test-alternative-chaining.dot')
-	
+```
+
 Here, we switch from the default Ruby simplified Porter tagger to a faster, more precise Porter tagger written in C. We also switch from a default Brill tagger (C extension) to the Stanford tagger (written in Java). 
 	
 Note that if you mix both syntaxes, you must put all the variables without the association operator at the beginning:
 
+```ruby
 	# This is not valid.
 	s.do(:stem => :porter_c, :category)
 	# This is valid.
 	s.do(:stem, :category => :from_tag)
-	
+```
+
 To keep the default annotator which would have been used using the shorter syntax, we supply the :default annotator.
 
 **Passing information to workers**
 
 Each worker may take in a hash containing options to be passed to it. In that case, the name of the worker and the hash of options to use are grouped in an array:
 
+```ruby
     Treat.sweeten!
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
     s.do(
@@ -165,6 +190,7 @@ Each worker may take in a hash containing options to be passed to it. In that ca
     )
     s.visualize(:dot, :file => 'test-chaining-with-opts.dot')
     s.serialize(:xml, :file => 'test-xml.xml')
+```
 
 You can see a sample XML output [here](https://gist.github.com/1748343).
 
