@@ -12,7 +12,6 @@
 
 ***Language detection***
 
-```
     Treat.detect_language = true
 
     a = 'I want to know God\'s thoughts; the rest are details. - Albert Einstein'
@@ -24,7 +23,6 @@
     puts b.language    # => :spa
     puts c.language    # => :fre
     puts d.language    # => :ger
-```
 
 ***Basic lexical information***
 
