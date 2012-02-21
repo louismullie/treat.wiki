@@ -2,15 +2,18 @@
 
 Install Ruby and run:
 
-```ruby
-    gem install treat
-```
+    (sudo) gem install treat
 
 Only language-independent dependencies will be installed. Optionally, install the tools for the English language:
     
-    irb
-    > require 'treat'
-    > Treat.install(:english)
+    (sudo) irb
+
+Type in:
+
+```ruby
+    require 'treat'
+    Treat.install(:english)
+```ruby
 
 **_Warning_**
 
