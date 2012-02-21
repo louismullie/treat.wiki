@@ -13,7 +13,7 @@ Type in:
 ```ruby
     require 'treat'
     Treat.install(:english)
-```ruby
+```
 
 **_Warning_**
 
