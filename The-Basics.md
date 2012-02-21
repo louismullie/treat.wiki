@@ -27,8 +27,8 @@
 ***Basic lexical information***
 
 ```ruby
-	puts 'run'.tag					# => "VB"
-	puts 'run'.category				# => :verb
+	puts 'run'.tag				# => "VB"
+	puts 'run'.category			# => :verb
 	puts 'inflection'.tag			# => "NN"
 	puts 'inflection'.category		# => :noun
 ```
@@ -49,7 +49,7 @@
 ***Stemming***
 
 ```ruby
-	puts 'running'.stem					# => "run"
+	puts 'running'.stem				# => "run"
 	puts 'inflection'.stem				# => "inflect"
 ```
 
@@ -57,7 +57,7 @@
 
 ```ruby
 	puts 'running'.infinitive			# => "run"
-	puts 'run'.present_participle		# => "running"
+	puts 'run'.present_participle			# => "running"
 	puts 'runs'.plural_verb				# => "run"
 ```
 
