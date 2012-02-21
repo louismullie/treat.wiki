@@ -12,17 +12,19 @@
 
 ***Language detection***
 
+```ruby
     Treat.detect_language = true
 
-    a = 'I want to know God\'s thoughts; the rest are details. - Albert Einstein'
-    b = 'El mundo de hoy no tiene sentido, así que ¿por qué debería pintar cuadros que lo tuvieran? - Pablo Picasso'
-    c = 'Un bon Allemand ne peut souffrir les Français, mais il boit volontiers les vins de France. - Goethe'
-    d = 'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen. - Friedrich Nietzsche'
+    a = "I want to know God's thoughts; the rest are details. - Albert Einstein"
+    b = "El mundo de hoy no tiene sentido, así que ¿por qué debería pintar cuadros que lo tuvieran? - Pablo Picasso"
+    c = "Un bon Allemand ne peut souffrir les Français, mais il boit volontiers les vins de France. - Goethe"
+    d = "Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen. - Friedrich Nietzsche"
 
     puts a.language    # => :eng
     puts b.language    # => :spa
     puts c.language    # => :fre
     puts d.language    # => :ger
+```
 
 ***Basic lexical information***
 
