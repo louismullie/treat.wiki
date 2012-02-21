@@ -1,9 +1,10 @@
 **1. Install Treat**
 
 Install Ruby and run:
-``ruby
+
+```ruby
     gem install treat
-``
+```
 
 Only language-independent dependencies will be installed. Optionally, install the tools for the English language:
     
