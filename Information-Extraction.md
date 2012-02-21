@@ -11,6 +11,7 @@
 
 **Named Entity and Coreference Resolution**
 
+```ruby
     Treat.sweeten!
     p = Paragraph "Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan." +
         "President Sarkozy is to meet Merkel next Tuesday in Berlin."
@@ -21,6 +22,7 @@
         :dot, { :file => 'ner-coref-extraction.dot' }
       ]
     )  
+```
 
 > Tip: to get only named entities (no coreferences) use: `p.do(:segment, :named_entity_tag, etc.)`
 
@@ -36,6 +38,7 @@ Person names are in green, date/time information is in blue, and location inform
 
 The annotation :date supports a variety of date formats, and the annotation :time parses natural language expressions describing events in time.
 
+```ruby
     require 'date'
     Treat.sweeten!
     s = Section  "A bad day for leaders\n2011-12-23 - Obama and Sarkozy announced that they will start meeting every Tuesday."
@@ -44,6 +47,7 @@ The annotation :date supports a variety of date formats, and the annotation :tim
       :chunk, :segment, :parse, :time, :date,
       :visualize => [:dot, {:file => 'test-date-time-extraction.dot'}]
     )
+```
 
 **Output of Time Extraction**
 
@@ -59,6 +63,7 @@ The following code extracts and highlights the agent, patient, main verb, object
 
 > Note: This is only available with the Enju parser until grammatical relations are supported for the Stanford Parser.
 
+```ruby
     Treat.sweeten!
     s = Sentence 'Merkel subjected Sarkozy to her fury on Monday.'
 
@@ -77,6 +82,7 @@ The following code extracts and highlights the agent, patient, main verb, object
           }
         ]
     )
+```
 
 **Semantic Relationship Extraction Output**
 
