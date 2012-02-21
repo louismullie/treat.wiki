@@ -23,6 +23,7 @@ See the [install procedures](https://github.com/louismullie/treat/wiki/Installin
 
 The Stanford Parser is the default parser for all languages and does not need to be requested explicitly:
 
+```ruby
     Treat.sweeten!
     s = Section  "A walk in the park\n"+
                  'Obama and Sarkozy met this friday to investigate the possibility of a new rescue plan. ' +
@@ -30,9 +31,11 @@ The Stanford Parser is the default parser for all languages and does not need to
              
     s.do(:chunk, :segment, :parse)
     s.visualize(:dot, :file => 'test-stanford-parser.dot')
+```
 
 Here's how to colorize the graph, like in the output example below, with nouns in blue and verbs in red:
 
+```ruby
     s.visualize(
       :dot,
       :file => 'test-stanford-parser.dot',
@@ -47,6 +50,7 @@ Here's how to colorize the graph, like in the output example below, with nouns i
         end
       }
     )
+```
 
 This also introduces two new commands: `chunk` and `segment`. The first command separates a text into titles and paragraphs. The second command separates a text into sentences. 
 
@@ -59,6 +63,7 @@ This also introduces two new commands: `chunk` and `segment`. The first command 
 
 **Using the Enju Parser**
 
+```ruby
     Treat.sweeten!
     s = Section  "A walk in the park\n"+
                  'Obama and Sarkozy met this friday to investigate the possibility of a new rescue plan. ' +
@@ -67,6 +72,7 @@ This also introduces two new commands: `chunk` and `segment`. The first command 
 
     s.chunk.segment.parse(:enju)
     s.visualize(:dot, file => 'test-enju-parser.dot')
+```
 
 **Example Output of the Enju Parser**
 
