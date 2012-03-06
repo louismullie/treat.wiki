@@ -8,6 +8,7 @@ Here is a list of ideas for contributing to the project. If you want to write bi
 
 **Crawling and Indexing**
 
+  - <strike>Ferret gem - "Ferret is a port of the Java Lucene project." </strike>
   - Spidr gem - "Spidr is a versatile Ruby web spidering library that can spider a site, multiple domains, certain links or infinitely." (http://spidr.rubyforge.org/)
   - Anemone
   - Sphinx
