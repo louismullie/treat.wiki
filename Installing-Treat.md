@@ -13,8 +13,8 @@ Only language-independent dependencies will be installed. Optionally, install de
 Type in:
 
 ```ruby
-    require 'treat'
-    Treat.install(:english)
+require 'treat'
+Treat.install(:english)
 ```
 
 The installer will guide you through the following process:
