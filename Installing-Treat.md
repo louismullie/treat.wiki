@@ -1,6 +1,6 @@
-Install Ruby and run:
+In a terminal prompt, run the following commands:
 
-```ruby
+```
 gem install treat
 rake install[english]
 ```
