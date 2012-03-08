@@ -1,7 +1,9 @@
 Install Ruby and run:
 
+```ruby
     gem install treat
     rake install[english]
+```
 
 The first command will install all language-independent dependencies. The second, optional command will install all the additional dependencies and model files for the language that is supplied.
 
