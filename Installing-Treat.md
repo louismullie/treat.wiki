@@ -1,7 +1,8 @@
 In a terminal prompt, run the following commands:
 
 ```
-gem install treat
+git clone git@github.com:louismullie/treat.git
+cd treat
 rake treat:install[english]
 ```
 
