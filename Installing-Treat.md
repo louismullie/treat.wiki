@@ -5,7 +5,12 @@ gem install treat
 rake install[english]
 ```
 
-The first command will install all language-independent dependencies. The second command will install all the additional dependencies and model files for the language that is supplied.
+The first command will install all language-independent dependencies. The second command will install all the additional dependencies and model files for the language that is supplied. An alternative to using Rake is to run the following code in `irb`:
+
+```ruby
+require 'treat'
+Treat.install(:english)
+```
 
 If the automatic installer isn't able to complete successfully, you can try to do a [manual install](https://github.com/louismullie/treat/wiki/Manual-Install) instead.
 
