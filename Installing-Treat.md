@@ -3,6 +3,7 @@ In a terminal prompt, run the following commands:
 ```
 git clone git@github.com:louismullie/treat.git
 cd treat
+bundle install
 rake treat:install[english]
 ```
 
