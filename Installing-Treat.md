@@ -7,7 +7,7 @@ bundle install
 rake treat:install[english]
 ```
 
-The first command will install all language-independent dependencies. The second command will install all the additional dependencies and model files for the language that is supplied. An alternative to using Rake is to run the following code in `irb`:
+The `bundle install` command will install all language-independent dependencies. The ``rake treat:install[english]`` command will install all the additional dependencies and model files for the language that is supplied. An alternative to using Rake is to run the following code in `irb`:
 
 ```ruby
 require 'treat'
