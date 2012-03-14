@@ -4,7 +4,7 @@ Treat is a toolkit for natural language processing and computational linguistics
 
 _Warning_
 
-This GitHub project is currently out-of-sync with the gem. I am holding back on pushing a new gem until I am able to put out a well-tested release. This Wiki is applicable to the latest version of Treat, i.e. the one on GitHub.
+This GitHub project is currently out-of-sync with the gem. I am holding back on pushing a new gem until I am able to put out a well-tested release. This Wiki is applicable to the latest version of Treat, i.e. the one on GitHub. Things are currently moving fast; this is still far from a stable library.
 
 * Follow a [one-minute tutorial](https://github.com/louismullie/treat/wiki/One-Minute-Tutorial).
 * Read the [latest documentation](http://rubydoc.info/github/louismullie/treat/master/frames).
