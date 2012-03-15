@@ -24,6 +24,7 @@ Here is a list of ideas for contributing to the project. If you want to write bi
 
 **Text Statistics**
 
+  - SWIG bindings for LIBLINEAR, a high performance machine learning library for large scale text mining (https://github.com/tomz/liblinear-ruby-swig)
   - PLDA - "A parallel C++ implementation of fast Gibbs sampling of Latent Dirichlet Allocation" (http://code.google.com/p/plda/)
   - SRILM utilities - Many n-gram utilities (http://www.speech.sri.com/projects/srilm/manpages/)
   - RSemantic gem - "A document vector search with flexible matrix transforms for Ruby." (https://github.com/josephwilk/rsemantic/wiki/)
