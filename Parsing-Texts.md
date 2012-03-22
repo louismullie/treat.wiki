@@ -8,6 +8,12 @@
 * [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages)
 * [Extending Treat](https://github.com/louismullie/treat/wiki/Extending-Treat)
 
+**Chunkers**
+
+**Segmenters**
+
+**Tokenizers**
+
 **Parsers**
 
 Treat currently supports two parser systems: the Stanford Parser, and the Enju Parser.
