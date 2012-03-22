@@ -25,6 +25,4 @@ require 'treat'
 Treat.install(:english)
 ```
 
-If the automatic installer isn't able to complete successfully, you can try to do a [manual install](https://github.com/louismullie/treat/wiki/Manual-Install) instead.
-
 Next section: [Using Treat](https://github.com/louismullie/treat/wiki/Using-Treat) >>
