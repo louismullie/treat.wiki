@@ -15,7 +15,7 @@
 ```ruby
     Treat.detect_language = true
     s = "El mundo de hoy no tiene sentido, así que ¿por qué debería pintar cuadros que lo tuvieran? - Pablo Picasso"
-    puts s.language    # => :spa
+    puts s.language    # => :spa
 ```
 
 ***Basic lexical information***
