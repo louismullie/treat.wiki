@@ -34,7 +34,7 @@ Treat handles languages based on a few user-set options. If you are only working
 
 ### Configuring syntactic sugar
 
-Treat provides syntactic sugar for the easy creation of entities, documents and collections. Turn it on as follows: `Treat.sweeten!`.
+Treat provides syntactic sugar for the easy creation of entities, documents and collections. This will be turned on by default.
 
 > Note: This creates aliases for classes under the global namespace. Disable syntactic sugar by using `Treat.unsweeten!`.
 
