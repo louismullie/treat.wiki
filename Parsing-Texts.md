@@ -33,28 +33,6 @@ The Stanford Parser is the default parser for all languages and does not need to
     s.visualize(:dot, :file => 'test-stanford-parser.dot')
 ```
 
-Here's how to colorize the graph, like in the output example below, with nouns in blue and verbs in red:
-
-```ruby
-    s.visualize(
-      :dot,
-      :file => 'test-stanford-parser.dot',
-      :colors => {
-        :blue => lambda do |entity|
-          entity.type == :word and 
-          entity.category == :noun
-        end,
-        :red => lambda do |entity|
-          entity.type == :word and
-          entity.category == :verb
-        end
-      }
-    )
-```
-
-This also introduces two new commands: `chunk` and `segment`. The first command separates a text into titles and paragraphs. The second command separates a text into sentences. 
-
-
 **Example Output of the Stanford Parser**
 
 ![Output of the Stanford Parser](http://www.louismullie.com/sentence-parsed-categorized.svg)
