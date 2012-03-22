@@ -60,4 +60,112 @@ Available annotators: `:chronic` (most precise for common time expressions), `:r
     )
 ```
 
+**Simple Keyword Extraction using TF*IDF**
+
+Notice that we filter out every section (and their children) when calling the DOT visualizer. Otherwise, the graph would be very cluttered.
+
+```ruby
+    Treat.sweeten!
+    c = Collection 'economist'
+
+    c.do(
+      :chunk, :segment,
+      :tokenize, :keywords,
+      :visualize => [
+        :dot, { 
+          :file => 'test-tfidf.dot', 
+          :remove_types => [:section] 
+        }
+      ]
+    )
+```
+
+> Warning: TF*IDF is currently fairly slow; it will be optimized soon.
+
+**Output of Keyword Extraction using only TF*IDF**
+
+![Output of Keyword Extraction](http://www.louismullie.com/collection-tfidf-keywords.svg)
+
+[SVG File](http://www.louismullie.com/collection-tfidf-keywords.svg)
+
+**Getting LDA Topics**
+
+LDA allows you to retrieve clusters of topics within documents.
+
+```ruby
+    require 'treat'
+    Treat.sweeten!
+    c = Collection 'economist'
+
+    c.do(:chunk, :segment, :tokenize)
+
+    puts c.topic_words(
+      :lda,
+      :num_topics => 10,
+      :words_per_topic => 5,
+      :iterations => 20
+    ).inspect
+```
+
+**Sample LDA output**
+
+```ruby
+    {
+      0=>["square", "music", "sunlight", "electric", "consume"], 
+      1=>["solar", "power", "battery", "rukus", "show"], 
+      2=>["euro", "sarkozy", "mr", "merkel", "fiscal"], 
+      3=>["mr", "huntsman", "government", "smaller", "loyalty"], 
+      4=>["risk", "basel", "banks", "trading", "charges"],
+      5=>["mr", "hand", "re-orientation", "readily", "bank"], 
+      6=>["economy", "jan", "recall", "america", "countries"], 
+      7=>["mr", "orban", "government", "bajnai", "bank"], 
+      8=>["america", "ad", "president", "countries", "obama"], 
+      9=>["banks", "ecb", "funding", "bank", "loans"]
+    }
+```
+**Keyword Extraction using LDA combined with TF*IDF**
+
+This exemplifies well the power of Treat's syntax. This algorithm retrieves topic words from the collection using LDA and then selects the highest ranking topic words in terms of TF*IDF to assign keywords to a document.
+
+```ruby
+    Treat.sweeten!
+    c = Collection 'economist'
+
+    c.do(
+      :chunk, :segment, :tokenize,
+      :keywords => [
+        :topics_tf_idf, 
+        {
+          :num_keywords => 5,
+          :topics =>   
+            c.topic_words(
+              :lda,
+              :num_topics => 20,
+              :words_per_topic => 20,
+              :iterations => 20
+            )
+        }
+      ],
+      :visualize => [
+        :dot, { 
+           :file => 'test-lda-tfidf.dot', 
+           :remove_types => [:section]
+        }
+      ]
+    )
+```
+
+**Text Categorization/Topic Assignment using a Reuters-trained Corpus**
+
+```ruby
+    Treat.sweeten!
+
+    s = Paragraph 'Michigan, Ohio (Reuters) - Unfortunately, the RadioShack is closing.'
+
+    s.do(
+      :segment, :tokenize, :topics,
+      :visualize => [:dot, {:file => 'test-topics-reuters.dot'}]
+    )    
+```
+
 Next section: [Information Retrieval](https://github.com/louismullie/treat/wiki/Information-Retrieval) >>
