@@ -72,3 +72,5 @@ To test the scripts on this page, you should have a small collection of texts to
       ]
     )
 ```
+
+Next section: [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages) >>
