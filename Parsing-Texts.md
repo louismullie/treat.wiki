@@ -17,7 +17,7 @@ Treat currently supports two parser systems: the Stanford Parser, and the Enju P
 
 See the [install procedures](https://github.com/louismullie/treat/wiki/Installing-Treat) for how to install the required dependencies for both parsers.
 
-> Notes: Loading the Enju or Stanford Parser may take up to 15-20 seconds. Both parsers perform their own tokenization and will leave untouched any sentence that has already been tokenized. Currently, the Stanford Parser bindings do not retrieve grammatical relations (only the tree structure and tags). This is expected to change soon. Grammatical relations for English are available with Enju.
+> Notes: Loading the Enju or Stanford Parser may take up to 15-20 seconds. Currently, the Stanford Parser bindings do not retrieve grammatical relations (only the tree structure and tags). Grammatical relations for English are available only with Enju.
 
 **Using the Stanford Parser**
 
