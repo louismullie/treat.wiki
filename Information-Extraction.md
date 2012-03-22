@@ -60,9 +60,9 @@ Available annotators: `:chronic` (most precise for common time expressions), `:r
     )
 ```
 
-**Simple Keyword Extraction using TF*IDF**
+**Keyword Extraction**
 
-Notice that we filter out every section (and their children) when calling the DOT visualizer. Otherwise, the graph would be very cluttered.
+The annotation `:keywords` allows to retrieve the keywords of a document. Uses a naive TF*IDF approach.
 
 ```ruby
     Treat.sweeten!
@@ -80,17 +80,11 @@ Notice that we filter out every section (and their children) when calling the DO
     )
 ```
 
-> Warning: TF*IDF is currently fairly slow; it will be optimized soon.
+> Notice that we filter out every section (and their children) when calling the DOT visualizer. Otherwise, the graph would be very cluttered.
 
-**Output of Keyword Extraction using only TF*IDF**
+**Topic Word Extraction**
 
-![Output of Keyword Extraction](http://www.louismullie.com/collection-tfidf-keywords.svg)
-
-[SVG File](http://www.louismullie.com/collection-tfidf-keywords.svg)
-
-**Getting LDA Topics**
-
-LDA allows you to retrieve clusters of topics within documents.
+The annotation `:topic_words` allows you to retrieve clusters of topics within documents. Uses Latent Dirichlet Allocation (LDA).
 
 ```ruby
     require 'treat'
@@ -123,39 +117,10 @@ LDA allows you to retrieve clusters of topics within documents.
       9=>["banks", "ecb", "funding", "bank", "loans"]
     }
 ```
-**Keyword Extraction using LDA combined with TF*IDF**
 
-This exemplifies well the power of Treat's syntax. This algorithm retrieves topic words from the collection using LDA and then selects the highest ranking topic words in terms of TF*IDF to assign keywords to a document.
+**General Topic Extraction**
 
-```ruby
-    Treat.sweeten!
-    c = Collection 'economist'
-
-    c.do(
-      :chunk, :segment, :tokenize,
-      :keywords => [
-        :topics_tf_idf, 
-        {
-          :num_keywords => 5,
-          :topics =>   
-            c.topic_words(
-              :lda,
-              :num_topics => 20,
-              :words_per_topic => 20,
-              :iterations => 20
-            )
-        }
-      ],
-      :visualize => [
-        :dot, { 
-           :file => 'test-lda-tfidf.dot', 
-           :remove_types => [:section]
-        }
-      ]
-    )
-```
-
-**Text Categorization/Topic Assignment using a Reuters-trained Corpus**
+The annotation `:topic` allows to retrieve the general topic of a text. Uses a model trained on a large set of Reuters articles.
 
 ```ruby
     Treat.sweeten!
