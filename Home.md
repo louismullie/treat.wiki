@@ -1,10 +1,12 @@
-Treat is a toolkit for natural language processing and computational linguistics. It provides a common API for a number of existing tools in C, Ruby and Java for document retrieval, parsing, annotation, and information extraction.
+![Build Status](https://secure.travis-ci.org/louismullie/treat.png)
 
-**Resources**
+Treat is a toolkit for natural language processing and computational linguistics. It provides a common API for a number of existing tools in C, Ruby and Java for document retrieval, parsing, annotation, and information extraction.
 
 _Warning_
 
-This GitHub project is currently out-of-sync with the gem. I am holding back on pushing a new gem until I am able to put out a well-tested release. This Wiki is applicable to the latest version of Treat, i.e. the one on GitHub. Things are currently moving fast; this is still far from a stable library.
+This GitHub project is currently out-of-sync with the gem. I am holding back on pushing a new gem until I am able to put out a well-tested release. This Wiki is applicable to the latest version of Treat, i.e. the one on GitHub. Things are currently moving fast; even if it builds, this library is still alpha.
+
+**Resources**
 
 * Read the [latest documentation](http://rubydoc.info/github/louismullie/treat/master/frames).
 * See how to [install Treat](https://github.com/louismullie/treat/wiki/Installing-Treat).
