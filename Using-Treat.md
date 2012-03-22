@@ -45,7 +45,6 @@ Make sure you have at least the following line(s) at the top of your code before
 ```ruby
     # (optional) encoding: some-encoding
     require 'treat'
-    # (optional) Treat.sweeten!
     # (optional) Treat.default_language = :ger   # or :fre, :ara, :chi, etc.
     # (optional) Treat.detect_language = true    # or false
     # (optional) Treat.language_detection_level = :sentence # or :word, etc.
