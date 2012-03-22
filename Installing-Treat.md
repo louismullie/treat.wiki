@@ -12,6 +12,10 @@ The ``rake treat:install`` command will open an installer that lets you customiz
 
 **Installing as a Gem**
 
+**_Warning_**
+
+This is not currently recommended, as the gem version is quite outdated.
+
 In your shell, run the following commands:
 
 ```
