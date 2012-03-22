@@ -9,7 +9,27 @@
 * [Extending Treat](https://github.com/louismullie/treat/wiki/Extending-Treat)
 
 
-**Named Entity and Coreference Resolution**
+***Language Extraction***
+
+The annotation `:language` allows to retrieve the language when `Treat.detect_language` is set to `true`. Otherwise, the annotation defaults to `Treat.default_language`. `Treat.language_detection_level` defines the finest level at which to perform language detection (if possible), which defaults to `:document`. Uses the `whatlanguage` gem to perform this task.
+
+```ruby
+    Treat.detect_language = true
+
+    a = "I want to know God's thoughts; the rest are details. - Albert Einstein"
+    b = "El mundo de hoy no tiene sentido, así que ¿por qué debería pintar cuadros que lo tuvieran? - Pablo Picasso"
+    c = "Un bon Allemand ne peut souffrir les Français, mais il boit volontiers les vins de France. - Goethe"
+    d = "Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen. - Friedrich Nietzsche"
+
+    puts a.language    # => :eng
+    puts b.language    # => :spa
+    puts c.language    # => :fre
+    puts d.language    # => :ger
+```
+
+**Named Entity Tagging**
+
+The annotation `:name_tag` allows to retrieve person, location and dates in texts. Uses the Stanford NER system through the `stanford-core-nlp` bindings.
 
 ```ruby
     Treat.sweeten!
@@ -17,75 +37,27 @@
         "President Sarkozy is to meet Merkel next Tuesday in Berlin."
 
     p.do(
-      :coreferences,
+      :name_tag,
       :visualize => [
-        :dot, { :file => 'ner-coref-extraction.dot' }
+        :dot, { :file => 'name-tag-recognition.dot' }
       ]
     )  
 ```
 
-> Tip: to get only named entities (no coreferences) use: `p.do(:segment, :named_entity_tag, etc.)`
-
-**Named Entity Recognition and Coreference Resolution Output**
-
-Person names are in green, date/time information is in blue, and location information is in red. See this [gist](https://gist.github.com/1749281) for how to colorize the graph like in the example.
-
-![Output of Time Extraction](http://www.louismullie.com/ner-coref-extraction.svg)
-
-[SVG File](http://www.louismullie.com/ner-coref-extraction.svg) 
-
 **Date and Time Extraction**
 
-The annotation :date supports a variety of date formats, and the annotation :time parses natural language expressions describing events in time.
+The annotation `:time` allows to retrieve natural language expressions describing events in time. 
+
+Available annotators: `:chronic` (most precise for common time expressions), `:ruby` (uses `DateTime.parse`, best for well-formatted dates), `:natural_inputs` (provides additional information concerning time recurrence).
 
 ```ruby
-    require 'date'
     Treat.sweeten!
     s = Section  "A bad day for leaders\n2011-12-23 - Obama and Sarkozy announced that they will start meeting every Tuesday."
    
     s.do(
-      :chunk, :segment, :parse, :time, :date,
-      :visualize => [:dot, {:file => 'test-date-time-extraction.dot'}]
+      :chunk, :segment, :parse, :time,
+      :visualize => [:dot, {:file => 'test-time-extraction.dot'}]
     )
 ```
-
-**Output of Time Extraction**
-
-In the following figure, red indicates a phrase related to an event in the past, while blue indicates an event in the future, and green indicates a formatted date (e.g. 2011/02/20). See [this gist](https://gist.github.com/1748600) to learn how to colorize the graph like in the example.
-
-![Output of Time Extraction](http://www.louismullie.com/time-extraction-stanford.svg)
-
-[SVG File](http://www.louismullie.com/time-extraction-stanford.svg)
-
-**Semantic Roles in Sentences**
-
-The following code extracts and highlights the agent, patient, main verb, object and subject from phrases.
-
-> Note: This is only available with the Enju parser until grammatical relations are supported for the Stanford Parser.
-
-```ruby
-    Treat.sweeten!
-    s = Sentence 'Merkel subjected Sarkozy to her fury on Monday.'
-
-    s.parse(:enju)
-
-    s.do(
-      :roles,
-      :visualize =>
-        [:dot, {
-          :file => 'test-relationship-extraction.dot',
-          :colors => {
-            :green =>  lambda { |entity| entity.is_main_verb? },
-            :blue =>   lambda { |entity| entity.is_patient? },
-            :red =>    lambda { |entity| entity.is_agent? }
-            }
-          }
-        ]
-    )
-```
-
-**Semantic Relationship Extraction Output**
-
-View the SVG file [here](http://www.louismullie.com/test-relationships.svg). The main verb is in green, the patient is in blue and the agent is in red (scroll down).
 
 Next section: [Information Retrieval](https://github.com/louismullie/treat/wiki/Information-Retrieval) >>
