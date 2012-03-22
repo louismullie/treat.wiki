@@ -21,8 +21,7 @@ This GitHub project is currently out-of-sync with the gem. I am holding back on 
 * Text chunkers, sentence segmenters, tokenizers, and parsers for several languages (Stanford & Enju)
 * Word inflectors, including stemmers, conjugators, declensors, and number inflection
 * Lexical resources (WordNet interface, several POS taggers for English, Stanford taggers for several languages)
-* Language, date, time and named entity extraction, as well as coreference resolution
-* Topic extraction (LDA or Reuters-trained model)
+* Language, date/time, general topic and keyword extraction
 * Simple text statistics (frequency, TF*IDF)
 * Serialization of annotated entities to YAML or XML format
 * Visualization in ASCII tree, directed graph (DOT) and tag-bracketed (standoff) formats
@@ -31,10 +30,8 @@ This GitHub project is currently out-of-sync with the gem. I am holding back on 
 <br>
 **Caveats/Planned features**
 
-* The few native Ruby statistics algorithms are slow. Some of the highly recursive code in the core Tree and Entity classes will be ported to inline C.
+* The few native Ruby statistics algorithms are slow. Some of the highly recursive code in the core Tree and Entity classes will need to be ported to inline C.
 * XML unserializer is currently broken; it will need to be fixed.
-* The API to the Stanford Coreference Resolver and the NER system will need to be integrated with the parser to allow retrieval of coreferences/tags at the same time as the parse tree. Currently, it is only possible to retrieve them separately.
-* Tests need to be improved for extractors and processors.
 * A faster WordNet API in Java will be interfaced.
 
 <br>
