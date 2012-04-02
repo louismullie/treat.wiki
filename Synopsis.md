@@ -68,7 +68,7 @@
 	)
 ```
 
-##Serializing and visualizing entities
+##Serializing and Visualizing Entities
 
 ```ruby 
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
