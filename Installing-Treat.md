@@ -19,10 +19,14 @@ rake treat:install
 
 If installing as gem:
 
-```Treat.install(:language)```
+```
+Treat.install(:language)
+```
 
 If installing from Git:
 
-```rake treat:install[language]```
+```
+rake treat:install[language]
+```
 
 Next section: [Using Treat](https://github.com/louismullie/treat/wiki/Using-Treat) >>
