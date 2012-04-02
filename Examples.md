@@ -18,50 +18,48 @@
 	c = Collection 'folder'
 ```
 
-##Performing Tasks on Entities
+##Individual Tasks
+***Performing Individual Tasks***
 
 ```ruby
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
 	s.tokenize
-	s.visualize :dot => :file => 'test-tasks.dot'
 ```
 
 ![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized.svg)
 [SVG file](http://www.louismullie.com/sentence-tokenized.svg)
 
-##Specifying Workers for Individual Tasks
+***Specifying Workers for Individual Tasks***
 
 A "task" can be performed on an entity by any of several "workers", which encapsulate knowledge about how to perform that task. You can specify the worker you want to use for any given task as such:
 
 ```ruby
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-        # When performing a task directly on an entity
         s.tokenize :perl
-        # When chaining tasks recursively on an entity's children
-	s.do :stem => :porter_c, :tag => :stanford, :category => :default
-	s.visualize :dot, :file => 'test-alternative-chaining.dot'
 ```
 
-##Passing Configuration Options to Workers
+##Recursive Tasks
 
-Each worker may take in options to be passed to it. In that case, the name of the worker and the hash of options to use are grouped in an array:
+***Performing recursive tasks***
 
-```ruby
+        s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
+        # Will tokenize the sentence, then find each word in that sentence, and
+        # annotate them with their stem, tag and lexical category.
+	s.do :tokenize, :stem, :tag, :category
 
-	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-        # When performing a task directly on an entity
-        s.tokenize :perl
-        # When chaining tasks recursively on an entity's children
+***Specifying workers for recursive tasks***
+
+        s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
+        # Will find each word in the sentence and stem, tag and categorize it.
 	s.do :stem => :porter_c, :tag => :stanford, :category => :default
-	s.visualize :dot, :file => 'test-alternative-chaining.dot'
-```
+
+***Passing configuration for recursive tasks***
 
 ```ruby
     Treat.sweeten!
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
     s.do(
-      :tokenize, :tag, :category,
-      :stem => :porter_c,
+      :tokenize, :tag, :category, :stem,
       :visualize => [:dot, {:file => 'test-chaining-with-opts.dot'}],
       :serialize => [:xml, {:file => 'test-xml.xml'}]
     )
