@@ -19,6 +19,7 @@
 ```
 
 ##Individual Tasks
+
 ***Performing individual tasks***
 
 ```ruby
@@ -40,16 +41,20 @@
 
 ***Performing recursive tasks***
 
+```ruby
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
 	# Will tokenize the sentence, then find each word in that sentence, and
 	# annotate them with their stem, tag and lexical category.
 	s.do :tokenize, :stem, :tag, :category
+```
 
 ***Specifying workers for recursive tasks***
 
+```ruby
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
 	# Will find each word in the sentence and stem, tag and categorize it.
 	s.do :stem => :porter_c, :tag => :stanford, :category => :default
+```
 
 ***Passing configuration for recursive tasks***
 
@@ -66,8 +71,8 @@
 ##Serializing and visualizing entities
 
 ```ruby 
-        s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-        s.do :tag, :stem, :category
+	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
+	s.do :tokenize, :tag, :stem, :category
 
 	# Return the string value of the sentence.
 	puts s.to_s
