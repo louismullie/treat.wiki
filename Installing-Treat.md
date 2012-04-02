@@ -29,6 +29,6 @@ If installing from Git:
 rake treat:install[language]
 ```
 
-(Where language is the language of your choice - french, german, etc.)
+> Note: Replace "language" by the language of your choice - french, german, etc.
 
 Next section: [Using Treat](https://github.com/louismullie/treat/wiki/Using-Treat) >>
