@@ -96,3 +96,5 @@
 	s2 = Sentence 'test-yaml.yaml'
 	puts s.id == s2.id # => true
 ```
+
+Next section: [Processing Texts](https://github.com/louismullie/treat/wiki/Processing-Texts) >>
