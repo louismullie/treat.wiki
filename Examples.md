@@ -18,7 +18,7 @@
 	c = Collection 'folder'
 ```
 
-## Performing Tasks on Entities
+##Performing Tasks on Entities
 
 ```ruby
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
