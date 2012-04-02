@@ -19,7 +19,7 @@
 ```
 
 ##Individual Tasks
-***Performing Individual Tasks***
+***Performing individual tasks***
 
 ```ruby
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
@@ -29,43 +29,41 @@
 ![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized.svg)
 [SVG file](http://www.louismullie.com/sentence-tokenized.svg)
 
-***Specifying Workers for Individual Tasks***
-
-A "task" can be performed on an entity by any of several "workers", which encapsulate knowledge about how to perform that task. You can specify the worker you want to use for any given task as such:
+***Specifying workers for individual tasks***
 
 ```ruby
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-        s.tokenize :perl
+	s.tokenize :stanford
 ```
 
 ##Recursive Tasks
 
 ***Performing recursive tasks***
 
-        s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-        # Will tokenize the sentence, then find each word in that sentence, and
-        # annotate them with their stem, tag and lexical category.
+	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
+	# Will tokenize the sentence, then find each word in that sentence, and
+	# annotate them with their stem, tag and lexical category.
 	s.do :tokenize, :stem, :tag, :category
 
 ***Specifying workers for recursive tasks***
 
-        s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-        # Will find each word in the sentence and stem, tag and categorize it.
+	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
+	# Will find each word in the sentence and stem, tag and categorize it.
 	s.do :stem => :porter_c, :tag => :stanford, :category => :default
 
 ***Passing configuration for recursive tasks***
 
 ```ruby
-    Treat.sweeten!
-    s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-    s.do(
-      :tokenize, :tag, :category, :stem,
-      :visualize => [:dot, {:file => 'test-chaining-with-opts.dot'}],
-      :serialize => [:xml, {:file => 'test-xml.xml'}]
-    )
+	Treat.sweeten!
+	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
+	s.do(
+	  :tokenize, :tag, :category, :stem,
+	  :visualize => [:dot, {:file => 'test-chaining-with-opts.dot'}],
+	  :serialize => [:xml, {:file => 'test-xml.xml'}]
+	)
 ```
 
-##Serializing and Visualizing Entities
+##Serializing and visualizing entities
 
 ```ruby 
         s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
