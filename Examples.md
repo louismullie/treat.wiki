@@ -23,52 +23,47 @@
 ```ruby
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
 	s.tokenize
-        s.visualize :dot, :file => 'test-chaining.dot'
-```	
+	s.visualize :dot => :file => 'test-tasks.dot'
+```
 
 ![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized.svg)
 [SVG file](http://www.louismullie.com/sentence-tokenized.svg)
 
-##Recursively Performing Tasks on Entities
-
-```ruby
-    Treat.sweeten!
-    s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-    s.do :tag, :stem, :category
-    s.visualize :dot, :file => 'test-chaining.dot'
-```
-
-![Visualization of test.dot using GraphViz](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized.svg)
-[SVG file](http://www.louismullie.com/sentence-tokenized-stemmed-tagged-categorized.svg)
-
 ##Specifying Workers for Individual Tasks
 
-A "task" can be performed on an entity by any of several "workers", which encapsulate knowledge about how to perform that task. You can specify the worker you want to use to "do" a certain task by using the following syntax:
+A "task" can be performed on an entity by any of several "workers", which encapsulate knowledge about how to perform that task. You can specify the worker you want to use for any given task as such:
 
 ```ruby
-	Treat.sweeten!
 	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
-	s.do :tokenize, :stem => :porter_c, :tag => :stanford, :category => :default
+        # When performing a task directly on an entity
+        s.tokenize :perl
+        # When chaining tasks recursively on an entity's children
+	s.do :stem => :porter_c, :tag => :stanford, :category => :default
 	s.visualize :dot, :file => 'test-alternative-chaining.dot'
 ```
 
 ##Passing Configuration Options to Workers
 
-Each worker may take in a hash containing options to be passed to it. In that case, the name of the worker and the hash of options to use are grouped in an array:
+Each worker may take in options to be passed to it. In that case, the name of the worker and the hash of options to use are grouped in an array:
+
+```ruby
+
+	s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
+        # When performing a task directly on an entity
+        s.tokenize :perl
+        # When chaining tasks recursively on an entity's children
+	s.do :stem => :porter_c, :tag => :stanford, :category => :default
+	s.visualize :dot, :file => 'test-alternative-chaining.dot'
+```
 
 ```ruby
     Treat.sweeten!
     s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
     s.do(
-      :tag => :stanford, 
-      :category => :default,
+      :tokenize, :tag, :category,
       :stem => :porter_c,
-      :visualize => [
-           :dot, {:file => 'test-chaining-with-opts.dot'}
-      ],
-      :serialize => [
-           :xml, {:file => 'test-xml.xml'}
-      ]
+      :visualize => [:dot, {:file => 'test-chaining-with-opts.dot'}],
+      :serialize => [:xml, {:file => 'test-xml.xml'}]
     )
 ```
 
@@ -77,29 +72,26 @@ Each worker may take in a hash containing options to be passed to it. In that ca
 ```ruby 
         s = Sentence 'Happiness is not an ideal of reason, but of imagination.'
         s.do :tag, :stem, :category
-	# Print out an ASCII tree of the sentence.
-	s.print_tree
-	
+
 	# Return the string value of the sentence.
 	puts s.to_s
+	
+	# Return a shortened version of the sentence.
+	puts s.short_value
 	
 	# Return a debug description of the sentence.
 	puts s.inspect
 	
-	# Return a shortened version of the Sentence with [...]
-	puts s.short_value
+	# Print out an ASCII tree of the sentence.
+	s.print_tree
 	
 	# Create a DOT graph (visualize with Graphviz)
 	s.visualize :dot, :file => 'test-tokenizing.dot' 
 	
-	# Serialize
+	# Serialize the sentence to a file.
 	s.serialize :yaml, :file => 'test-yaml.yaml'
 	
 	# Reopen the file
 	s2 = Sentence 'test-yaml.yaml'
 	puts s.id == s2.id # => true
 ```
-
-You can see a sample XML output [here](https://gist.github.com/1748343).
-
-Next section: [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts) >>
