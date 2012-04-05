@@ -1,3 +1,7 @@
+###Introduction
+
+All of the following configuration options are facultative, but may be useful to you. Shown are default values.
+
 ###Encoding
 
 Ruby 1.9 does not parse files with non-ASCII characters unless you specify the encoding. 
