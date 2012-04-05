@@ -1,13 +1,10 @@
-_Warning_
-
-This section is currently out of date.
-
 **Download Stanford JAR files**
 
 If you want to use any of the Stanford tools, be sure to download either:
 
-- The JAR files [with models for English only](http://louismullie.com/stanford-core-nlp-english.zip) (86 MB)
-- The JAR files [with models for all languages](http://louismullie.com/stanford-core-nlp-all.zip) (202 MB)
+- The JAR files [with one tagger and one parser model for English](http://louismullie.com/treat/stanford-core-nlp-minimal.zip) (16 MB)
+- The JAR files [with all models for English](http://louismullie.com/treat/stanford-core-nlp-english.zip) (86 MB)
+- The JAR files [with all models for all languages](http://louismullie.com/treat/stanford-core-nlp-all.zip) (202 MB)
 
 **Install Binaries**
 
@@ -19,6 +16,6 @@ You may want to install some of these libraries and make the binary files availa
 * The [Antiword MS Word Document Reader](http://www.winfield.demon.nl/) to read DOC files.
 * The [Graphviz Graph Visualizer](http://www.graphviz.org/) to visualize and export DOT graphs.
 
-On Mac OS X, it is easiest to use MacPorts to install the last four libraries:
+It is easiest to use `port` or `apt-get` to install the last four libraries, e.g.:
 
     port install ocropus poppler antiword graphviz
