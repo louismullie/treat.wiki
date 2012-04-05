@@ -5,17 +5,17 @@
 w = Word 'run'
 	
 # Create a phrase
-p = Phrase 'am running'
+ph = Phrase 'am running'
 
 # Create a sentence
-s = Sentence 'Welcome to Treat!'
+sen = Sentence 'Welcome to Treat!'
 
 # Create a section, add title and paragraph
-s = Section ""
+sec = Section ""
 t = Title "A small text"
-p = Paragraph "A factitious paragraph."
-s << t
-s << p
+pa = Paragraph "A factitious paragraph."
+sec << t
+sec << pa
 ```
 
 ###Creating Documents From Files and URLs
