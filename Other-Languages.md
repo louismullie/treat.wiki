@@ -11,13 +11,13 @@ Current support for other languages is as follows, _in theory_ (most of these mo
 
 Refer to configuration options for how to set language defaults or automatic detection appropriately.
 
-***Example: POS Tagging with multiple languages in the same text***
+***Example: POS Tagging with Language Detection***
 
 ```ruby
 Treat.detect_language = true
 Treat.language_detection_level = :sentence
 
-s1 = 'I want to know God's thoughts; the rest are details - AE.'
+s1 = 'I want to know God\'s thoughts; the rest are details - AE.'
 s2 = 'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen - FN.'
 par = Paragraph (s1 + s2)
 par.do :segment, :tag, :category, :visualize => [:dot, {:file => 'test.dot'}]
