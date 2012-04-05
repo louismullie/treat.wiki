@@ -1,3 +1,5 @@
+#Words
+
 ##Lexical Information
 
 ***Lexical Category and Tag***
@@ -53,4 +55,6 @@
 	puts 20.cardinal   				# => "twenty"
 ```
 
-Next section: [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts) >>
+# Phrases and Sentences
+
+# Documents
