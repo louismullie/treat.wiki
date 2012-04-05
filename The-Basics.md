@@ -1,4 +1,4 @@
-##Creating Entities
+##Creating Entities From Strings
 
 ```ruby
 	# Create a word
@@ -9,13 +9,34 @@
 
 	# Create a sentence
 	s = Section "A small text\nHello world!"
-		
-	# Format X can be txt|doc|html|htm|yaml|yml|abw|odt|pdf|jpg|gif|png
-        # With necessary libraries installed.		
+
+```
+##Creating Documents From Files and URLs
+
+```ruby	
+
+	# Format X can be .txt, .doc, .htm(l), .abw, .odt,
+        # .pdf with poppler-utils installed
+        # .doc with antiword installed
+        # .jpg, .gif or .png with ocropus installed	
 	d = Document 'text.X'	
-	
+
+        # Format will assumed to be HTML if no file extension.
+        d = Document 'http://www.example.com/XX/XX'
+
+```
+
+##Creating Collections from Folders
+
+```ruby	
+
 	# Folder is recursively searched for files with any of the formats above		
-	c = Collection 'folder'
+	c = Collection 'existing_folder'
+
+        # Folder is created and collection is opened.
+        # Documents added to the collection are copied to folder.
+        c = Collection 'new_folder'
+
 ```
 
 ##Individual Tasks
