@@ -34,7 +34,7 @@ s = 'The prospect of an Asian arms race is genuinely frightening.'
 s.parse
 ```
 
-##Chaining Processors
+##Chains
 
 ```ruby
 
