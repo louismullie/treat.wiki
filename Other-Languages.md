@@ -23,6 +23,4 @@ par = Paragraph (s1 + s2)
 par.do :segment, :tag, :category, :visualize => [:dot, {:file => 'test.dot'}]
 ```
 
-![Multilingual POS Tagging](http://www.louismullie.com/multilingual-tagging.svg)
-
-[SVG File](http://www.louismullie.com/multilingual-tagging.svg)
+[![Multilingual POS Tagging](http://www.louismullie.com/multilingual-tagging.svg)](http://www.louismullie.com/multilingual-tagging.svg)
