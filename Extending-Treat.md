@@ -9,7 +9,7 @@ Treat::Inflectors::Stem.add(:dummy) do |word, options={}|
   word.to_s[0..-2]
 end
 
-puts 'dummy'.stem(:dummy) # => dumm 
+'dummy'.stem(:dummy)     # => dumm 
 ```
 
 ***Tokenizer Example***
