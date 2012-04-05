@@ -14,16 +14,14 @@ Refer to configuration options for how to set language defaults or automatic det
 ***Example: POS Tagging with multiple languages in the same text***
 
 ```ruby
-    Treat.detect_language = true
-    Treat.language_detection_level = :sentence
+Treat.detect_language = true
+Treat.language_detection_level = :sentence
 
-    p = Paragraph "I want to know God's thoughts; the rest are details - Albert Einstein." +
-        'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen - Friedrich Nietzsche.'
-
-    p.do :segment, :tag, :category, :visualize => [:dot, {:file => 'test.dot'}]
+s1 = 'I want to know God's thoughts; the rest are details - AE.'
+s2 = 'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen - FN.'
+par = Paragraph (s1 + s2)
+par.do :segment, :tag, :category, :visualize => [:dot, {:file => 'test.dot'}]
 ```
-
-**Example output of POS tagging with multiple languages in the same text**
 
 ![Multilingual POS Tagging](http://www.louismullie.com/multilingual-tagging.svg)
 
