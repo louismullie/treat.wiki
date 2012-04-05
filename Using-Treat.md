@@ -1,5 +1,3 @@
-### Overview
-
 * [Configuring Treat](https://github.com/louismullie/treat/wiki/Configuring-Treat)
 * [Creating Textual Entities](https://github.com/louismullie/treat/wiki/Creating-Entities)
 * [Loading Documents](https://github.com/louismullie/treat/wiki/Loading-Documents)
