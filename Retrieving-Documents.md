@@ -1,4 +1,4 @@
-##Indexing Collections
+##Indexing
 
 This must be done before a collection can be searched.
 
