@@ -38,5 +38,4 @@ c = Collection 'existing_folder'
 # Documents added to the collection are copied 
 # to the newly created folder.
 c = Collection 'new_folder'
-
 ```
