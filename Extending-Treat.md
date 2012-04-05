@@ -19,8 +19,8 @@ Here is a tokenizer that naively splits on space characters:
 ```ruby
 Treat::Processors::Tokenizers.add(:dummy) do |sentence, options={}| 
   sentence.to_s.split(' ').each do |token|
-  sentence << Treat::Entities::Token.from_string(token)
- end
+    sentence << Treat::Entities::Token.from_string(token)
+  end
 end
 
 s = Sentence 'A sentence to tokenize.'
