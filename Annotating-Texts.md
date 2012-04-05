@@ -55,6 +55,13 @@
 20.cardinal			# => "twenty"
 ```
 
-# Phrases and Sentences
+## Phrases and Sentences
 
-# Documents
+## Documents
+
+
+```ruby
+20.ordinal			# => "twentieth"
+20.cardinal			# => "twenty"
+```
+
