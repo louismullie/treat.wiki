@@ -1,6 +1,6 @@
-#Words
+##Words
 
-##Lexical Information
+###Lexical Information
 
 ***Lexical Category and Tag***
 
@@ -24,7 +24,7 @@
 	# => ["lemon_juice", "lime_juice", [...], "digestive_fluid"]
 ```
 
-##Inflection
+###Inflection
 
 ***Stemming***
 
