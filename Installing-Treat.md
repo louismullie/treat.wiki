@@ -30,4 +30,8 @@ If installing from Git:
 rake treat:install[language]
 ```
 
+**Troubleshooting**
+
+If Treat fails to install all dependencies, you may want to proceed to a [manual install](https://github.com/louismullie/treat/wiki/Manual-Install).
+
 Next section: [Using Treat](https://github.com/louismullie/treat/wiki/Using-Treat) >>
