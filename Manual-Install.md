@@ -1,4 +1,4 @@
-**Download Stanford JAR files**
+**Download Stanford JAR Files**
 
 If you want to use any of the Stanford tools, be sure to download either:
 
@@ -6,9 +6,21 @@ If you want to use any of the Stanford tools, be sure to download either:
 - The JAR files [with all models for English](http://louismullie.com/treat/stanford-core-nlp-english.zip) (86 MB)
 - The JAR files [with all models for all languages](http://louismullie.com/treat/stanford-core-nlp-all.zip) (202 MB)
 
+The JAR files should be placed under `/bin/stanford/`, and the model files under `/models/stanford/` (inside the Treat gem folder).
+
+**Download Punkt Segmenter Models**
+
+You can download trained segmenter models for the Punkt segmenter [here](http://louismullie.com/treat/punkt/). Models are available for Dutch, English, German, French, Greek, Italian, Polish, Portuguese, Russian, Spanish, and Swedish. 
+
+The Punkt model files should be placed under `/models/punkt/`.
+
+**Download Reuters Keyword Model**
+
+Under construction.
+
 **Install Binaries**
 
-You may want to install some of these libraries and make the binary files available in your path. This is only necessary if you plan on using the feature supplied by the relevant binary.
+You may want to install some of the following libraries and make the binary files available in your path. This is only necessary if you plan on using the feature supplied by the relevant binary.
 
 * The [Enju Parser](http://www-tsujii.is.s.u-tokyo.ac.jp/downloads/downloads.cgi) for deep parsing of English text.
 * The [Google Ocropus OCR Engine](http://code.google.com/p/ocropus/downloads/list) to read image files.
