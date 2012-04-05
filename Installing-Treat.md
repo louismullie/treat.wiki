@@ -20,7 +20,8 @@ rake treat:install
 If installing as gem:
 
 ```
-Treat.install(:language)
+require 'treat'
+Treat.install :language
 ```
 
 If installing from Git:
