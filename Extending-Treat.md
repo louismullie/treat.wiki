@@ -24,5 +24,5 @@ Treat::Processors::Tokenizers.add(:dummy) do |sentence, options={}|
 end
 
 s = Sentence 'A sentence to tokenize.'
-s.tokenize(:dummy).print_tree
+s.tokenize(:dummy)
 ```
