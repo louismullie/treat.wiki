@@ -1,7 +1,5 @@
 * [Configuring Treat](https://github.com/louismullie/treat/wiki/Configuring-Treat)
 * [Creating Entities](https://github.com/louismullie/treat/wiki/Creating-Entities)
-* [Loading Documents](https://github.com/louismullie/treat/wiki/Loading-Documents)
-* [Loading Collections](https://github.com/louismullie/treat/wiki/Loading-Collections)
 * [Retrieving Documents](https://github.com/louismullie/treat/wiki/Retrieving-Documents)
 * [Processing Texts](https://github.com/louismullie/treat/wiki/Processing-Texts)
 * [Annotating Texts](https://github.com/louismullie/treat/wiki/Annotating-Texts)
