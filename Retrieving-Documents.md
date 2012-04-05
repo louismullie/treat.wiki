@@ -1,6 +1,6 @@
 ##Indexing
 
-This must be done before a collection can be searched.
+This builds a searchable index for a collection.
 
 ```ruby
 c = Collection 'folder'
