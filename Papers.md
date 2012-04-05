@@ -1,4 +1,4 @@
-These papers describe some of the algorithms/external libraries that are implemented/used in Treat:
+These papers describe some of the algorithms/external libraries that are implemented/used in Treat. They may be useful to you as additional reference concerning training of new models and advanced features.
 
 * **Enju Parser:** 
  - Takuya Matsuzaki, Yusuke Miyao, and Jun'ichi Tsujii. 2007. Efficient HPSG Parsing with Supertagging and CFG-filtering. In Proceedings of IJCAI 2007. [Available online](http://ijcai.org/papers07/Papers/IJCAI07-270.pdf).
