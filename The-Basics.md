@@ -9,7 +9,6 @@ s = Sentence 'Welcome to Treat!'
 
 # Create a sentence
 s = Section "A small text\nHello world!"
-
 ```
 
 ###Creating Documents From Files and URLs
