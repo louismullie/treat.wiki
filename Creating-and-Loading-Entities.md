@@ -2,19 +2,19 @@
 
 ```ruby
 # Create a word
-w = Word 'run'
+wor = Word 'run'
 	
 # Create a phrase
-ph = Phrase 'am running'
+phr = Phrase 'am running'
 
 # Create a sentence
 sen = Sentence 'Welcome to Treat!'
 
 # Create a section, add title and paragraph
 sec = Section ""
-t = Title "A small text"
-pa = Paragraph "A factitious paragraph."
-sec << t
+tit = Title "A small text"
+par = Paragraph "A factitious paragraph."
+sec << tit
 sec << pa
 ```
 
