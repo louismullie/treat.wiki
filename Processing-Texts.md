@@ -12,6 +12,8 @@ d.chunk
 Segmenters split a zone of text into sentences.
 
 ```ruby
+p = Paragraph 'A walk in the park. A trip on a boat.'
+p.segment
 ```
 
 ##Tokenizers
@@ -19,6 +21,8 @@ Segmenters split a zone of text into sentences.
 Tokenizers split sentences and phrases into tokens.
 
 ```ruby
+s = 'An uninteresting sentence that is not one.'
+s.tokenize
 ```
 
 ##Parsers
@@ -26,13 +30,22 @@ Tokenizers split sentences and phrases into tokens.
 Parsers parse a sentence or phrase into its syntactical tree.
 
 ```ruby
-s = Section  "A walk in the park\n"+
-'Obama and Sarkozy met this friday to investigate ' +
-'the possibility of a new rescue plan. The French ' +
-'president Sarkozy is to meet Merkel next Tuesday.'
+s = 'The prospect of an Asian arms race is genuinely frightening.'
 s.parse
 ```
 
+##Chaining Processors
+
+```ruby
+
+sect = Section  "A walk in the park\n"+
+'Obama and Sarkozy met this friday to investigate ' +
+'the possibility of a new rescue plan. The French ' +
+'president Sarkozy is to meet Merkel next Tuesday.'
+
+sect.do(:chunk, :segment, :tokenize, :parse)
+
+```
 
 ![Output of the Stanford Parser](http://www.louismullie.com/sentence-parsed-categorized.svg)
 
