@@ -5,23 +5,23 @@
 ***Lexical Category and Tag***
 
 ```ruby
-	puts 'run'.tag				          # => "VB"
-	puts 'run'.category			          # => :verb
-	puts 'inflection'.tag			          # => "NN"
-	puts 'inflection'.category		          # => :noun
+'run'.tag			# => "VB"
+'run'.category			# => :verb
+'inflection'.tag		# => "NN"
+'inflection'.category		# => :noun
 ```
 
 ***Synonyms, Antonyms, Hypernyms and Hyponyms***
 
 ```ruby
-	puts 'ripe'.synonyms.inspect	
-		# => ["mature", "ripe(p)", "good", "right", "advanced"]
-	puts 'ripe'.antonyms.inspect
-		# => ["green", "unripe", "unripened", "immature"]
-	puts 'coffee'.hypernyms.inspect
-		# => ["beverage", "drink",  [...], "drinkable", "potable"]
-	puts 'juice'.hyponyms.inspect
-		# => ["lemon_juice", "lime_juice", [...], "digestive_fluid"]
+'ripe'.synonyms
+	# => ["mature", "ripe(p)", "good", "right", "advanced"]
+'ripe'.antonyms
+	# => ["green", "unripe", "unripened", "immature"]
+'coffee'.hypernyms
+	# => ["beverage", "drink",  [...], "drinkable", "potable"]
+'juice'.hyponyms
+	# => ["lemon_juice", "lime_juice", [...], "digestive_fluid"]
 ```
 
 ##Inflection
@@ -29,30 +29,30 @@
 ***Stemming***
 
 ```ruby
-	puts 'running'.stem				# => "run"
-	puts 'inflection'.stem				# => "inflect"
+'running'.stem			# => "run"
+'inflection'.stem		# => "inflect"
 ```
 
 ***Word declension***
 
 ```ruby
-	puts 'inflection'.plural			# => "inflections"
-	puts 'inflections'.singular			# => "inflection"
+'inflection'.plural		# => "inflections"
+'inflections'.singular		# => "inflection"
 ```
 
 ***Verb inflection***
 
 ```ruby
-	puts 'running'.infinitive			# => "run"
-	puts 'run'.present_participle			# => "running"
-	puts 'runs'.plural_verb				# => "run"
+'running'.infinitive		# => "run"
+'run'.present_participle	# => "running"
+'runs'.plural_verb		# => "run"
 ```
 	
 ***Number inflection***
 
 ```ruby
-	puts 20.ordinal				        # => "twentieth"
-	puts 20.cardinal   				# => "twenty"
+20.ordinal			# => "twentieth"
+20.cardinal			# => "twenty"
 ```
 
 # Phrases and Sentences
