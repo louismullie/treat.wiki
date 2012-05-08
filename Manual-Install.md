@@ -12,6 +12,10 @@ It is easiest to use `port` or `apt-get` to install the last four libraries, e.g
 
     port install ocropus poppler antiword graphviz
 
+Alternatively you can use `brew` to install all but the `ocropus` library, e.g.:
+
+    brew install poppler antiword graphviz
+
 ##Download JARs and Models 
 
 ###Download Stanford JAR Files and Models
