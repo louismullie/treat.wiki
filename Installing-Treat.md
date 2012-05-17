@@ -7,6 +7,13 @@ irb
 > Treat.install
 ```
 
+If installing for non-English language, e.g. French:
+
+```
+Treat.install :french
+```
+
+
 **Installing from Git Repo**
 
 ```
