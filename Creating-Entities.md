@@ -2,16 +2,16 @@
 
 ```ruby
 # Create a word
-wor = Word 'run'
+word = Word 'run'
 	
 # Create a phrase
-phr = Phrase 'am running'
+phrase = Phrase 'am running'
 
 # Create a sentence
-sen = Sentence 'Welcome to Treat!'
+sentence = Sentence 'Welcome to Treat!'
 
 # Create a section
-sec = Section "A small text\nA factitious paragraph."
+section = Section "A small text\nA factitious paragraph."
 ```
 
 ###Creating Documents From Files and URLs
@@ -35,7 +35,10 @@ d = Document 'http://www.example.com/XX/XX'
 c = Collection 'existing_folder'
 
 # Folder is created and collection is opened.
+c = Collection 'new_folder'
+
 # Documents added to the collection are copied 
 # to the newly created folder.
-c = Collection 'new_folder'
+d = Document 'http://www.someurl.com'
+c << d
 ```
