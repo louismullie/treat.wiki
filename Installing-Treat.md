@@ -22,19 +22,16 @@ cd treat
 rake treat:install
 ```
 
-**Installing Dependencies for Other Languages than English**
-
-If installing as gem:
+If installing for another language, e.g. French:
 
 ```
-require 'treat'
-Treat.install :language
+rake treat:install[french]
 ```
 
-If installing from Git:
+**Running the specs**
 
 ```
-rake treat:install[language]
+rake treat:spec
 ```
 
 **Troubleshooting**
