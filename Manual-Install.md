@@ -22,9 +22,9 @@ Alternatively you can use `brew` to install all but the `ocropus` library, e.g.:
 
 If you want to use any of the Stanford tools, be sure to download either:
 
-- The JAR files [with one tagger and one parser model for English](http://louismullie.com/treat/stanford-core-nlp-minimal.zip) (16 MB)
-- The JAR files [with all models for English](http://louismullie.com/treat/stanford-core-nlp-english.zip) (86 MB)
-- The JAR files [with all models for all languages](http://louismullie.com/treat/stanford-core-nlp-all.zip) (202 MB)
+- The JAR files [with one tagger and one parser model for English](http://louismullie.com/treat/stanford-core-nlp-minimal.zip) (15 MB)
+- The JAR files [with all models for English](http://louismullie.com/treat/stanford-core-nlp-english.zip) (150 MB)
+- The JAR files [with all models for all languages](http://louismullie.com/treat/stanford-core-nlp-all.zip) (300 MB)
 
 The JAR files should be placed under `/bin/stanford/`, and the model files under `/models/stanford/` (inside the Treat gem folder).
 
@@ -36,4 +36,6 @@ The Punkt model files should be placed under `/models/punkt/`.
 
 ###Download Reuters Keyword Model###
 
-Under construction.
+You can download a general topic classification model trained on a corpus of Reuters news tickers [here](http://louismullie.com/treat/reuters/). 
+
+Place all the model files under `/models/reuters/`.
