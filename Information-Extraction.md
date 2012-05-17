@@ -1,14 +1,3 @@
-**Overview**
-
-* [Introduction](https://github.com/louismullie/treat/wiki/Using-Treat)
-* [The Basics](https://github.com/louismullie/treat/wiki/The-Basics)
-* [Parsing Texts](https://github.com/louismullie/treat/wiki/Parsing-Texts)
-* Information Extraction
-* [Information Retrieval](https://github.com/louismullie/treat/wiki/Information-Retrieval)
-* [Working With Other Languages](https://github.com/louismullie/treat/wiki/Working-With-Other-Languages)
-* [Extending Treat](https://github.com/louismullie/treat/wiki/Extending-Treat)
-
-
 ***Language Extraction***
 
 The annotation `:language` allows to retrieve the language when `Treat.detect_language` is set to `true`. Otherwise, the annotation defaults to `Treat.default_language`. `Treat.language_detection_level` defines the finest level at which to perform language detection (if possible), which defaults to `:document`. Uses the `whatlanguage` gem to perform this task.
