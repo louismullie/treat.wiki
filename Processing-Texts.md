@@ -36,6 +36,8 @@ s.parse
 
 ##Chains
 
+You can chain any number of processors using `do`.
+
 ```ruby
 
 sect = Section  "A walk in the park\n"+
@@ -43,12 +45,6 @@ sect = Section  "A walk in the park\n"+
 'the possibility of a new rescue plan. The French ' +
 'president Sarkozy is to meet Merkel next Tuesday.'
 
-sect.do(:chunk, :segment, :tokenize, :parse)
+sect.do :chunk, :segment, :tokenize, :parse
 
 ```
-
-![Output of the Stanford Parser](http://www.louismullie.com/sentence-parsed-categorized.svg)
-
-[Output of the Stanford Parser](http://www.louismullie.com/sentence-parsed.svg)
-
-See example output for Enju [here](http://www.louismullie.com/sentence-parsed-categorized-enju.svg).
