@@ -4,23 +4,22 @@ Current support for other languages is as follows, _in theory_ (most of these mo
 - Segmenters: Dutch, English, French, German, Greek, Italian, Polish, Portuguese, Russian, Spanish and Swedish.
 - Taggers: English, French, German, Arabic, Chinese.
 - Tag sets: 
-  - Penn Tree-Bank for English
-  - Negra Tag Set for German
-  - Stanford Tag Set for French
-  - Penn Chinese Tag Set support on the way ([can you help?](https://gist.github.com/1743913)) 
+  - Penn Treebank for English
+  - Stuttgart-Tübingen Tag Set for German
+  - Paris7 Tag Set for French
 
 Refer to configuration options for how to set language defaults or automatic detection appropriately.
 
 ***Example: POS Tagging with Language Detection***
 
 ```ruby
+
 Treat.detect_language = true
-Treat.language_detection_level = :sentence
 
-s1 = 'I want to know God\'s thoughts; the rest are details - AE.'
-s2 = 'Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen - FN.'
+s1 = "I want to know God's thoughts; the rest are details - AE. "
+s2 = "Bienvenue au château! Mettez-vous tous bien à l'aise - SI."
 par = Paragraph (s1 + s2)
-par.do :segment, :tag, :category, :visualize => [:dot, {:file => 'test.dot'}]
-```
 
-[![Multilingual POS Tagging](http://www.louismullie.com/multilingual-tagging.svg)](http://www.louismullie.com/multilingual-tagging.svg)
+par.do :segment, :tag, :category
+
+```
