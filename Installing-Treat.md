@@ -7,7 +7,7 @@ irb
 > Treat.install
 ```
 
-If installing for non-English language, e.g. French:
+If installing for another language, e.g. French:
 
 ```
 Treat.install :french
