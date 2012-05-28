@@ -45,6 +45,6 @@ sect = Section  "A walk in the park\n"+
 'the possibility of a new rescue plan. The French ' +
 'president Sarkozy is to meet Merkel next Tuesday.'
 
-sect.do :chunk, :segment, :parse #:tokenize is not needed
+sect.do :chunk, :segment, :tokenize, :parse
 
 ```
