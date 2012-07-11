@@ -1,15 +1,11 @@
-###Configuration Options
+###Configuration
 
-All of the following configuration options are facultative, but may be useful to you. Shown are default values.
+All values shown on this page are the default values for the relevant configuration options.
 
 ###Encoding
 
 Ruby 1.9 does not parse files with non-ASCII characters unless you specify the encoding. 
-You can do so by adding a Ruby comment at the very top of the file, with the appropriate encoding, e.g.:
-
-```ruby
-# encoding: utf-8
-```
+You can do so by adding a Ruby comment at the very top of the file, with the appropriate encoding, e.g.: `# encoding: utf-8`
 
 ###Verbosity
 
@@ -44,14 +40,16 @@ Treat.core.language.detect_at = :sentence
 
 ```ruby
 # A directory in which to create temporary files.
-Treat.core.paths.tmp = '/treat-X/tmp/'
+Treat.core.paths.tmp = '/X/tmp/'
 
 # A directory in which to store downloaded files.
-Treat.core.paths.files = '/treat-X/files/'
+Treat.core.paths.files = '/X/files/'
 
 # The directory containing executables and JAR files.
-Treat.core.paths.bin = '/treat-X/bin/'
+Treat.core.paths.bin = '/X/bin/'
 
 # The directory containing training models.
-Treat.core.paths.models = '/treat-X/models/'
+Treat.core.paths.models = '/X/models/'
 ```
+
+Where `/X/` is the Treat gem folder.
