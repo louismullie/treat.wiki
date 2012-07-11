@@ -103,27 +103,6 @@ d = Document 'http://www.someurl.com'
 c << d
 ```
 
-## Information Retrieval
-
-###Indexing
-
-This builds a searchable index for a collection.
-
-```ruby
-c = Collection 'folder'
-c.index 
-```
-
-###Searching
-
-This allows to retrieve documents inside a collection by searching through the index.
-
-```ruby
-c.search(:q => 'some query').each do |doc|
-  # Process the document of interest
-end
-```
-
 ##Text Processing
 
 ###Chunkers
@@ -342,6 +321,29 @@ The annotation `:topic_words` allows you to retrieve clusters of topics within d
       :words_per_topic => 5,
       :iterations => 20
     ).inspect
+```
+
+### Computers
+
+## Collection
+
+***Indexing***
+
+This builds a searchable index for a collection.
+
+```ruby
+c = Collection 'folder'
+c.index 
+```
+
+***Searching***
+
+This allows to retrieve documents inside a collection by searching through the index.
+
+```ruby
+c.search(:q => 'some query').each do |doc|
+  # Process the document of interest
+end
 ```
 
 ## Other Languages
