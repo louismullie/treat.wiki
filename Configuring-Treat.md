@@ -24,7 +24,7 @@ Treat.core.verbosity.silence = true
 Treat.core.verbosity.debug = false
 ```
 
-###Languages and language detection
+###Languages
 
 ```ruby
 # A boolean value indicating whether Treat should 
@@ -38,4 +38,20 @@ Treat.core.language.default = :english
 # language detection should be performed if 
 # language detection is turned on.
 Treat.core.language.detect_at = :sentence
+```
+
+###Paths
+
+```ruby
+# A directory in which to create temporary files.
+Treat.core.paths.tmp = '/treat-X/tmp/'
+
+# A directory in which to store downloaded files.
+Treat.core.paths.files = '/treat-X/files/'
+
+# The directory containing executables and JAR files.
+Treat.core.paths.bin = '/treat-X/bin/'
+
+# The directory containing training models.
+Treat.core.paths.models = '/treat-X/models/'
 ```
