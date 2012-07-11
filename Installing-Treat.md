@@ -1,41 +1,48 @@
-**Installing as a Gem**
+###Treat Core
+
+You can install Treat as a gem:
 
 ```
 gem install treat
-irb
-> require 'treat'
-> Treat.install
 ```
 
-If installing for another language, e.g. French:
-
-```
-Treat.install :french
-```
-
-
-**Installing from Git Repo**
+Or clone the git repo:
 
 ```
 git clone git@github.com:louismullie/treat.git
-cd treat
-rake treat:install
 ```
 
-If installing for another language, e.g. French:
+###Language Packages
+
+A language package is a set of dependencies that Treat uses for a given language. This can include gems, JAR files and training models. 
+
+You can install a package through a Ruby program or IRB session:
+
+```ruby
+require 'treat'
+Treat.install :language
+```
+
+Or install it from rake:
 
 ```
-rake treat:install[french]
+rake treat:install[language]
 ```
+
+If no language is specified, English will be assumed.
 
 **Running the specs**
+
+You can run all spec tests:
 
 ```
 rake treat:spec
 ```
 
-**Troubleshooting**
+Or choose a specific spec test file as follows:
 
-If Treat fails to install all dependencies, you may want to proceed to a [manual install](https://github.com/louismullie/treat/wiki/Manual-Install).
+```
+rake treat:spec[file]
+```
 
 Next section: [Using Treat](https://github.com/louismullie/treat/wiki/Using-Treat) >>
