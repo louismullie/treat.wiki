@@ -177,9 +177,29 @@ sect.do :chunk, :segment, :tokenize, :parse
 
 ```
 
-##Word Annotations
+##Annotations
 
-###Lexical Information
+###Entities
+
+These annotations are available on all entities.
+
+***Language***
+
+```ruby
+    Treat.core.language.detect = true
+
+    a = "I want to know God's thoughts; the rest are details. - Albert Einstein"
+    b = "El mundo de hoy no tiene sentido, así que ¿por qué debería pintar cuadros que lo tuvieran? - Pablo Picasso"
+    c = "Un bon Allemand ne peut souffrir les Français, mais il boit volontiers les vins de France. - Goethe"
+    d = "Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen. - Friedrich Nietzsche"
+
+    puts a.language    # => :eng
+    puts b.language    # => :spa
+    puts c.language    # => :fre
+    puts d.language    # => :ger
+```
+
+###Words
 
 ***Lexical Category and Tag***
 
@@ -203,8 +223,6 @@ sect.do :chunk, :segment, :tokenize, :parse
 	# => ["lemon_juice", "lime_juice", [...], "digestive_fluid"]
 ```
 
-###Inflection
-
 ***Stemming***
 
 ```ruby
@@ -212,14 +230,14 @@ sect.do :chunk, :segment, :tokenize, :parse
 'inflection'.stem		# => "inflect"
 ```
 
-***Word declension***
+***Declensions***
 
 ```ruby
 'inflection'.plural		# => "inflections"
 'inflections'.singular		# => "inflection"
 ```
 
-***Verb inflection***
+***Inflections***
 
 ```ruby
 'running'.infinitive		# => "run"
@@ -227,32 +245,14 @@ sect.do :chunk, :segment, :tokenize, :parse
 'runs'.plural_verb		# => "run"
 ```
 	
-***Number inflection***
+***Ordinals & Cardinals***
 
 ```ruby
 20.ordinal			# => "twentieth"
 20.cardinal			# => "twenty"
 ```
 
-***Language Extraction***
-
-The annotation `:language` allows to retrieve the language when `Treat.detect_language` is set to `true`. Otherwise, the annotation defaults to `Treat.default_language`. `Treat.language_detection_level` defines the finest level at which to perform language detection (if possible), which defaults to `:document`. Uses the `whatlanguage` gem to perform this task.
-
-```ruby
-    Treat.detect_language = true
-
-    a = "I want to know God's thoughts; the rest are details. - Albert Einstein"
-    b = "El mundo de hoy no tiene sentido, así que ¿por qué debería pintar cuadros que lo tuvieran? - Pablo Picasso"
-    c = "Un bon Allemand ne peut souffrir les Français, mais il boit volontiers les vins de France. - Goethe"
-    d = "Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen. - Friedrich Nietzsche"
-
-    puts a.language    # => :eng
-    puts b.language    # => :spa
-    puts c.language    # => :fre
-    puts d.language    # => :ger
-```
-
-**Named Entity Tagging**
+***Named Entity Tags***
 
 The annotation `:name_tag` allows to retrieve person, location and dates in texts. Uses the Stanford NER system through the `stanford-core-nlp` bindings.
 
@@ -262,18 +262,17 @@ The annotation `:name_tag` allows to retrieve person, location and dates in text
         "President Sarkozy is to meet Merkel next Tuesday in Berlin."
 
     p.do(
-      :name_tag,
+      :chunk, :segment, 
+      :parse, :name_tag,
       :visualize => [
         :dot, { :file => 'name-tag-recognition.dot' }
       ]
     )  
 ```
 
-**Date and Time Extraction**
+**Date and Time**
 
 The annotation `:time` allows to retrieve natural language expressions describing events in time. 
-
-Available annotators: `:chronic` (most precise for common time expressions), `:ruby` (uses `DateTime.parse`, best for well-formatted dates), `:natural_inputs` (provides additional information concerning time recurrence).
 
 ```ruby
     Treat.sweeten!
@@ -285,9 +284,11 @@ Available annotators: `:chronic` (most precise for common time expressions), `:r
     )
 ```
 
+## Documents, Sections and Zones
+
 **Keyword Extraction**
 
-The annotation `:keywords` allows to retrieve the keywords of a document. Uses a naive TF*IDF approach.
+The annotation `:keywords` allows to retrieve the keywords of a document, section or zone. Uses a naive TF*IDF approach.
 
 ```ruby
     Treat.sweeten!
@@ -307,7 +308,24 @@ The annotation `:keywords` allows to retrieve the keywords of a document. Uses a
 
 > Notice that we filter out every section (and their children) when calling the DOT visualizer. Otherwise, the graph would be very cluttered.
 
-**Topic Word Extraction**
+**General Topic**
+
+The annotation `:topic` allows to retrieve the general topic of a document, section or zone. Uses a model trained on a large set of Reuters articles.
+
+```ruby
+    Treat.sweeten!
+
+    s = Paragraph 'Michigan, Ohio (Reuters) - Unfortunately, the RadioShack is closing.'
+
+    s.do(
+      :segment, :tokenize, :topics,
+      :visualize => [:dot, {:file => 'test-topics-reuters.dot'}]
+    )    
+```
+
+## Collections
+
+**Topic Words**
 
 The annotation `:topic_words` allows you to retrieve clusters of topics within documents. Uses Latent Dirichlet Allocation (LDA).
 
@@ -325,40 +343,6 @@ The annotation `:topic_words` allows you to retrieve clusters of topics within d
       :iterations => 20
     ).inspect
 ```
-
-**Sample LDA output**
-
-```ruby
-    {
-      0=>["square", "music", "sunlight", "electric", "consume"], 
-      1=>["solar", "power", "battery", "rukus", "show"], 
-      2=>["euro", "sarkozy", "mr", "merkel", "fiscal"], 
-      3=>["mr", "huntsman", "government", "smaller", "loyalty"], 
-      4=>["risk", "basel", "banks", "trading", "charges"],
-      5=>["mr", "hand", "re-orientation", "readily", "bank"], 
-      6=>["economy", "jan", "recall", "america", "countries"], 
-      7=>["mr", "orban", "government", "bajnai", "bank"], 
-      8=>["america", "ad", "president", "countries", "obama"], 
-      9=>["banks", "ecb", "funding", "bank", "loans"]
-    }
-```
-
-**General Topic Extraction**
-
-The annotation `:topic` allows to retrieve the general topic of a text. Uses a model trained on a large set of Reuters articles.
-
-```ruby
-    Treat.sweeten!
-
-    s = Paragraph 'Michigan, Ohio (Reuters) - Unfortunately, the RadioShack is closing.'
-
-    s.do(
-      :segment, :tokenize, :topics,
-      :visualize => [:dot, {:file => 'test-topics-reuters.dot'}]
-    )    
-```
-
-Next section: [Information Retrieval](https://github.com/louismullie/treat/wiki/Information-Retrieval) >>
 
 ## Other Languages
 
