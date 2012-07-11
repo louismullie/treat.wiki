@@ -2,6 +2,8 @@
 
 All values shown on this page are the default values for the relevant configuration options.
 
+> Note: Version 1.1.0 breaks backward compatibility for all configuration options.
+
 ###Encoding
 
 Ruby 1.9 does not parse files with non-ASCII characters unless you specify the encoding. 
