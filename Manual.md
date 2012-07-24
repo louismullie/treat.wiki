@@ -383,7 +383,7 @@ Extending Treat within your program is extremely simple. You can dynamically def
 Here is a dummy stemmer that removes the last letter of a word:
 
 ```ruby
-Treat::Inflectors::Stem.add(:dummy) do |word, options={}| 
+Treat::Workers::Inflectors::Stemmers.add(:dummy) do |word, options={}| 
   word.to_s[0..-2]
 end
 
@@ -395,7 +395,7 @@ end
 Here is a tokenizer that naively splits on space characters:
     
 ```ruby
-Treat::Processors::Tokenizers.add(:dummy) do |sentence, options={}| 
+Treat::Workers::Processors::Tokenizers.add(:dummy) do |sentence, options={}| 
   sentence.to_s.split(' ').each do |token|
     sentence << Treat::Entities::Token.from_string(token)
   end
