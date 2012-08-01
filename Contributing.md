@@ -24,7 +24,8 @@ Here is a list of ideas for contributing to the project. If you want to write bi
 
 **Text Statistics**
 
-  - SWIG bindings for LIBLINEAR, a high performance machine learning library for large scale text mining (https://github.com/tomz/liblinear-ruby-swig)
+  - <strike>SWIG bindings for LIBLINEAR, a high performance machine learning library for large scale text mining (https://github.com/tomz/liblinear-ruby-swig)</strike>
+  - <strike>SWIG bindings for LIBSVM (https://github.com/tomz/libsvm-ruby-swig)</strike>
   - PLDA - "A parallel C++ implementation of fast Gibbs sampling of Latent Dirichlet Allocation" (http://code.google.com/p/plda/)
   - SRILM utilities - Many n-gram utilities (http://www.speech.sri.com/projects/srilm/manpages/)
   - RSemantic gem - "A document vector search with flexible matrix transforms for Ruby." (https://github.com/josephwilk/rsemantic/wiki/)
@@ -32,6 +33,7 @@ Here is a list of ideas for contributing to the project. If you want to write bi
 **Machine Learning and Artificial Intelligence**
 
   - Here is a good list of artificial intelligence libraries in Ruby and Java: http://web.media.mit.edu/~dustin/papers/ai_ruby_plugins/
+  - Wapiti - "Fast conditional random fields (CRFs) for Ruby" - (https://github.com/inukshuk/wapiti-ruby)
   - AI4R - "AI4R is a collection of ruby algorithms implementations, covering several Artificial intelligence fields." (http://ai4r.rubyforge.org/)
   - SVMlight - "SVMlight is an implementation of Support Vector Machines (SVMs) in C." (http://svmlight.joachims.org/)
   - GHMM - "The General Hidden Markov Model library (GHMM) is a freely available C library implementing efficient data structures and algorithms for basic and extended HMMs with discrete and continous emissions." (http://ghmm.org/)
