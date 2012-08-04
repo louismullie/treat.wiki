@@ -158,14 +158,30 @@ c = Collection({'features.topic' => 'news'})
 # created with a specific folder name in mind).
 ```
 
+### Transparent String-to-Entity Casting
+
+If a method defined by Treat is called on a plain old string object, that method will be caught through `method_missing()`, and Treat will attempt to cast the string object to the proper type of textual entity using `String#to_entity`. The method will then be called on the result of that casting. For example, let's say we do something like `'glass'.synonyms`. The string `'glass'` will be casted to an object of type `Treat::Entities::Word`, which happens to have a hook to respond to `synonyms`. Thus, the synonyms of 'glass' will be returned. In other words, `"glass".synonyms` is shorthand for `"glass".to_entity.synonyms`, which itself is equivalent to `Word("glass").synonyms`.
+
+Consider the following examples to further illustrate how casting works:
+
+```ruby
+# Plain string that is provided                         # => Casted type
+"A syntactical phrase".to_entity                        # => Phrase
+"A super little sentence.".to_entity                    # => Sentence
+"Sentence number one. Sentence number two.".to_entity   # => Paragraph
+"A title\nA short amount of text.".to_entity            # => Section
+```
+
 ##Text Processing
+
+The first step once a textual entity has been created is usually to split it into smaller bits and pieces that are more useful to work with. Treat allows to successively split a text into logical zones, sentences, syntactical phrases, and, finally, tokens (which include words, numbers, punctuation, etc.) All text processors work destructively on the receiving object, returning the modified object.
 
 ###Chunkers
 
-Chunkers split a document into its logical zones (sections, titles and paragraphs).
+Chunkers split a document into its logical zones. These include sections, titles and paragraphs. A section contains at least one paragraph, and usually contains a title along with multiple paragraphs.
 
 ```ruby
-d = Document 'doc.html'
+d = Document('doc.html')
 d.chunk
 ```
 
@@ -174,7 +190,7 @@ d.chunk
 Segmenters split a zone of text into sentences.
 
 ```ruby
-p = Paragraph 'A walk in the park. A trip on a boat.'
+p = Paragraph('A walk in the park. A trip on a boat.')
 p.segment
 ```
 
@@ -183,7 +199,7 @@ p.segment
 Tokenizers split sentences and phrases into tokens.
 
 ```ruby
-s = 'An uninteresting sentence that is not one.'
+s = Sentence('An uninteresting sentence that is not actually one.')
 s.tokenize
 ```
 
@@ -192,7 +208,7 @@ s.tokenize
 Parsers parse a sentence or phrase into its syntactical tree.
 
 ```ruby
-s = 'The prospect of an Asian arms race is genuinely frightening.'
+s = Sentence('The prospect of an Asian arms race is genuinely frightening.')
 s.parse
 ```
 
