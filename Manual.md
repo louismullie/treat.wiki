@@ -2,8 +2,6 @@
 
 All values shown on this page are the default values for the relevant configuration options.
 
-> Note: Version 1.1.0 breaks backward compatibility for all configuration options.
-
 ###Encoding
 
 Ruby 1.9 does not parse files with non-ASCII characters unless you specify the encoding. 
@@ -56,51 +54,108 @@ Treat.core.paths.models = '/X/models/'
 
 Where `/X/` is the Treat gem folder.
 
+### Databases
+
+Currently, Treat only supports MongoDB, although support for more DB formats are on the way. You can configure MongoDB as such:
+
+```ruby
+Treat.databases.mongo.db = 'your_database'
+Treat.databases.mongo.host = 'localhost'
+Treat.databases.mongo.port = '27017'
+```
 ## Entities
 
-###Creating Entities From Strings
+Textual entities can be created by using the special "builder" methods available in the global namespace. These methods are aliases for the corresponding `Treat::Entities::X.build(...)` methods, so that `Word('hello')` is equivalent to `Treat::Entities::Word.build('hello')`. 
+
+###Creating Textual Entities From Strings
 
 ```ruby
 # Create a word
-word = Word 'run'
+word = Word('run')
 	
 # Create a phrase
-phrase = Phrase 'am running'
+phrase = Phrase('am running')
 
 # Create a sentence
-sentence = Sentence 'Welcome to Treat!'
+sentence = Sentence('Welcome to Treat!')
 
 # Create a section
-section = Section "A small text\nA factitious paragraph."
+section = Section("A small text\nA factitious paragraph.")
 ```
 
-###Creating Documents From Files and URLs
+###Creating Documents From Files or URLs
 
-```ruby	
-# Format X can be .txt, .doc, .htm(l), .abw, .odt,
-# .pdf with poppler-utils installed
-# .doc with antiword installed
-# .jpg, .gif or .png with ocropus installed	
-d = Document 'text.X'	
+```ruby
+# If a filename is supplied, the file format and 
+# the appropriate parser to use will be determined
+# based on the file extension:
+d = Document('text.extension')
+# N.B. Supports .txt, .doc, .htm(l), .abw, .odt;
+# .pdf can be parsed with poppler-utils installed
+# .doc can be parsed with antiword installed
+# .jpg, .gif or .png with ocropus installed
+# Tip: `port install ocropus poppler antiword`
 
-# Format will assumed to be HTML if no file extension.
-d = Document 'http://www.example.com/XX/XX'
+# If a URL is specified, the file will be downloaded
+# and then parsed as a regular file:
+d = Document('http://www.example.com/XX/XX')
+# N.B. By default, files will be downloaded into the 
+# '/files/' folder of the gem's directory. This can 
+# be changed by modifying 'Treat.core.paths.files'
+# N.B. Format will assumed to be HTML if the web page
+# does not have any file extension. Otherwise,
+# will be determined based on the file extension.
+
+# If a hash is provided, that hash will be used as
+# a selector to retrieve a document from the DB.
+# This can be done based on the ID of the document:
+d = Document({id: 103757301323})
+# Or through any given feature of a certain document:
+d = Document({'features.file' => 'somefile.txt'})
+# N.B. Currently, MongoDB is the only supported DB.
+# You need to configure the database adapter before
+# using this particular way of creating collections.
 ```
 
 ###Creating Collections from Folders
 
+A collection is a set of documents that are grouped together.
+
 ```ruby	
-# Folder is recursively searched for files 
-# with any of the formats above		
-c = Collection 'existing_folder'
+# If an existing folder is passed to the builder,
+# that folder is recursively searched for files 
+# with any of the supported formats, and these 
+# files are loaded into the collection object:
+c = Collection('existing_folder')
 
-# Folder is created and collection is opened.
-c = Collection 'new_folder'
+# If a non-existing folder is passed to the builder,
+# that folder is created and collection is opened:
+c = Collection('new_folder')
 
-# Documents added to the collection are copied 
-# to the newly created folder.
+# If a collection has been created with a folder,
+# documents added to the collection are copied 
+# to the newly created folder:
+c = Collection('some_folder')
 d = Document 'http://www.someurl.com'
 c << d
+
+# If a hash is passed to the builder, that hash
+# will be used as a selector to retrieve documents
+# from the DB, and a collection containing these 
+# documents will be loaded. An empty hash loads 
+# all documents in the DB:
+c = Collection({})
+# You can also use any arbitrary feature that 
+# you have defined on the documents to create 
+# a collection on-the-fly:
+c = Collection({'features.topic' => 'news'})
+# N.B. Currently, MongoDB is the only supported DB.
+# You need to configure the database adapter before
+# using this particular way of creating collections.
+# N.B. When collections are created this way,
+# copying a new document into the collection has no
+# persistent effect (unlike if the collection was
+# created with a specific folder name in mind).
 ```
 
 ##Text Processing
