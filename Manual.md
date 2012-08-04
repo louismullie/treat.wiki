@@ -40,16 +40,16 @@ Treat.core.language.detect_at = :sentence
 
 ```ruby
 # A directory in which to create temporary files.
-Treat.core.paths.tmp = '/X/tmp/'
+Treat.paths.tmp = '/X/tmp/'
 
 # A directory in which to store downloaded files.
-Treat.core.paths.files = '/X/files/'
+Treat.paths.files = '/X/files/'
 
 # The directory containing executables and JAR files.
-Treat.core.paths.bin = '/X/bin/'
+Treat.paths.bin = '/X/bin/'
 
 # The directory containing training models.
-Treat.core.paths.models = '/X/models/'
+Treat.paths.models = '/X/models/'
 ```
 
 Where `/X/` is the Treat gem folder.
@@ -348,71 +348,57 @@ The annotation `:name_tag` allows to retrieve person, location and time expressi
     p.do(:chunk, :segment, :tokenize, :name_tag)
 ```
 
-**Date and Time**
+## Annotations Available on Groups (Sentences, Phrases and Fragments)
 
-The annotation `:time` allows to retrieve natural language expressions describing events in time. 
+***Date and Time***
+
+The annotation `:time` allows to retrieve natural language expressions describing events in time.
 
 ```ruby
     s = Section  "A bad day for leaders\n2011-12-23 - Obama and Sarkozy announced that they will start meeting every Tuesday."
    
-    s.do(
-      :chunk, :segment, :parse, :time,
-      :visualize => [:dot, {:file => 'test-time-extraction.dot'}]
-    )
+    s.do(:chunk, :segment, :parse, :time)
 ```
 
-## Documents, Sections and Zones
+***TF*IDF***
 
-**Keyword Extraction**
-
-The annotation `:keywords` allows to retrieve the keywords of a document, section or zone. Uses a naive TF*IDF approach.
+The annotation `:tf_idf` allows to get the TF*IDF score of a word within its parent collection.
 
 ```ruby
-    Treat.sweeten!
-    c = Collection 'economist'
+    c = Collection('economist')
 
-    c.do(
-      :chunk, :segment,
-      :tokenize, :keywords,
-      :visualize => [
-        :dot, { 
-          :file => 'test-tfidf.dot', 
-          :remove_types => [:section] 
-        }
-      ]
-    )
+    c.words[0].tf_idf
 ```
 
-> Notice that we filter out every section (and their children) when calling the DOT visualizer. Otherwise, the graph would be very cluttered.
+## Annotations Available on Documents, Sections and Zones
 
-**General Topic**
+***Keywords***
+
+The annotation `:keywords` allows to retrieve the keywords of a document, section or zone. Uses a naive TF*IDF approach, i.e. the relevant document/section/zone must 
+
+```ruby
+    c = Collection('economist')
+    c.do(:chunk, :segment, :tokenize, :keywords)
+```
+
+***General Topic***
 
 The annotation `:topic` allows to retrieve the general topic of a document, section or zone. Uses a model trained on a large set of Reuters articles.
 
 ```ruby
-    Treat.sweeten!
-
     s = Paragraph 'Michigan, Ohio (Reuters) - Unfortunately, the RadioShack is closing.'
-
-    s.do(
-      :segment, :tokenize, :topics,
-      :visualize => [:dot, {:file => 'test-topics-reuters.dot'}]
-    )    
+    s.do(:segment, :tokenize, :topics)
 ```
 
-## Collections
+## Annotations Available on Collections
 
 **Topic Words**
 
 The annotation `:topic_words` allows you to retrieve clusters of topics within documents. Uses Latent Dirichlet Allocation (LDA).
 
 ```ruby
-    require 'treat'
-    Treat.sweeten!
-    c = Collection 'economist'
-
+    c = Collection('economist')
     c.do(:chunk, :segment, :tokenize)
-
     puts c.topic_words(
       :lda,
       :num_topics => 10,
