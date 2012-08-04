@@ -174,47 +174,49 @@ Consider the following examples to further illustrate how casting works:
 
 ##Text Processing
 
-The first step once a textual entity has been created is usually to split it into smaller bits and pieces that are more useful to work with. Treat allows to successively split a text into logical zones, sentences, syntactical phrases, and, finally, tokens (which include words, numbers, punctuation, etc.) All text processors work destructively on the receiving object, returning the modified object.
+**About Text Processors**
+
+The first step once a textual entity has been created is usually to split it into smaller bits and pieces that are more useful to work with. Treat allows to successively split a text into logical zones, sentences, syntactical phrases, and, finally, tokens (which include words, numbers, punctuation, etc.) All text processors work destructively on the receiving object, returning the modified object. They add the results of their operations in the `@children` hash of the receiving object. Note that each of these methods are only available on specific types of entities, which are **bolded** in the text below.
+
+**Workers for Text Processors**
+
+Also note that when called without any options, each of the text processing tasks will be done using the default worker. The default worker will be determined based on the format of the supplied file (for chunkers) or the language of the text (for segmenters, tokenizers and parsers). You can specify a non-default worker by passing it as a symbol to the method, e.g. `paragraph.segment :punkt`, `sentence.parse :enju`, `sentence.tokenize :stanford`, etc.
 
 ###Chunkers
 
-Chunkers split a document into its logical zones. These include sections, titles and paragraphs. A section contains at least one paragraph, and usually contains a title along with multiple paragraphs.
+Chunkers split a **document** into its logical sections (text subdivisions) and zones (titles and paragraphs). A section contains at least one zone, and usually contains a title along with multiple paragraphs.
 
 ```ruby
-d = Document('doc.html')
-d.chunk
+d = Document('doc.html').chunk
 ```
 
 ###Segmenters
 
-Segmenters split a zone of text into sentences.
+Segmenters split a **zone** of text (a **title** or a **paragraph**) into sentences.
 
 ```ruby
-p = Paragraph('A walk in the park. A trip on a boat.')
-p.segment
+p = Paragraph('A walk in the park. A trip on a boat.').segment
 ```
 
 ###Tokenizers
 
-Tokenizers split sentences and phrases into tokens.
+Tokenizers split **groups** of words (**sentences**, **phrases** and **fragments**) into tokens.
 
 ```ruby
-s = Sentence('An uninteresting sentence that is not actually one.')
-s.tokenize
+s = Sentence('An uninteresting sentence, yes it is.').tokenize
 ```
 
 ###Parsers
 
-Parsers parse a sentence or phrase into its syntactical tree.
+Parsers parse a **groups** of words (**sentences**, **phrases** and **fragments**) into their syntactical tree.
 
 ```ruby
-s = Sentence('The prospect of an Asian arms race is genuinely frightening.')
-s.parse
+s = Sentence('The prospect of an Asian arms race is genuinely frightening.').parse
 ```
 
 ###Chains
 
-You can chain any number of processors using `do`.
+You can chain any number of processors using `do`. This allows rapid splitting of any textual entity down to the desired granularity. The tree of the receiver will be recursively searched for entities to which each of the supplied processors can be applied.
 
 ```ruby
 
@@ -223,19 +225,52 @@ sect = Section  "A walk in the park\n"+
 'the possibility of a new rescue plan. The French ' +
 'president Sarkozy is to meet Merkel next Tuesday.'
 
-sect.do :chunk, :segment, :tokenize, :parse
+sect.do(:chunk, :segment, :parse)
 
+```
+
+**Non-Default Text Processors**
+
+As when calling the text processors directly, you can specify a non-default text processor to use when chaining them. The name of the text processor becomes a hash key, pointing to a value which represents the worker to use:
+
+```ruby
+sect.do(:chunk => :txt, :segment => :punkt, :parse => :stanford)
+```
+
+Note that you should not mix and match the "default worker" syntax with the "non-default worker" syntax, e.g.:
+```ruby
+sect.do(:chunk => :txt, :segment, :tokenize)  # INCORRECT!
+```
+
+Instead, to keep the default workers for a text processing task, use the `:default` worker:
+```ruby
+sect.do(:chunk => :txt, :segment => :default, :tokenize => :default)
 ```
 
 ##Annotations
 
-###Entities
+Annotations are a type of metadata which can be grafted to a textual entity to help in further classification tasks. All annotators work destructively on the receiving object, and store their result in the `@features` hash of that object. Each annotator is available only on specific types of entities (it makes no sense to get the synonyms of a sentence, or the topics of a word). This section is split by entity type, and lists the annotations that are available on each particular type of entity. 
+
+###Manual Annotations
+
+You can set your own arbitrary annotations on any entity by using `set`, check if an annotation is defined on an entity by using `has?`, and retrieve an annotation by using `get`:
+
+```ruby
+w = Word('hello')
+w.set  :topic, "conversation"
+w.has? :topic  # => true
+w.get  :topic  # => "conversation"
+````
+
+###Non-Specific Annotations
 
 These annotations are available on all entities.
 
 ***Language***
 
 ```ruby
+    # This option must be enabled; otherwise, the 
+    # default language will always be returned.
     Treat.core.language.detect = true
 
     a = "I want to know God's thoughts; the rest are details. - Albert Einstein"
@@ -243,13 +278,13 @@ These annotations are available on all entities.
     c = "Un bon Allemand ne peut souffrir les Français, mais il boit volontiers les vins de France. - Goethe"
     d = "Wir haben die Kunst, damit wir nicht an der Wahrheit zugrunde gehen. - Friedrich Nietzsche"
 
-    puts a.language    # => :eng
-    puts b.language    # => :spa
-    puts c.language    # => :fre
-    puts d.language    # => :ger
+    puts a.language    # => :english
+    puts b.language    # => :spanish
+    puts c.language    # => :french
+    puts d.language    # => :german
 ```
 
-###Words
+###Annotations on Words
 
 ***Lexical Category and Tag***
 
