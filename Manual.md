@@ -251,6 +251,8 @@ sect.do(:chunk => :txt, :segment => :default, :tokenize => :default)
 
 Annotations are a type of metadata which can be grafted to a textual entity to help in further classification tasks. All annotators work destructively on the receiving object, and store their result in the `@features` hash of that object. Each annotator is available only on specific types of entities (it makes no sense to get the synonyms of a sentence, or the topics of a word). This section is split by entity type, and lists the annotations that are available on each particular type of entity. 
 
+Note that in many of the following examples, transparent string-to-entity casting is used. Refer to the relevant section above for more information.
+
 ###Manual Annotations
 
 You can set your own arbitrary annotations on any entity by using `set`, check if an annotation is defined on an entity by using `has?`, and retrieve an annotation by using `get`:
@@ -260,17 +262,15 @@ w = Word('hello')
 w.set  :topic, "conversation"
 w.has? :topic  # => true
 w.get  :topic  # => "conversation"
-````
+```
 
 ###Non-Specific Annotations
 
-These annotations are available on all entities.
-
 ***Language***
 
+The "language" annotation is available on all types of entities. Note that `Treat.core.language.detect` must be set to `true` for language detection to be performed when the `language` method is called. Otherwise, `Treat.core.language.default` will be returned regardless of the actual content of the entity.
+
 ```ruby
-    # This option must be enabled; otherwise, the 
-    # default language will always be returned.
     Treat.core.language.detect = true
 
     a = "I want to know God's thoughts; the rest are details. - Albert Einstein"
@@ -284,15 +284,15 @@ These annotations are available on all entities.
     puts d.language    # => :german
 ```
 
-###Annotations on Words
+###Annotations Available on Words
 
 ***Lexical Category and Tag***
 
 ```ruby
-'run'.tag			# => "VB"
-'run'.category			# => :verb
+'running'.tag			# => "VBG"
+'running'.category              # => "noun"
 'inflection'.tag		# => "NN"
-'inflection'.category		# => :noun
+'inflection'.category		# => "noun"
 ```
 
 ***Synonyms, Antonyms, Hypernyms and Hyponyms***
@@ -308,21 +308,21 @@ These annotations are available on all entities.
 	# => ["lemon_juice", "lime_juice", [...], "digestive_fluid"]
 ```
 
-***Stemming***
+***Word Stemming***
 
 ```ruby
 'running'.stem			# => "run"
 'inflection'.stem		# => "inflect"
 ```
 
-***Declensions***
+***Noun and Adjective Declensions***
 
 ```ruby
 'inflection'.plural		# => "inflections"
 'inflections'.singular		# => "inflection"
 ```
 
-***Inflections***
+***Verb Inflections***
 
 ```ruby
 'running'.infinitive		# => "run"
@@ -339,20 +339,13 @@ These annotations are available on all entities.
 
 ***Named Entity Tags***
 
-The annotation `:name_tag` allows to retrieve person, location and dates in texts. Uses the Stanford NER system through the `stanford-core-nlp` bindings.
+The annotation `:name_tag` allows to retrieve person, location and time expressions in texts. 
 
 ```ruby
-    Treat.sweeten!
     p = Paragraph "Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan." +
         "President Sarkozy is to meet Merkel next Tuesday in Berlin."
 
-    p.do(
-      :chunk, :segment, 
-      :parse, :name_tag,
-      :visualize => [
-        :dot, { :file => 'name-tag-recognition.dot' }
-      ]
-    )  
+    p.do(:chunk, :segment, :tokenize, :name_tag)
 ```
 
 **Date and Time**
@@ -360,7 +353,6 @@ The annotation `:name_tag` allows to retrieve person, location and dates in text
 The annotation `:time` allows to retrieve natural language expressions describing events in time. 
 
 ```ruby
-    Treat.sweeten!
     s = Section  "A bad day for leaders\n2011-12-23 - Obama and Sarkozy announced that they will start meeting every Tuesday."
    
     s.do(
