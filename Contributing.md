@@ -5,6 +5,7 @@ Here is a list of ideas for contributing to the project. If you want to write bi
   - ABNER - "ABNER is a software tool for molecular biology text analysis." (http://pages.cs.wisc.edu/~bsettles/abner/).
   - Mark Watson has a Java utility to identify human names and locations (http://www.markwatson.com/opensource/)
   - Ariel - "Ariel is a Ruby library that allows you to extract information from semi-structured documents (such as websites)." (http://ariel.rubyforge.org/)
+  - BoilerPipe - Readability-like HTML boilerplate removal (http://code.google.com/p/boilerpipe/).
 
 **Crawling and Indexing**
 
@@ -72,6 +73,6 @@ Here is a list of ideas for contributing to the project. If you want to write bi
   - Claws tagger - Part-of-speech tagger for English. (http://ucrel.lancs.ac.uk/claws/)
   - FastTag - "- FastTag, a fast Java part of speech tagger." (http://www.markwatson.com/opensource/)
 
-**Inflection**
+**Multilingual Support**
 
   - NLP gem - "Tools for processing polish language. Tokenization, scanning, categorization." (https://rubygems.org/gems/nlp)
