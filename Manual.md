@@ -409,14 +409,29 @@ The annotation `:topic_words` allows you to retrieve clusters of topics within d
 
 ### Computers
 
-## Collection
+**About Computers**
+
+By contrast with processors and annotators, which modify the receiving object, computers perform operations that leave the receiving entity untouched. Computers are 
+
+## Computers Available on All Entities
+
+***Serialization***
+
+Serializers allow to persist entities on disk or in a database.
+
+```ruby
+d = Document('index.html')
+d.serialize :format
+```
+
+## Computers Available on Collections
 
 ***Indexing***
 
 This builds a searchable index for a collection.
 
 ```ruby
-c = Collection 'folder'
+c = Collection('folder')
 c.index 
 ```
 
