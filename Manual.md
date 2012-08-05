@@ -370,7 +370,7 @@ The annotation `:tf_idf` allows to get the TF*IDF score of a word within its par
     c.words[0].tf_idf
 ```
 
-## Annotations Available on Documents, Sections and Zones
+### Annotations Available on Documents, Sections and Zones
 
 ***Keywords***
 
@@ -390,7 +390,7 @@ The annotation `:topic` allows to retrieve the general topic of a document, sect
     s.do(:segment, :tokenize, :topics)
 ```
 
-## Annotations Available on Collections
+### Annotations Available on Collections
 
 **Topic Words**
 
@@ -411,7 +411,7 @@ The annotation `:topic_words` allows you to retrieve clusters of topics within d
 
 **About Computers**
 
-By contrast with processors and annotators, which modify the receiving object, computers perform operations that leave the receiving entity untouched. Computers are 
+By contrast with processors and annotators, which modify the receiving object, computers perform operations that leave the receiving entity untouched. [Work in progress.]
 
 ## Computers Available on All Entities
 
@@ -424,7 +424,7 @@ d = Document('index.html')
 d.serialize :format
 ```
 
-## Computers Available on Collections
+### Computers Available on Collections
 
 ***Indexing***
 
@@ -445,7 +445,7 @@ c.search(:q => 'some query').each do |doc|
 end
 ```
 
-## Other Languages
+## Support for Other Languages
 
 Current support for other languages is as follows, _in theory_ (most of these models are untested):
 
@@ -457,7 +457,7 @@ Current support for other languages is as follows, _in theory_ (most of these mo
   - Stuttgart-Tübingen Tag Set for German
   - Paris7 Tag Set for French
 
-Refer to configuration options for how to set language defaults or automatic detection appropriately.
+Refer to configuration options above for how to set language defaults or automatic language detection appropriately.
 
 ***Example: POS Tagging with Language Detection***
 
@@ -473,9 +473,9 @@ par.do :segment, :tag, :category
 
 ```
 
-##Extending Treat
+##Dynamically Extending Treat
 
-Extending Treat within your program is extremely simple. You can dynamically define your own pluggable workers by adding them in the right group. Once this is done, the algorithm will be available on the right types of entities. For example, if you add a stemmer, it will be callable on words or strings representing words. If you add a tokenizer, it will be callable on any phrase/sentence or a string representing one.
+Extending Treat with your own processors, annotators or computers is extremely simple. You can dynamically define your own pluggable workers by adding them in the right group. Once this is done, the algorithm will be available on the right types of entities. For example, if you add a stemmer, it will be callable on words or strings representing words. If you add a tokenizer, it will be callable on any phrase/sentence or a string representing one.
 
 ***Stemmer Example***
 
