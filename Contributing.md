@@ -35,7 +35,8 @@ Here is a list of ideas for contributing to the project. If you want to write bi
 
   - Here is a good list of artificial intelligence libraries in Ruby and Java: http://web.media.mit.edu/~dustin/papers/ai_ruby_plugins/
   - Wapiti - "Fast conditional random fields (CRFs) for Ruby" - (https://github.com/inukshuk/wapiti-ruby)
-  - AI4R - "AI4R is a collection of ruby algorithms implementations, covering several Artificial intelligence fields." (http://ai4r.rubyforge.org/)
+  - AI4R - "AI4R is a collection of Ruby algorithms implementations, covering several Artificial intelligence fields." (http://ai4r.rubyforge.org/)
+  - ruby-fann - "Fast artificial neural networks for Ruby."
   - SVMlight - "SVMlight is an implementation of Support Vector Machines (SVMs) in C." (http://svmlight.joachims.org/)
   - GHMM - "The General Hidden Markov Model library (GHMM) is a freely available C library implementing efficient data structures and algorithms for basic and extended HMMs with discrete and continous emissions." (http://ghmm.org/)
 
