@@ -10,6 +10,8 @@ These papers describe some of the algorithms/external libraries that are impleme
 
 * **Punkt Segmenter:** Kiss, Tibor and Strunk, 2006. Unsupervised Multilingual Sentence Boundary Detection. Computational Linguistics 32: 485-525. [Available online](http://www.linguistics.rub.de/~strunk/ks2005FINAL.pdf).
 
+* **SRX Segmenter:** Marcin Miłkowski, Jarosław Lipski, 2009. Using SRX standard for sentence segmentation in LanguageTool, in: Human Language Technologies as a Challenge for Computer Science and Linguistics, p. 556-560. [Available online](http://marcinmilkowski.pl/downloads/ltc-043-milkowski.pdf).
+
 * **Wordnet Lexicon:** George A. Miller (1995). WordNet: A Lexical Database for English. Communications of the ACM Vol. 38, No. 11: 39-41. [Available online](http://l2r.cs.uiuc.edu/~danr/Teaching/CS598-05/Papers/miller95.pdf).
 
 * **Brill Tagger:** Eric Brill. 1992. A simple rule-based part of speech tagger. In Proceedings of the third conference on Applied natural language processing (ANLC '92). Association for Computational Linguistics, Stroudsburg, PA, USA, pp 152-155. [Available online](http://acl.ldc.upenn.edu/H/H92/H92-1022.pdf). 
