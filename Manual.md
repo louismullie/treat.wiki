@@ -154,7 +154,60 @@ c = Collection({'features.topic' => 'news'})
 # using this particular way of creating collections.
 ```
 
-### String-to-Entity and Number-to-Entity Casting
+### Visualizing Entities
+
+Three useful ways to visualize entities (in addition, of course, to `#inspect`) are the **tree**, **graph** and **standoff** (tag-bracketed) formats.
+
+<table>
+<tr>
+        <td>
+		<b>Format</b>
+	</td>
+	<td>
+		<b>Example</b>
+	</td>
+	<td>
+		<b>Description</b>
+	</td>
+</tr>
+<tr>
+	<td>
+Tree
+
+</td><td>
+<code>entity.print_tree</code>
+	</td>
+	<td>
+		Outputs a tree representation of any kind of entity in a terminal-friendly format.
+	</td>
+</tr>
+<tr>
+	<td>
+Graph
+</td><td>
+<code>
+entity.visualize(:dot, file: 'test.dot')
+</code>
+	</td>
+	<td>
+		Outputs a graph representation of the entity in Graphviz format.
+	</td>
+</tr>
+<tr>
+	<td>
+Standoff
+</td><td>
+<code>
+sentence.visualize(:standoff)
+</code>
+	</td>
+	<td>
+		Outputs a tag-bracketed version of a tagged sentence (only works on sentences).
+	</td>
+</tr>
+</table>
+
+## String-to-Entity and Number-to-Entity Casting
 
 If a method defined by Treat is called on a plain old string object, that method will be caught through `method_missing()`, and Treat will attempt to cast the string object to the proper type of textual entity using `String#to_entity`. The method will then be called on the result of that casting. The advantage of this is that, in many cases, it is not even necessary to create a Treat object using one of the builders to access the desired information.
 
@@ -169,10 +222,10 @@ Consider the following examples to further illustrate how casting works.
 <table>
 <tr>
 	<td>
-		Operation Performed
+		<b>Operation Performed</b>
 	</td>
 	<td>
-		Resulting Type
+		<b>Resulting Type</b>
 	</td>
 </tr>
 <tr>
@@ -229,7 +282,7 @@ Also note that when called without any options, each of the text processing task
 
 ###Chunkers
 
-Chunkers split a **document** into its logical sections (text subdivisions) and zones (titles and paragraphs). A section contains at least one zone, and usually contains a title along with multiple paragraphs.
+Chunkers split a **document** into its logical sections (a page or block) and zones (a title, paragraph or list). A section contains at least one zone, and usually contains a title along with one or more paragraphs and/or lists.
 
 ```ruby
 d = Document('doc.html').chunk
@@ -245,6 +298,7 @@ p = Paragraph('A walk in the park. A trip on a boat.').segment
 
 ***Available Processors***
 <table>
+<tr><td><b>Name</b></td><td><b>Description</b></td><td><b>Reference</b></td></tr>
 <tr>
 <td>srx</td><td>Sentence segmentation based on a set of predefined 
 rules defined in SRX (Segmentation Rules eXchange)
@@ -292,6 +346,7 @@ s = Sentence('An uninteresting sentence, yes it is.').tokenize
 
 ***Available Processors***
 <table>
+<tr><td><b>Name</b></td><td><b>Description</b></td><td><b>Reference</b></td></tr>
 <tr>
 <td>ptb</td><td>Tokenization based on the tokenizer developped by 
 Robert Macyntyre in 1995 for the Penn Treebank 
@@ -403,6 +458,7 @@ __Part of Speech Tags__
 
 ***Available Annotators***
 <table>
+<tr><td><b>Name</b></td><td><b>Description</b></td><td><b>Reference</b></td></tr>
 <tr>
 <td>lingua</td><td>POS tagging using part-of-speech statistics from
 the Penn Treebank to assign POS tags to English text.
@@ -450,6 +506,7 @@ __Word Stemming__
 
 ***Available annotators***
 <table>
+<tr><td><b>Name</b></td><td><b>Description</b></td><td><b>Reference</b></td></tr>
 <tr>
 <td>porter</td><td>Stemming using a native Ruby implementation of the
 Porter stemming algorithm, a rule-based suffix-stripping
@@ -636,7 +693,7 @@ Refer to configuration options above for how to set language defaults or automat
 
 ```ruby
 
-Treat.detect_language = true
+Treat.core.language.detect = true
 
 s1 = "I want to know God's thoughts; the rest are details - AE. "
 s2 = "Bienvenue au château! Mettez-vous tous bien à l'aise - SI."
@@ -673,6 +730,6 @@ Treat::Workers::Processors::Tokenizers.add(:dummy) do |sentence, options={}|
   end
 end
 
-s = Sentence 'A sentence to tokenize.'
+s = Sentence('A sentence to tokenize.')
 s.tokenize(:dummy)
 ```
