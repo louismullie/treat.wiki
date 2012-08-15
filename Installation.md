@@ -45,8 +45,6 @@ Or choose a specific spec test file as follows:
 rake treat:spec[file]
 ```
 
-##Manual Install
-
 ###Install Binaries
 
 You may want to install some of the following libraries and make the binary files available in your path. This is only necessary if you plan on using the feature supplied by the relevant binary.
@@ -65,7 +63,11 @@ Alternatively you can use `brew` to install all but the `ocropus` library, e.g.:
 
     brew install poppler antiword graphviz
 
+##Manual Install
+
 ###Download JARs and Models 
+
+Any necessary JARs and model files will be downloaded when installing a language package (see above). The next section details how to download them manually.
 
 ***Download Stanford JAR Files and Models***
 
