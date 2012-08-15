@@ -20,13 +20,13 @@ You can install a package through a Ruby program or IRB session:
 
 ```ruby
 require 'treat'
-Treat.install :language
+Treat.install :english
 ```
 
 Or install it from rake:
 
 ```
-rake treat:install[language]
+rake treat:install[english]
 ```
 
 If no language is specified, English will be assumed.
