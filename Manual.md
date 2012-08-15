@@ -114,7 +114,7 @@ d = Document({id: 103757301323})
 d = Document({'features.file' => 'somefile.txt'})
 # N.B. Currently, MongoDB is the only supported DB.
 # You need to configure the database adapter before
-# using this particular way of creating collections.
+# using this particular way of retrieving documents.
 ```
 
 ###Creating Collections from Folders
@@ -129,7 +129,7 @@ A collection is a set of documents that are grouped together.
 c = Collection('existing_folder')
 
 # If a non-existing folder is passed to the builder,
-# that folder is created and collection is opened:
+# that folder is created and the collection is opened:
 c = Collection('new_folder')
 
 # If a collection has been created with a folder,
@@ -152,25 +152,70 @@ c = Collection({'features.topic' => 'news'})
 # N.B. Currently, MongoDB is the only supported DB.
 # You need to configure the database adapter before
 # using this particular way of creating collections.
-# N.B. When collections are created this way,
-# copying a new document into the collection has no
-# persistent effect (unlike if the collection was
-# created with a specific folder name in mind).
 ```
 
-### Transparent String-to-Entity Casting
+### String-to-Entity and Number-to-Entity Casting
 
-If a method defined by Treat is called on a plain old string object, that method will be caught through `method_missing()`, and Treat will attempt to cast the string object to the proper type of textual entity using `String#to_entity`. The method will then be called on the result of that casting. For example, let's say we do something like `'glass'.synonyms`. The string `'glass'` will be casted to an object of type `Treat::Entities::Word`, which happens to have a hook to respond to `synonyms`. Thus, the synonyms of 'glass' will be returned. In other words, `"glass".synonyms` is shorthand for `"glass".to_entity.synonyms`, which itself is equivalent to `Word("glass").synonyms`.
+If a method defined by Treat is called on a plain old string object, that method will be caught through `method_missing()`, and Treat will attempt to cast the string object to the proper type of textual entity using `String#to_entity`. The method will then be called on the result of that casting. The advantage of this is that, in many cases, it is not even necessary to create a Treat object using one of the builders to access the desired information.
 
-Consider the following examples to further illustrate how casting works:
+For example, let's say we do something like `'glass'.synonyms`. The string `'glass'` will be casted to an object of type `Treat::Entities::Word`, which happens to have a hook to respond to `synonyms`. Thus, the synonyms of 'glass' will be returned. In other words, `"glass".synonyms` is shorthand for `"glass".to_entity.synonyms`, which itself is equivalent to `Word("glass").synonyms`. 
 
-```ruby
-# Plain string that is provided                         # => Casted type
-"A syntactical phrase".to_entity                        # => Phrase
-"A super little sentence.".to_entity                    # => Sentence
-"Sentence number one. Sentence number two.".to_entity   # => Paragraph
-"A title\nA short amount of text.".to_entity            # => Section
-```
+If a method defined by Treat is called on a `Numeric` object, that object will automatically be cast to a `Treat::Entities::Number` object.
+
+***Casting Examples***
+
+Consider the following examples to further illustrate how casting works.
+
+<table>
+<tr>
+	<td>
+		Operation Performed
+	</td>
+	<td>
+		Resulting Type
+	</td>
+</tr>
+<tr>
+	<td>
+		<code>"A syntactical phrase".to_entity</code>
+	</td>
+	<td>
+		<code>Treat::Entities::Phrase</code>
+	</td>
+</tr>
+<tr>
+	<td>
+		<code>"A super little sentence.".to_entity</code>
+	</td>
+	<td>
+		<code>Treat::Entities::Sentence</code>
+	</td>
+</tr>
+<tr>
+	<td>
+		<code>"Sentence number one. Sentence number two.".to_entity</code>
+	</td>
+	<td>
+		<code>Treat::Entities::Paragraph</code>
+	</td>
+</tr>
+<tr>
+	<td>
+		<code>"A title\nA short amount of text.".to_entity`
+	</td>
+	<td>
+		<code>Treat::Entities::Section</code>
+	</td>
+</tr>
+<tr>
+	<td>
+		<code>20.to_entity</code>
+	</td>
+	<td>
+		<code>Treat::Entities::Number</code>
+	</td>
+</tr>
+</table>
 
 ##Text Processing
 
