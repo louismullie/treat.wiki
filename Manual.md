@@ -266,7 +266,7 @@ w.get  :topic  # => "conversation"
 
 ###Non-Specific Annotations
 
-***Language***
+__Language__
 
 The "language" annotation is available on all types of entities. Note that `Treat.core.language.detect` must be set to `true` for language detection to be performed when the `language` method is called. Otherwise, `Treat.core.language.default` will be returned regardless of the actual content of the entity.
 
@@ -286,7 +286,7 @@ The "language" annotation is available on all types of entities. Note that `Trea
 
 ###Annotations Available on Words
 
-***Lexical Category and Tag***
+__Part of Speech Tags__
 
 ```ruby
 'running'.tag			# => "VBG"
@@ -295,7 +295,34 @@ The "language" annotation is available on all types of entities. Note that `Trea
 'inflection'.category		# => "noun"
 ```
 
-***Synonyms, Antonyms, Hypernyms and Hyponyms***
+***Available Annotators***
+<table>
+<tr>
+<td>lingua</td><td>POS tagging using part-of-speech statistics from
+the Penn Treebank to assign POS tags to English text.
+The tagger applies a bigram (two-word) Hidden Markov
+Model to guess the appropriate POS tag for a word.</td><td>-</td></tr>
+<tr>
+<td>brill</td><td>POS tagging using a set of rules developped by Eric Brill.</td><td>Eric Brill. 1992. A simple rule-based 
+part of speech tagger. In Proceedings of the third
+conference on Applied natural language processing.
+</td></tr>
+<tr>
+<td>stanford</td><td>POS tagging using (i) explicit use of both preceding 
+and following tag contexts via a dependency network 
+representation, (ii) broad use of lexical features, 
+including jointly conditioning on multiple consecutive 
+words, (iii) effective use of priors in conditional 
+loglinear models, and (iv) ï¬ne-grained modeling of 
+unknown word features.</td><td>Toutanova, Manning, Klein and Singer.
+2003. Feature-Rich Part-of-Speech Tagging with a 
+Cyclic Dependency Network. In Proceedings of the 
+Conference of the North American Chapter of the 
+Association for Computational Linguistics.
+</td></tr>
+</table>
+
+__Synonyms, Antonyms, Hypernyms and Hyponyms__
 
 ```ruby
 'ripe'.synonyms
@@ -308,21 +335,47 @@ The "language" annotation is available on all types of entities. Note that `Trea
 	# => ["lemon_juice", "lime_juice", [...], "digestive_fluid"]
 ```
 
-***Word Stemming***
+__Word Stemming__
 
 ```ruby
 'running'.stem			# => "run"
 'inflection'.stem		# => "inflect"
 ```
 
-***Noun and Adjective Declensions***
+***Available annotators***
+<table>
+<tr>
+<td>porter</td><td>Stemming using a native Ruby implementation of the
+Porter stemming algorithm, a rule-based suffix-stripping
+stemmer which is very widely used and is considered the 
+de-facto standard algorithm used for English stemming.</td><td>Porter, 1980. An algorithm for suffix 
+stripping. Program, vol. 14, no. 3, p. 130-137.
+
+</td></tr>
+<tr>
+<td>porter_c</td><td>Stemming using a wrapper for a C implementation of the
+Porter stemming algorithm, a rule-based suffix-stripping
+stemmer which is very widely used and is considered the 
+de-facto standard algorithm used for English stemming.</td><td>Porter, 1980. An algorithm for suffix 
+stripping. Program, vol. 14, no. 3, p. 130-137.
+</td></tr>
+<tr>
+<td>uea</td><td>Stemming using the UEA algorithm, a stemmer that operates
+on a set of rules which are used as steps. There are two
+groups of rules: the first to clean the tokens, and
+the second to alter suffixes.</td><td>Jenkins, Marie-Claire, Smith, Dan,
+Conservative stemming for search and indexing, 2005.
+</td></tr>
+</table>
+
+__Noun and Adjective Declensions__
 
 ```ruby
 'inflection'.plural		# => "inflections"
 'inflections'.singular		# => "inflection"
 ```
 
-***Verb Inflections***
+__Verb Inflections__
 
 ```ruby
 'running'.infinitive		# => "run"
@@ -330,14 +383,14 @@ The "language" annotation is available on all types of entities. Note that `Trea
 'runs'.plural_verb		# => "run"
 ```
 	
-***Ordinals & Cardinals***
+__Ordinals & Cardinals__
 
 ```ruby
 20.ordinal			# => "twentieth"
 20.cardinal			# => "twenty"
 ```
 
-***Named Entity Tags***
+__Named Entity Tags__
 
 The annotation `:name_tag` allows to retrieve person, location and time expressions in texts. 
 
@@ -350,7 +403,7 @@ The annotation `:name_tag` allows to retrieve person, location and time expressi
 
 ## Annotations Available on Groups (Sentences, Phrases and Fragments)
 
-***Date and Time***
+__Date and Time__
 
 The annotation `:time` allows to retrieve natural language expressions describing events in time.
 
@@ -360,7 +413,7 @@ The annotation `:time` allows to retrieve natural language expressions describin
     s.do(:chunk, :segment, :parse, :time)
 ```
 
-***TF*IDF***
+__TF*IDF__
 
 The annotation `:tf_idf` allows to get the TF*IDF score of a word within its parent collection.
 
@@ -372,7 +425,7 @@ The annotation `:tf_idf` allows to get the TF*IDF score of a word within its par
 
 ### Annotations Available on Documents, Sections and Zones
 
-***Keywords***
+__Keywords__
 
 The annotation `:keywords` allows to retrieve the keywords of a document, section or zone. Uses a naive TF*IDF approach, i.e. the relevant document/section/zone must 
 
@@ -381,7 +434,7 @@ The annotation `:keywords` allows to retrieve the keywords of a document, sectio
     c.do(:chunk, :segment, :tokenize, :keywords)
 ```
 
-***General Topic***
+__General Topic__
 
 The annotation `:topic` allows to retrieve the general topic of a document, section or zone. Uses a model trained on a large set of Reuters articles.
 
@@ -392,7 +445,7 @@ The annotation `:topic` allows to retrieve the general topic of a document, sect
 
 ### Annotations Available on Collections
 
-**Topic Words**
+__Topic Words__
 
 The annotation `:topic_words` allows you to retrieve clusters of topics within documents. Uses Latent Dirichlet Allocation (LDA).
 
@@ -415,7 +468,7 @@ By contrast with processors and annotators, which modify the receiving object, c
 
 ## Computers Available on All Entities
 
-***Serialization***
+__Serializers__
 
 Serializers allow to persist entities on disk or in a database.
 
@@ -426,7 +479,7 @@ d.serialize :format
 
 ### Computers Available on Collections
 
-***Indexing***
+__Indexers__
 
 This builds a searchable index for a collection.
 
@@ -435,7 +488,7 @@ c = Collection('folder')
 c.index 
 ```
 
-***Searching***
+__Searchers__
 
 This allows to retrieve documents inside a collection by searching through the index.
 
