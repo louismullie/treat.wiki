@@ -175,7 +175,7 @@ Three useful ways to visualize entities (in addition, of course, to `#inspect`) 
 Tree
 
 </td><td>
-<code>entity.print_tree</code>
+<code>entity.visualize :tree</code>
 	</td>
 	<td>
 		Outputs a tree representation of any kind of entity in a terminal-friendly format.
@@ -186,11 +186,11 @@ Tree
 Graph
 </td><td>
 <code>
-entity.visualize(:dot, file: 'test.dot')
+entity.visualize :dot, file: 'test.dot'
 </code>
 	</td>
 	<td>
-		Outputs a graph representation of the entity in Graphviz format.
+		Outputs a DOT graph representation of the entity in Graphviz format.
 	</td>
 </tr>
 <tr>
@@ -198,7 +198,7 @@ entity.visualize(:dot, file: 'test.dot')
 Standoff
 </td><td>
 <code>
-sentence.visualize(:standoff)
+sentence.visualize :standoff
 </code>
 	</td>
 	<td>
@@ -206,6 +206,79 @@ sentence.visualize(:standoff)
 	</td>
 </tr>
 </table>
+
+### Serializing Entities
+
+Treat currently provides **mongo**, **xml** and **yaml** serialization. Deserialization methods are also shown in the examples below.
+
+<table>
+<tr>
+        <td>
+		<b>Format</b>
+	</td>
+	<td>
+		<b>Serialization Example</b>
+	</td>
+<td>
+		<b>Deserialization Example</b>
+	</td>
+	<td>
+		<b>Description</b>
+	</td>
+</tr>
+<tr>
+	<td>
+MongoDB
+
+</td><td>
+<code>
+doc.serialize :mongo, db: 'testing'
+</code>
+	</td>
+<td>
+<code>
+doc = Document({id: your_doc_id})
+</code>
+	</td>
+	<td>
+		Serializes the entity and its whole subtree in a single document, in collection with a name derived from the type of that entity (e.g. "documents"). See the Mongo configuration options for details.
+	</td>
+</tr>
+<tr>
+	<td>
+XML
+</td><td>
+<code>
+page.serialize :xml, file: 'test.xml'
+</code>
+	</td>
+<td>
+<code>
+page = Page('test.xml')
+</code>
+	</td>
+	<td>
+		Serializes the entity to the Treat XML format.
+	</td>
+</tr>
+<tr>
+	<td>
+YAML
+</td><td>
+<code>
+sentence.serialize :yaml, file: 'test.yml'
+</code>
+	</td>
+<td>
+<code>sentence = Sentence('test.yml')
+</code>
+	</td>
+	<td>
+		Serializes the entity to YAML format using Psych.
+	</td>
+</tr>
+</table>
+
 
 ## String-to-Entity and Number-to-Entity Casting
 
