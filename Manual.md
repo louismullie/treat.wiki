@@ -198,6 +198,45 @@ Segmenters split a **zone** of text (a **title** or a **paragraph**) into senten
 p = Paragraph('A walk in the park. A trip on a boat.').segment
 ```
 
+***Available Processors***
+<table>
+<tr>
+<td>srx</td><td>Sentence segmentation based on a set of predefined 
+rules defined in SRX (Segmentation Rules eXchange)
+format and developped by Marcin Milkowski.</td><td>Marcin Milkowski, Jaroslaw Lipski, 
+2009. Using SRX standard for sentence segmentation 
+in LanguageTool, in: Human Language Technologies 
+as a Challenge for Computer Science and Linguistics.
+</td></tr>
+<tr>
+<td>tactful</td><td>Sentence segmentation based on a Naive Bayesian
+statistical model. Trained on Wall Street Journal 
+news combined with the Brown Corpus, which is 
+intended to be widely representative of written English.</td><td>Dan Gillick. 2009. Sentence Boundary 
+Detection and the Problem with the U.S. University 
+of California, Berkeley.
+</td></tr>
+<tr>
+<td>punkt</td><td>Sentence segmentation based on a set of log-
+likelihood-based heuristics to infer abbreviations
+and common sentence starters from a large text
+corpus. Easily adaptable but requires a large 
+(unlabeled) indomain corpus for assembling statistics.</td><td>Kiss, Tibor and Strunk, Jan. 2006.
+Unsupervised Multilingual Sentence Boundary Detection.
+Computational Linguistics 32:485-525.</td></tr>
+<tr>
+<td>stanford</td><td>Detects sentence boundaries by first tokenizing the
+text and deciding whether periods are sentence ending 
+or used for other purposes (abreviations, etc.).  The  
+obtained tokens are then grouped into sentences.</td><td>-</td></tr>
+<tr>
+<td>scalpel</td><td>Sentence segmentation based on a set of predefined
+rules that handle a large number of usage cases of
+sentence enders. The idea is to remove all cases of
+.!? being used for other purposes than marking a
+full stop before naively segmenting the text.</td><td>-</td></tr>
+</table>
+
 ###Tokenizers
 
 Tokenizers split **groups** of words (**sentences**, **phrases** and **fragments**) into tokens.
@@ -205,6 +244,28 @@ Tokenizers split **groups** of words (**sentences**, **phrases** and **fragments
 ```ruby
 s = Sentence('An uninteresting sentence, yes it is.').tokenize
 ```
+
+***Available Processors***
+<table>
+<tr>
+<td>ptb</td><td>Tokenization based on the tokenizer developped by 
+Robert Macyntyre in 1995 for the Penn Treebank 
+project. This tokenizer follows the conventions 
+used by the Penn Treebank, except that by default
+it will not change double quotes to directional quotes.</td><td>-</td></tr>
+<tr>
+<td>stanford</td><td>Tokenization provided by Stanford Penn-Treebank style 
+tokenizer. Most punctuation is split from adjoining words,
+double quotes (") are changed to doubled single forward- 
+and backward- quotes (`` and ''), verb contractions and 
+the Anglo-Saxon genitive of nouns are split into their 
+component morphemes, and each morpheme is tagged separately.</td><td>-</td></tr>
+<tr>
+<td>tactful</td><td>Tokenization script lifted from the 'tactful-
+tokenizer' gem.</td><td>-</td></tr>
+<tr>
+<td>punkt</td><td>Tokenization script from the 'punkt-segmenter' Ruby gem.</td><td>-</td></tr>
+</table>
 
 ###Parsers
 
