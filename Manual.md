@@ -252,7 +252,7 @@ s = Sentence('An uninteresting sentence, yes it is.').tokenize
 Robert Macyntyre in 1995 for the Penn Treebank 
 project. This tokenizer follows the conventions 
 used by the Penn Treebank, except that by default
-it will not change double quotes to directional quotes.</td><td>-</td></tr>
+it will not change double quotes to directional quotes.</td><td><a href="www.cis.upenn.edu/~treebank/tokenizer.sed">Robert MacIntyre. 1995. Reference implementation for PTB tokenization. University of Pennsylvania.</a>
 <tr>
 <td>stanford</td><td>Tokenization provided by Stanford Penn-Treebank style 
 tokenizer. Most punctuation is split from adjoining words,
@@ -473,6 +473,20 @@ The annotation `:time` allows to retrieve natural language expressions describin
    
     s.do(:chunk, :segment, :parse, :time)
 ```
+
+***Available Annotators***
+
+<table>
+<tr>
+<td>chronic</td><td>Time/date extraction using a rule-based, pure 
+Ruby natural language date parser.</td></tr>
+<tr>
+<td>ruby</td><td>Date extraction using Ruby's standard library
+DateTime.parse() method.</td></tr>
+<tr>
+<td>nickel</td><td>Time extraction using a pure Ruby natural language
+time parser.</td></tr>
+</table>
 
 __TF*IDF__
 
