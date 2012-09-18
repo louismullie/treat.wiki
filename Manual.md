@@ -1,7 +1,5 @@
 ##Configuration
 
-All values shown on this page are the default values for the relevant configuration options.
-
 ###Encoding
 
 Ruby 1.9 does not parse files with non-ASCII characters unless you specify the encoding. 
@@ -9,52 +7,82 @@ You can do so by adding a Ruby comment at the very top of the file, with the app
 
 ###Verbosity
 
-```ruby
-# A boolean value indicating whether to silence 
-# the output of external libraries (e.g. Stanford
-# tools, Enju, LDA) when they are used. 
-Treat.core.verbosity.silence = true
-
-# A boolean value indicating whether to output 
-# information useful for debugging purposes.
-Treat.core.verbosity.debug = false
-```
+<table>
+    <tr>
+        <td><b>Option</b></td>
+	<td><b>Default</b></td>
+	<td><b>Description</b></td>
+    </tr>
+    <tr>
+        <td><code>Treat.core.verbosity.silence</code></td>
+        <td><code>true</code></td>
+        <td>A boolean value indicating whether to silence the output of external libraries (e.g. Stanford tools, Enju, LDA) when they are used.</td>
+    </tr>
+    <tr>
+        <td><code>Treat.core.verbosity.debug</code></td>
+        <td><code>false</code></td>
+        <td>A boolean value indicating whether to silence the output of external libraries (e.g. Stanford tools, Enju, LDA) when they are used.</td>
+    </tr>
+</table>
 
 ###Languages
 
-```ruby
-# A boolean value indicating whether Treat should 
-# try to detect the language of newly input text.
-Treat.core.language.detect = false
-
-# The language to default to when detection is off.
-Treat.core.language.default = :english
-
-# A symbol representing the finest level at which 
-# language detection should be performed if 
-# language detection is turned on.
-Treat.core.language.detect_at = :sentence
-```
+<table>
+    <tr>
+        <td><b>Option</b></td>
+	<td><b>Default</b></td>
+	<td><b>Description</b></td>
+    </tr>
+    <tr>
+        <td><code>Treat.core.language.detect</code></td>
+        <td><code>false</code></td>
+        <td>A boolean value indicating whether Treat should 
+# try to detect the language of newly input text.</td>
+    </tr>
+    <tr>
+        <td><code>Treat.core.language.default</code></td>
+        <td><code>'english'</code></td>
+        <td>The language to default to when detection is off.</td>
+    </tr>
+    <tr>
+        <td><code>Treat.core.language.detect_at</code></td>
+        <td><code>:sentence</code></td>
+        <td>A symbol representing the finest level at which language detection should be performed if language detection is turned on.</td>
+    </tr>
+</table>
 
 ###Paths
 
-```ruby
-# A directory in which to create temporary files.
-Treat.paths.tmp = '/X/tmp/'
-
-# A directory in which to store downloaded files.
-Treat.paths.files = '/X/files/'
-
-# The directory containing executables and JAR files.
-Treat.paths.bin = '/X/bin/'
-
-# The directory containing training models.
-Treat.paths.models = '/X/models/'
-```
-
-Where `/X/` is the Treat gem folder.
+<table>
+    <tr>
+        <td><b>Option</b></td>
+	<td><b>Default</b></td>
+	<td><b>Description</b></td>
+    </tr>
+    <tr>
+        <td><code>Treat.paths.tmp</code></td>
+        <td><code>'$GEM_FOLDER/tmp/'</code></td>
+        <td>A directory in which to create temporary files.</td>
+    </tr>
+    <tr>
+        <td><code>Treat.paths.files</code></td>
+        <td><code>'$GEM_FOLDER/files/'</code></td>
+        <td>A directory in which to store downloaded files.</td>
+    </tr>
+    <tr>
+        <td><code>Treat.paths.bin</code></td>
+        <td><code>'/$GEM_FOLDER/bin/'</code></td>
+        <td>The directory containing executables and JAR files.</td>
+    </tr>
+    <tr>
+        <td><code>Treat.paths.models</code></td>
+        <td><code>'/$GEM_FOLDER/models/'</code></td>
+        <td>The directory containing training models.</td>
+    </tr>
+</table>
 
 ### Databases
+
 
 Currently, Treat only supports MongoDB, although support for more DB formats are on the way. You can configure MongoDB as such:
 
