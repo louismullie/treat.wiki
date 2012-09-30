@@ -20,7 +20,7 @@ You can install a package through a Ruby program or IRB session:
 
 ```ruby
 require 'treat'
-Treat.install :english
+Treat::Installer.install :english
 ```
 
 Or install it from rake:
@@ -39,11 +39,26 @@ You can run all spec tests:
 rake treat:spec
 ```
 
-Or choose a specific spec test file as follows:
+Or choose a specific language to spec as follows:
 
 ```
-rake treat:spec[file]
+rake treat:spec[language]
 ```
+
+**Running the benchmarks**
+
+You can run the benchmarks for all languages:
+
+```
+rake treat:spec
+```
+
+Or choose a specific language to benchmark as follows:
+
+```
+rake treat:spec[language]
+```
+
 
 ###Install Binaries
 
@@ -67,7 +82,7 @@ Alternatively you can use `brew` to install all but the `ocropus` library, e.g.:
 
 ###Download JARs and Models 
 
-Any necessary JARs and model files will be downloaded when installing a language package (see above). The next section details how to download them manually.
+Any necessary JARs and model files will be downloaded when installing a language package (see above). The next section explains how to download them manually.
 
 ***Download Stanford JAR Files and Models***
 
