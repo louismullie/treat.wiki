@@ -1,4 +1,4 @@
-###Treat Core
+###Installing Treat Core
 
 You can install Treat as a gem:
 
@@ -12,7 +12,7 @@ Or clone the git repo:
 git clone git@github.com:louismullie/treat.git
 ```
 
-###Language Packages
+###Getting Language Packages
 
 A language package is a set of dependencies that Treat uses for a given language. This can include gems, JAR files and training models. 
 
@@ -31,7 +31,7 @@ rake treat:install[english]
 
 If no language is specified, English will be assumed.
 
-###Running the specs
+###Running the Specs
 
 You can run all spec tests:
 
@@ -45,22 +45,25 @@ Or choose a specific language to spec as follows:
 rake treat:spec[language]
 ```
 
-###Running the benchmarks
+> Note: this is not available in the gem yet.
+
+###Running the Benchmarks
 
 You can run the benchmarks for all languages:
 
 ```
-rake treat:spec
+rake treat:benchmark
 ```
 
 Or choose a specific language to benchmark as follows:
 
 ```
-rake treat:spec[language]
+rake treat:benchmark[language]
 ```
 
+> Note: this is not available in the gem yet.
 
-###Install Binaries
+###Installing Binaries
 
 You may want to install some of the following libraries and make the binary files available in your path. This is only necessary if you plan on using the feature supplied by the relevant binary.
 
@@ -78,7 +81,7 @@ Alternatively you can use `brew` to install all but the `ocropus` library, e.g.:
 
     brew install poppler antiword graphviz
 
-##Manual Install
+##Manual Installation
 
 ###Download JARs and Models 
 
