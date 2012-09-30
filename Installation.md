@@ -31,7 +31,7 @@ rake treat:install[english]
 
 If no language is specified, English will be assumed.
 
-**Running the specs**
+###Running the specs
 
 You can run all spec tests:
 
@@ -45,7 +45,7 @@ Or choose a specific language to spec as follows:
 rake treat:spec[language]
 ```
 
-**Running the benchmarks**
+###Running the benchmarks
 
 You can run the benchmarks for all languages:
 
