@@ -20,7 +20,7 @@ You can install a package through a Ruby program or IRB session:
 
 ```ruby
 require 'treat'
-Treat::Installer.install :english
+Treat::Installer.install 'english'
 ```
 
 Or install it from rake:
