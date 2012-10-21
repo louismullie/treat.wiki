@@ -95,6 +95,11 @@ Treat.databases.mongo.port = '27017'
 
 Textual entities can be created by using the special "builder" methods available in the global namespace. These methods are aliases for the corresponding `Treat::Entities::X.build(...)` methods, so that `Word('hello')` is equivalent to `Treat::Entities::Word.build('hello')`. 
 
+***From now on, the DSL is not turned on by default. You must include it for the following to work:***
+```ruby
+include Treat::Core::DSL
+```
+
 ###Creating Textual Entities From Strings
 
 ```ruby
