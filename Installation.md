@@ -19,7 +19,7 @@ A language package is a set of dependencies that Treat uses for a given language
 You can install a package through a Ruby program or IRB session:
 
 ```ruby
-require 'treat'
+require 'treat/installer'
 Treat::Installer.install 'english'
 ```
 
