@@ -46,7 +46,7 @@ You can do so by adding a Ruby comment at the very top of the file, with the app
     </tr>
     <tr>
         <td><code>Treat.core.language.detect_at</code></td>
-        <td><code>:sentence</code></td>
+        <td><code>:document</code></td>
         <td>A symbol representing the finest level at which language detection should be performed if language detection is turned on.</td>
     </tr>
 </table>
