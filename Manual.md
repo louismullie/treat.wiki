@@ -16,12 +16,12 @@ You can do so by adding a Ruby comment at the very top of the file, with the app
     <tr>
         <td><code>Treat.core.verbosity.silence</code></td>
         <td><code>true</code></td>
-        <td>A boolean value indicating whether to silence the output of external libraries (e.g. Stanford tools, Enju, LDA) when they are used.</td>
+        <td>A boolean value indicating whether to silence the output of external libraries (e.g. Stanford tools, Enju, LDA, Ruby-FANN) when they are used.</td>
     </tr>
     <tr>
         <td><code>Treat.core.verbosity.debug</code></td>
         <td><code>false</code></td>
-        <td>A boolean value indicating whether to silence the output of external libraries (e.g. Stanford tools, Enju, LDA) when they are used.</td>
+        <td>A boolean value indicating whether to explain the steps that Treat is performing.</td>
     </tr>
 </table>
 
