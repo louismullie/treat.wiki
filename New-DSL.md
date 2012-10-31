@@ -1,9 +1,3 @@
-###Treat : A Modular Toolkit for Natural Language Processing
-
-
-
-####Treat DSL
-
 **Including the DSL**
 
 Most users will choose to use Treat through the DSL it provides. The `Treat::Core::DSL` module must be required first:
