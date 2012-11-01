@@ -8,18 +8,6 @@ Most users will choose to use Treat through the DSL it provides. The `Treat::Cor
 
 The DSL provides for two things: creation of textual entities and machine learning functionalities. 
 
-**Reserved Keywords**
-
-The DSL uses a number of reserved keywords:
-
-
-    # Keywords reserved for textual entities
-
-    collection, document, section, page, block, zone, title, paragraph, list, zone, group, sentence, phrase, fragment, token, word, enclitic, number, punctuation, symbol, token, url, email, unknown
-
-    # Keywords reserved for machine learning
-    data_set, feature, problem, question, export, tag
-
 **Entity Builders**
 
 In Treat, empty entities are created simply by naming them:
