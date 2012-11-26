@@ -89,10 +89,10 @@ sent.apply :tokenize, :tag
 In this example, we'll show how we can iterate the subtree of any entity either a) by entity type or b) by POS category.
 
 ```ruby
-# May be called for any entity type.
+# Iterate all the words.
 s.each_word do |word|
-       word.tag       + ') '  +
-       word.stem      + '-'
+  puts word.tag
+  puts word.stem
 end
 
 # Tag all words with category.
@@ -103,13 +103,14 @@ s.each_noun do |noun|
   puts word.hyponyms
   puts word.hypernyms
 end
-``` 
+
+```
 
 **Text structuring, sentence segmentation and syntactic parsing**
 
 Here we'll create a section of text, split out the title and paragraph, segment the sentences and parse the syntactic structure using the Stanford parser.
 
-```
+```ruby
 section = section "Obama-Sarkozy Meeting\n" +
 "Obama and Sarkozy met on January 1st to investigate " +
 "the possibility of a new rescue plan. President " +
@@ -126,7 +127,7 @@ section.print_tree
 
 Once this is done it's easy to get quick information about the text:
 
-```
+```ruby
 # Get some basic info on the text.
 puts section.title
 puts section.sentence_count
