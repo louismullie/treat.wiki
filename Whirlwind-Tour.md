@@ -70,8 +70,8 @@ s.apply :tag
 Any "task" (such as part-of-speech tagging) that can be "applied" is an abstraction for several different workers that can offer to perform that task. In this case, several workers are available:
 
 ```ruby
-s.apply :tag => :stanford
-s.apply :tag => :brill
+s.apply :tag => :stanford # or
+s.apply :tag => :brill    # or
 s.apply :tag => :lingua
 ```
 
@@ -80,6 +80,7 @@ If language detection is turned on, the worker to perform the task is determined
 ```ruby
 Treat.core.language.detect = true
 sent = "Une phrase en Français pour entourlouper les Anglais."
+# Stanford French tagger will be used.
 sent.apply :tokenize, :tag
 ```
 
