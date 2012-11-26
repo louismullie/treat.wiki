@@ -1,4 +1,4 @@
-**Redesigned DSL for building creation**
+**DSL for textual entities**
 
 Treat is built around a tree structure that represents a wide variety of structural elements found within a text, from text collections, to documents, paragraphs and words. The Treat DSL (which can be included by calling `include Treat::Core::DSL`) allows you to easily build these textual entities from the data you have. For example, the following will load each file found in the folder into a collection object:
 
