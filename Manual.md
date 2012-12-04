@@ -91,35 +91,96 @@ Treat.databases.mongo.db = 'your_database'
 Treat.databases.mongo.host = 'localhost'
 Treat.databases.mongo.port = '27017'
 ```
-## Entities
+
+## DSL for Textual Entities
+
+**Including the DSL**
+
+Most users will choose to use Treat through the DSL it provides. The `Treat::Core::DSL` module must be required first:
+
+
+    require 'treat'
+    include Treat::Core::DSL
+
+The DSL provides for two things: creation of textual entities and machine learning functionalities. 
+
+**Entity Builders**
+
+In Treat, empty entities are created simply by naming them:
+
+    p = paragraph
+    s = sentence
+    w = word
+    # etc.
+
+The type of an entity is available through the `type` attribute.
+
+If you add a string after the name, that will become the entity's value.
+
+    p = phrase 'hello world'
+    e = email 'louis@gmail.com'
+ 
+There are two exceptions. If you are creating a document, the string will be considered to refer to a local file or a remote webpage. The entity's value becomes the content of that file:
+
+    d = document 'local_file.txt'
+    s = document 'http://www.a.com/z.html'
+
+The value of an entity is available:
+
+- As a string, through the `value` or `to_s` methods for nodes that have no children.
+- As a string, through the `to_s` method for nodes that have children.
+- As an array, through `to_a` for nodes that have children (calls `to_s` on each).
+- Note that `to_str` and `to_ary` are defined as aliases for `to_s` and `to_a` respectively.
+
+If you add a list of entities after the name, they will be nested under that entity:
+
+    p = phrase 'hello', 'world', '!'
+
+Entities themselves can be nested instead of strings, or a mix of the two is also fine.
+
+You can see the tree structure of any entity in the terminal by calling `print_tree` on it.
+
+**Transparent Casting**
+
+The Treat DSL also provides transparent casting of strings and numbers to textual entities using the `to_entity` method. This is used in two contexts. 
+
+In the context of a builder (see last example), any string or number will automatically be converted to its corresponding type.
+
+When not in the context of a builder, casting only occurs if a method defined by Treat is called on a string or a number:
+
+    s = 'inflection'.stem
+    # is equivalent to
+    s = 'inflection'.to_entity.stem
+    # which comes down to
+    s = word('inflection').stem
+
+Since `stem` is a method defined by Treat, the string `inflection` is cast to a word, and the method is called on the resulting entity.
 
 Textual entities can be created by using the special "builder" methods available in the global namespace. These methods are aliases for the corresponding `Treat::Entities::X.build(...)` methods, so that `Word('hello')` is equivalent to `Treat::Entities::Word.build('hello')`. 
-
-***If you're using the master branch, the DSL syntax has changed. See [this page](https://github.com/louismullie/treat/wiki/New-DSL) to get started.***
 
 ###Creating Textual Entities From Strings
 
 ```ruby
 # Create a word
-word = Word('run')
+word = word('run')
 	
 # Create a phrase
-phrase = Phrase('am running')
+phrase = phrase('am running')
 
 # Create a sentence
-sentence = Sentence('Welcome to Treat!')
+sentence = sentence('Welcome to Treat!')
 
 # Create a section
-section = Section("A small text\nA factitious paragraph.")
+section = section("A small text\nA factitious paragraph.")
 ```
 
-###Creating Documents From Files or URLs
+###Creating documents From Files or URLs
 
 ```ruby
 # If a filename is supplied, the file format and 
 # the appropriate parser to use will be determined
 # based on the file extension:
-d = Document('text.extension')
+d = document('text.extension')
 # N.B. Supports .txt, .doc, .htm(l), .abw, .odt;
 # .pdf can be parsed with poppler-utils installed
 # .doc can be parsed with antiword installed
@@ -128,7 +189,7 @@ d = Document('text.extension')
 
 # If a URL is specified, the file will be downloaded
 # and then parsed as a regular file:
-d = Document('http://www.example.com/XX/XX')
+d = document('http://www.example.com/XX/XX')
 # N.B. By default, files will be downloaded into the 
 # '/files/' folder of the gem's directory. This can 
 # be changed by modifying 'Treat.core.paths.files'
@@ -139,15 +200,15 @@ d = Document('http://www.example.com/XX/XX')
 # If a hash is provided, that hash will be used as
 # a selector to retrieve a document from the DB.
 # This can be done based on the ID of the document:
-d = Document({id: 103757301323})
+d = document({id: 103757301323})
 # Or through any given feature of a certain document:
-d = Document({'features.file' => 'somefile.txt'})
+d = document({'features.file' => 'somefile.txt'})
 # N.B. Currently, MongoDB is the only supported DB.
 # You need to configure the database adapter before
 # using this particular way of retrieving documents.
 ```
 
-###Creating Collections from Folders
+###Creating collections from Folders
 
 A collection is a set of documents that are grouped together.
 
@@ -156,17 +217,17 @@ A collection is a set of documents that are grouped together.
 # that folder is recursively searched for files 
 # with any of the supported formats, and these 
 # files are loaded into the collection object:
-c = Collection('existing_folder')
+c = collection('existing_folder')
 
 # If a non-existing folder is passed to the builder,
 # that folder is created and the collection is opened:
-c = Collection('new_folder')
+c = collection('new_folder')
 
 # If a collection has been created with a folder,
 # documents added to the collection are copied 
 # to the newly created folder:
-c = Collection('some_folder')
-d = Document 'http://www.someurl.com'
+c = collection('some_folder')
+d = document 'http://www.someurl.com'
 c << d
 
 # If a hash is passed to the builder, that hash
@@ -174,11 +235,11 @@ c << d
 # from the DB, and a collection containing these 
 # documents will be loaded. An empty hash loads 
 # all documents in the DB:
-c = Collection({})
+c = collection({})
 # You can also use any arbitrary feature that 
 # you have defined on the documents to create 
 # a collection on-the-fly:
-c = Collection({'features.topic' => 'news'})
+c = collection({'features.topic' => 'news'})
 # N.B. Currently, MongoDB is the only supported DB.
 # You need to configure the database adapter before
 # using this particular way of creating collections.
@@ -267,7 +328,7 @@ doc.serialize :mongo, db: 'testing'
 	</td>
 <td>
 <code>
-doc = Document({id: your_doc_id})
+doc = document({id: your_doc_id})
 </code>
 	</td>
 	<td>
@@ -300,7 +361,7 @@ sentence.serialize :yaml, file: 'test.yml'
 </code>
 	</td>
 <td>
-<code>sentence = Sentence('test.yml')
+<code>sentence = sentence('test.yml')
 </code>
 	</td>
 	<td>
@@ -349,7 +410,7 @@ Consider the following examples to further illustrate how casting works.
 </tr>
 <tr>
 	<td>
-		<code>"Sentence number one. Sentence number two.".to_entity</code>
+		<code>"Sentence number one. sentence number two.".to_entity</code>
 	</td>
 	<td>
 		<code>Treat::Entities::Paragraph</code>
@@ -388,7 +449,7 @@ Also note that when called without any options, each of the text processing task
 Chunkers split a **document** into its logical sections (a page or block) and zones (a title, paragraph or list). A section contains at least one zone, and usually contains a title along with one or more paragraphs and/or lists.
 
 ```ruby
-d = Document('doc.html').chunk
+d = document('doc.html').chunk
 ```
 
 ###Segmenters
@@ -396,7 +457,7 @@ d = Document('doc.html').chunk
 Segmenters split a **zone** of text (a **title** or a **paragraph**) into sentences.
 
 ```ruby
-p = Paragraph('A walk in the park. A trip on a boat.').segment
+p = paragraph('A walk in the park. A trip on a boat.').segment
 ```
 
 ***Available Processors***
@@ -414,7 +475,7 @@ as a Challenge for Computer Science and Linguistics.
 <td>tactful</td><td>Sentence segmentation based on a Naive Bayesian
 statistical model. Trained on Wall Street Journal 
 news combined with the Brown Corpus, which is 
-intended to be widely representative of written English.</td><td>Dan Gillick. 2009. Sentence Boundary 
+intended to be widely representative of written English.</td><td>Dan Gillick. 2009. sentence Boundary 
 Detection and the Problem with the U.S. University 
 of California, Berkeley.
 </td></tr>
@@ -424,7 +485,7 @@ likelihood-based heuristics to infer abbreviations
 and common sentence starters from a large text
 corpus. Easily adaptable but requires a large 
 (unlabeled) indomain corpus for assembling statistics.</td><td>Kiss, Tibor and Strunk, Jan. 2006.
-Unsupervised Multilingual Sentence Boundary Detection.
+Unsupervised Multilingual sentence Boundary Detection.
 Computational Linguistics 32:485-525.</td></tr>
 <tr>
 <td>stanford</td><td>Detects sentence boundaries by first tokenizing the
@@ -444,7 +505,7 @@ full stop before naively segmenting the text.</td><td>-</td></tr>
 Tokenizers split **groups** of words (**sentences**, **phrases** and **fragments**) into tokens.
 
 ```ruby
-s = Sentence('An uninteresting sentence, yes it is.').tokenize
+s = sentence('An uninteresting sentence, yes it is.').tokenize
 ```
 
 ***Available Processors***
@@ -475,7 +536,7 @@ tokenizer' gem.</td><td>-</td></tr>
 Parsers parse a **groups** of words (**sentences**, **phrases** and **fragments**) into their syntactical tree.
 
 ```ruby
-s = Sentence('The prospect of an Asian arms race is genuinely frightening.').parse
+s = sentence('The prospect of an Asian arms race is genuinely frightening.').parse
 ```
 
 ###Chains
@@ -484,7 +545,7 @@ You can chain any number of processors using `do`. This allows rapid splitting o
 
 ```ruby
 
-sect = Section  "A walk in the park\n"+
+sect = section  "A walk in the park\n"+
 'Obama and Sarkozy met this friday to investigate ' +
 'the possibility of a new rescue plan. The French ' +
 'president Sarkozy is to meet Merkel next Tuesday.'
@@ -661,7 +722,7 @@ __Named Entity Tags__
 The annotation `:name_tag` allows to retrieve person, location and time expressions in texts. 
 
 ```ruby
-    p = Paragraph "Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan." +
+    p = paragraph "Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan." +
         "President Sarkozy is to meet Merkel next Tuesday in Berlin."
 
     p.do(:chunk, :segment, :tokenize, :name_tag)
@@ -674,7 +735,7 @@ __Date and Time__
 The annotation `:time` allows to retrieve natural language expressions describing events in time.
 
 ```ruby
-    s = Section  "A bad day for leaders\n2011-12-23 - Obama and Sarkozy announced that they will start meeting every Tuesday."
+    s = section  "A bad day for leaders\n2011-12-23 - Obama and Sarkozy announced that they will start meeting every Tuesday."
    
     s.do(:chunk, :segment, :parse, :time)
 ```
@@ -698,19 +759,19 @@ __TF*IDF__
 The annotation `:tf_idf` allows to get the TF*IDF score of a word within its parent collection.
 
 ```ruby
-    c = Collection('economist')
+    c = collection('economist')
 
     c.words[0].tf_idf
 ```
 
-### Annotations Available on Documents, Sections and Zones
+### Annotations Available on documents, sections and Zones
 
 __Keywords__
 
 The annotation `:keywords` allows to retrieve the keywords of a document, section or zone. Uses a naive TF*IDF approach, i.e. the relevant document/section/zone must 
 
 ```ruby
-    c = Collection('economist')
+    c = collection('economist')
     c.do(:chunk, :segment, :tokenize, :keywords)
 ```
 
@@ -719,18 +780,18 @@ __General Topic__
 The annotation `:topic` allows to retrieve the general topic of a document, section or zone. Uses a model trained on a large set of Reuters articles.
 
 ```ruby
-    s = Paragraph 'Michigan, Ohio (Reuters) - Unfortunately, the RadioShack is closing.'
+    s = paragraph 'Michigan, Ohio (Reuters) - Unfortunately, the RadioShack is closing.'
     s.do(:segment, :tokenize, :topics)
 ```
 
-### Annotations Available on Collections
+### Annotations Available on collections
 
 __Topic Words__
 
 The annotation `:topic_words` allows you to retrieve clusters of topics within documents. Uses Latent Dirichlet Allocation (LDA).
 
 ```ruby
-    c = Collection('economist')
+    c = collection('economist')
     c.do(:chunk, :segment, :tokenize)
     puts c.topic_words(
       :lda,
@@ -753,18 +814,18 @@ __Serializers__
 Serializers allow to persist entities on disk or in a database.
 
 ```ruby
-d = Document('index.html')
+d = document('index.html')
 d.serialize :format
 ```
 
-### Computers Available on Collections
+### Computers Available on collections
 
 __Indexers__
 
 This builds a searchable index for a collection.
 
 ```ruby
-c = Collection('folder')
+c = collection('folder')
 c.index 
 ```
 
@@ -782,15 +843,13 @@ end
 
 Current support for other languages is as follows, _in theory_ (most of these models are untested):
 
-- Parsers: English, French, German, Arabic, Chinese.
-- Segmenters: Dutch, English, French, German, Greek, Italian, Polish, Portuguese, Russian, Spanish and Swedish.
-- Taggers: English, French, German, Arabic, Chinese.
-- Tag sets: 
-  - Penn Treebank for English
-  - Stuttgart-Tübingen Tag Set for German
-  - Paris7 Tag Set for French
+- Parsers: English, German, [French, Arabic, Chinese on the way].
+- Segmenters: most models available work for all Latin languages.
+- Taggers: English, French, German [Arabic, Chinese on the way].
 
-Refer to configuration options above for how to set language defaults or automatic language detection appropriately.
+Note that the Penn Treebank tag set is used for English, the Stuttgart-Tübingen tag set for German, and the Paris7 tag set for French.
+
+By default, Treat considers any input to be in English. However, by changing the default language or turning language detection on (refer to the Configuration), plugins for other languages can be leveraged as well. Note that Treat's multilingual features are currently relatively limited; help is more than welcome!
 
 ***Example: POS Tagging with Language Detection***
 
@@ -800,7 +859,7 @@ Treat.core.language.detect = true
 
 s1 = "I want to know God's thoughts; the rest are details - AE. "
 s2 = "Bienvenue au château! Mettez-vous tous bien à l'aise - SI."
-par = Paragraph (s1 + s2)
+par = paragraph (s1 + s2)
 
 par.do :segment, :tag, :category
 
@@ -833,6 +892,6 @@ Treat::Workers::Processors::Tokenizers.add(:dummy) do |sentence, options={}|
   end
 end
 
-s = Sentence('A sentence to tokenize.')
+s = sentence('A sentence to tokenize.')
 s.tokenize(:dummy)
 ```
