@@ -19,8 +19,8 @@ A language package is a set of dependencies that Treat uses for a given language
 You can install a package through a Ruby program or IRB session:
 
 ```ruby
-require 'treat/installer'
-Treat::Installer.install 'english'
+require 'treat'
+Treat::Core::Installer.install 'english'
 ```
 
 Or install it from rake:
@@ -33,19 +33,17 @@ If no language is specified, English will be assumed.
 
 ###Running the Specs
 
-You can run all spec tests:
+You can run all the core spec tests:
 
 ```
 rake treat:spec
 ```
 
-Or choose a specific language to spec as follows:
+Or choose a specific language to spec as follows ("agnostic" is also valid):
 
 ```
 rake treat:spec[language]
 ```
-
-> Note: this is not available in the gem yet.
 
 ###Running the Benchmarks
 
@@ -60,8 +58,6 @@ Or choose a specific language to benchmark as follows:
 ```
 rake treat:benchmark[language]
 ```
-
-> Note: this is not available in the gem yet.
 
 ###Installing Binaries
 
