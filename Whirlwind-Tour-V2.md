@@ -31,7 +31,7 @@ If you input a URL, a local copy of the file found at that location will be down
 d = document 'http://www.website.com/page.html'
 ```
 
-> The format is always determined based on file extension.
+> `Treat.core.verbosity.silence = false` will enable progress bars for downloads (among other things).
 
 Finally, you can just create entities from pure Ruby strings. You can create any type of entity from strings, except for documents and collection. For example:
 
