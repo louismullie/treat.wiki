@@ -16,7 +16,7 @@ You can do so by adding a Ruby comment at the very top of the file, with the app
     <tr>
         <td><code>Treat.core.verbosity.silence</code></td>
         <td><code>true</code></td>
-        <td>A boolean value indicating whether to silence the output of external libraries (e.g. Stanford tools, Enju, LDA, Ruby-FANN) when they are used.</td>
+        <td>A boolean value indicating whether to silence the output of external libraries (e.g. Stanford tools, Enju, LDA, Ruby-FANN, Schiphol) when they are used.</td>
     </tr>
     <tr>
         <td><code>Treat.core.verbosity.debug</code></td>
@@ -36,13 +36,12 @@ You can do so by adding a Ruby comment at the very top of the file, with the app
     <tr>
         <td><code>Treat.core.language.detect</code></td>
         <td><code>false</code></td>
-        <td>A boolean value indicating whether Treat should 
-# try to detect the language of newly input text.</td>
+        <td>A boolean value indicating whether Treat should try to detect the language of newly input text.</td>
     </tr>
     <tr>
         <td><code>Treat.core.language.default</code></td>
         <td><code>'english'</code></td>
-        <td>The language to default to when detection is off.</td>
+        <td>A string representing the language to default to when detection is off.</td>
     </tr>
     <tr>
         <td><code>Treat.core.language.detect_at</code></td>
@@ -61,12 +60,12 @@ You can do so by adding a Ruby comment at the very top of the file, with the app
     </tr>
     <tr>
         <td><code>Treat.paths.tmp</code></td>
-        <td><code>'$GEM_FOLDER/tmp/'</code></td>
+        <td><code>'/$GEM_FOLDER/tmp/'</code></td>
         <td>A directory in which to create temporary files.</td>
     </tr>
     <tr>
         <td><code>Treat.paths.files</code></td>
-        <td><code>'$GEM_FOLDER/files/'</code></td>
+        <td><code>'/$GEM_FOLDER/files/'</code></td>
         <td>A directory in which to store downloaded files.</td>
     </tr>
     <tr>
@@ -94,6 +93,8 @@ Treat.databases.mongo.port = '27017'
 
 ## DSL for Textual Entities
 
+### DSL Basics
+
 **Including the DSL**
 
 Most users will choose to use Treat through the DSL it provides. The `Treat::Core::DSL` module must be required first:
@@ -102,25 +103,29 @@ Most users will choose to use Treat through the DSL it provides. The `Treat::Cor
     require 'treat'
     include Treat::Core::DSL
 
-The DSL provides for two things: creation of textual entities and machine learning functionalities. 
+The DSL provides for two things: creation of textual entities (entity builders) and machine learning functionalities (problem, question, feature and data set builders). 
 
-**Entity Builders**
+**Creating Individual Textual Entities**
 
 In Treat, empty entities are created simply by naming them:
 
+```ruby
     p = paragraph
     s = sentence
     w = word
     # etc.
+```
 
-The type of an entity is available through the `type` attribute.
+You can see the tree structure of any entity in the terminal by calling `print_tree` on it.
 
-If you add a string after the name, that will become the entity's value.
+If you add a string after the name, that string becomes the text value of the entity:
 
+```ruby
     p = phrase 'hello world'
     e = email 'louis@gmail.com'
- 
-There are two exceptions. If you are creating a document, the string will be considered to refer to a local file or a remote webpage. The entity's value becomes the content of that file:
+```
+
+There are two exceptions. If you are creating a document, the string will be considered to refer to a readable (local or remote) file. The entity's text value becomes the content of that file:
 
     d = document 'local_file.txt'
     s = document 'http://www.a.com/z.html'
@@ -132,19 +137,35 @@ The value of an entity is available:
 - As an array, through `to_a` for nodes that have children (calls `to_s` on each).
 - Note that `to_str` and `to_ary` are defined as aliases for `to_s` and `to_a` respectively.
 
+The type of an entity is available through the `type` attribute.
+
+**Creating Composite Entities**
+
 If you add a list of entities after the name, they will be nested under that entity:
 
     p = phrase 'hello', 'world', '!'
 
-Entities themselves can be nested instead of strings, or a mix of the two is also fine.
+You can further add entities by using the append operator:
 
-You can see the tree structure of any entity in the terminal by calling `print_tree` on it.
+   p << 'test'
+
+You can also mix and match strings and entities:
+
+```ruby
+phra = phrase 'Obama', 'Sarkozy', 'Meeting'
+
+para  = paragraph 'Obama and Sarkozy met on January 1st to'
+'investigate the possibility of a new rescue plan. Nicolas ' +
+'Sarkozy is to meet Merkel next Tuesday in Berlin.'
+
+sect = section title(phra), para
+```
 
 **Transparent Casting**
 
 The Treat DSL also provides transparent casting of strings and numbers to textual entities using the `to_entity` method. This is used in two contexts. 
 
-In the context of a builder (see last example), any string or number will automatically be converted to its corresponding type.
+In the context of a builder, any string or number will automatically be converted to its corresponding type. This was used in the last section, when a string is passed to a builder method or is added to an entity using the append operator.
 
 When not in the context of a builder, casting only occurs if a method defined by Treat is called on a string or a number:
 
@@ -156,9 +177,11 @@ When not in the context of a builder, casting only occurs if a method defined by
 
 Since `stem` is a method defined by Treat, the string `inflection` is cast to a word, and the method is called on the resulting entity.
 
-Textual entities can be created by using the special "builder" methods available in the global namespace. These methods are aliases for the corresponding `Treat::Entities::X.build(...)` methods, so that `Word('hello')` is equivalent to `Treat::Entities::Word.build('hello')`. 
+Textual entities can be created by using the special "builder" methods available in the global namespace. These methods are aliases for the corresponding `Treat::Entities::X.build(...)` methods, so that `word('hello')` is equivalent to `Treat::Entities::Word.build('hello')`. 
 
-###Creating Textual Entities From Strings
+###Detailed Reference
+
+**Creating Entities from Strings**
 
 ```ruby
 # Create a word
@@ -174,7 +197,7 @@ sentence = sentence('Welcome to Treat!')
 section = section("A small text\nA factitious paragraph.")
 ```
 
-###Creating documents From Files or URLs
+**Creating Documents From Files or URLs**
 
 ```ruby
 # If a filename is supplied, the file format and 
@@ -208,7 +231,7 @@ d = document({'features.file' => 'somefile.txt'})
 # using this particular way of retrieving documents.
 ```
 
-###Creating collections from Folders
+**Creating collections from Folders**
 
 A collection is a set of documents that are grouped together.
 
@@ -269,7 +292,7 @@ Tree
 <code>entity.visualize :tree</code>
 	</td>
 	<td>
-		Outputs a tree representation of any kind of entity in a terminal-friendly format.
+		Outputs a tree representation of any kind of entity in a terminal-friendly format. A shorthand for this is `entity.print_tree`.
 	</td>
 </tr>
 <tr>
