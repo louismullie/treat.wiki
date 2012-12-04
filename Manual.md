@@ -167,7 +167,7 @@ The Treat DSL also provides transparent casting of strings and numbers to textua
 
 In the context of a builder, any string or number will automatically be converted to its corresponding type. This was used in the last section, when a string is passed to a builder method or is added to an entity using the append operator.
 
-When not in the context of a builder, casting only occurs if a method defined by Treat is called on a string or a number:
+When not in the context of a builder, casting only occurs if a method defined by Treat is called on a string or a number. If a method defined by Treat is called on a `Numeric` object, that object will automatically be cast to a `Treat::Entities::Number` object.
 
     s = 'inflection'.stem
     # is equivalent to
@@ -175,11 +175,66 @@ When not in the context of a builder, casting only occurs if a method defined by
     # which comes down to
     s = word('inflection').stem
 
-Since `stem` is a method defined by Treat, the string `inflection` is cast to a word, and the method is called on the resulting entity.
+Here, since `'inflection'` can be cast to a word, and since `stem` is a method defined by Treat on `Word`, casting is performed and the method is called on the resulting entity.
 
 Textual entities can be created by using the special "builder" methods available in the global namespace. These methods are aliases for the corresponding `Treat::Entities::X.build(...)` methods, so that `word('hello')` is equivalent to `Treat::Entities::Word.build('hello')`. 
 
-###Detailed Reference
+***Casting Examples***
+
+Consider the following examples to further illustrate how casting works.
+
+<table>
+<tr>
+	<td>
+		<b>Operation Performed</b>
+	</td>
+	<td>
+		<b>Resulting Type</b>
+	</td>
+</tr>
+<tr>
+	<td>
+		<code>"A syntactical phrase".to_entity</code>
+	</td>
+	<td>
+		<code>Treat::Entities::Phrase</code>
+	</td>
+</tr>
+<tr>
+	<td>
+		<code>"A super little sentence.".to_entity</code>
+	</td>
+	<td>
+		<code>Treat::Entities::Sentence</code>
+	</td>
+</tr>
+<tr>
+	<td>
+		<code>"Sentence number one. sentence number two.".to_entity</code>
+	</td>
+	<td>
+		<code>Treat::Entities::Paragraph</code>
+	</td>
+</tr>
+<tr>
+	<td>
+		<code>"A title\nA short amount of text.".to_entity`
+	</td>
+	<td>
+		<code>Treat::Entities::Section</code>
+	</td>
+</tr>
+<tr>
+	<td>
+		<code>20.to_entity</code>
+	</td>
+	<td>
+		<code>Treat::Entities::Number</code>
+	</td>
+</tr>
+</table>
+
+###DSL Reference
 
 **Creating Entities from Strings**
 
@@ -363,12 +418,12 @@ doc = document({id: your_doc_id})
 XML
 </td><td>
 <code>
-page.serialize :xml, file: 'test.xml'
+doc.serialize :xml, file: 'test.xml'
 </code>
 	</td>
 <td>
 <code>
-page = Page('test.xml')
+doc = document('test.xml')
 </code>
 	</td>
 	<td>
@@ -393,83 +448,19 @@ sentence.serialize :yaml, file: 'test.yml'
 </tr>
 </table>
 
-
-## String-to-Entity and Number-to-Entity Casting
-
-If a method defined by Treat is called on a plain old string object, that method will be caught through `method_missing()`, and Treat will attempt to cast the string object to the proper type of textual entity using `String#to_entity`. The method will then be called on the result of that casting. The advantage of this is that, in many cases, it is not even necessary to create a Treat object using one of the builders to access the desired information.
-
-For example, let's say we do something like `'glass'.synonyms`. The string `'glass'` will be casted to an object of type `Treat::Entities::Word`, which happens to have a hook to respond to `synonyms`. Thus, the synonyms of 'glass' will be returned. In other words, `"glass".synonyms` is shorthand for `"glass".to_entity.synonyms`, which itself is equivalent to `Word("glass").synonyms`. 
-
-If a method defined by Treat is called on a `Numeric` object, that object will automatically be cast to a `Treat::Entities::Number` object.
-
-***Casting Examples***
-
-Consider the following examples to further illustrate how casting works.
-
-<table>
-<tr>
-	<td>
-		<b>Operation Performed</b>
-	</td>
-	<td>
-		<b>Resulting Type</b>
-	</td>
-</tr>
-<tr>
-	<td>
-		<code>"A syntactical phrase".to_entity</code>
-	</td>
-	<td>
-		<code>Treat::Entities::Phrase</code>
-	</td>
-</tr>
-<tr>
-	<td>
-		<code>"A super little sentence.".to_entity</code>
-	</td>
-	<td>
-		<code>Treat::Entities::Sentence</code>
-	</td>
-</tr>
-<tr>
-	<td>
-		<code>"Sentence number one. sentence number two.".to_entity</code>
-	</td>
-	<td>
-		<code>Treat::Entities::Paragraph</code>
-	</td>
-</tr>
-<tr>
-	<td>
-		<code>"A title\nA short amount of text.".to_entity`
-	</td>
-	<td>
-		<code>Treat::Entities::Section</code>
-	</td>
-</tr>
-<tr>
-	<td>
-		<code>20.to_entity</code>
-	</td>
-	<td>
-		<code>Treat::Entities::Number</code>
-	</td>
-</tr>
-</table>
-
 ##Text Processing
 
 **About Text Processors**
 
-The first step once a textual entity has been created is usually to split it into smaller bits and pieces that are more useful to work with. Treat allows to successively split a text into logical zones, sentences, syntactical phrases, and, finally, tokens (which include words, numbers, punctuation, etc.) All text processors work destructively on the receiving object, returning the modified object. They add the results of their operations in the `@children` hash of the receiving object. Note that each of these methods are only available on specific types of entities, which are **bolded** in the text below.
+The first step once a textual entity has been created is usually to split it into smaller bits and pieces that are more useful to work with. Treat allows to successively split a text into logical zones, sentences, syntactical phrases, and, finally, tokens (which include words, numbers, punctuation, etc.) All text processors work destructively on the receiving object, returning the modified object. They add the results of their operations in the `@children` hash of the receiving object. Note that each of type of processor is only available on specific types of entities, which are **bolded** in the text below.
 
-**Workers for Text Processors**
+**Note on Default Workers**
 
-Also note that when called without any options, each of the text processing tasks will be done using the default worker. The default worker will be determined based on the format of the supplied file (for chunkers) or the language of the text (for segmenters, tokenizers and parsers). You can specify a non-default worker by passing it as a symbol to the method, e.g. `paragraph.segment :punkt`, `sentence.parse :enju`, `sentence.tokenize :stanford`, etc.
+When called without any options, a processing task will be done using the default worker. The default worker will be determined based on the format of the supplied file (for chunkers) or the language of the text (for segmenters, tokenizers and parsers). You can specify a non-default worker by passing it as a symbol to the method, e.g. `paragraph.segment :punkt`, `sentence.parse :enju`, `sentence.tokenize :stanford`, etc.
 
 ###Chunkers
 
-Chunkers split a **document** into its logical sections (a page or block) and zones (a title, paragraph or list). A section contains at least one zone, and usually contains a title along with one or more paragraphs and/or lists.
+Chunkers split a **document** or **section** into its logical subdivisions, which may include zones (titles, paragraphs, lists) and/or other sections (pages, blocks, lists).
 
 ```ruby
 d = document('doc.html').chunk
@@ -525,7 +516,7 @@ full stop before naively segmenting the text.</td><td>-</td></tr>
 
 ###Tokenizers
 
-Tokenizers split **groups** of words (**sentences**, **phrases** and **fragments**) into tokens.
+Tokenizers split a **group** of words (a **sentence**, **phrase** or **fragment**) into tokens.
 
 ```ruby
 s = sentence('An uninteresting sentence, yes it is.').tokenize
@@ -556,7 +547,7 @@ tokenizer' gem.</td><td>-</td></tr>
 
 ###Parsers
 
-Parsers parse a **groups** of words (**sentences**, **phrases** and **fragments**) into their syntactical tree.
+Parsers parse a **group** of words (a **sentence**, **phrase** or **fragment**) into its syntactical tree.
 
 ```ruby
 s = sentence('The prospect of an Asian arms race is genuinely frightening.').parse
@@ -577,24 +568,6 @@ sect.do(:chunk, :segment, :parse)
 
 ```
 
-**Non-Default Text Processors**
-
-As when calling the text processors directly, you can specify a non-default text processor to use when chaining them. The name of the text processor becomes a hash key, pointing to a value which represents the worker to use:
-
-```ruby
-sect.do(:chunk => :txt, :segment => :punkt, :parse => :stanford)
-```
-
-Note that you should not mix and match the "default worker" syntax with the "non-default worker" syntax, e.g.:
-```ruby
-sect.do(:chunk => :txt, :segment, :tokenize)  # INCORRECT!
-```
-
-Instead, to keep the default workers for a text processing task, use the `:default` worker:
-```ruby
-sect.do(:chunk => :txt, :segment => :default, :tokenize => :default)
-```
-
 ##Annotations
 
 Annotations are a type of metadata which can be grafted to a textual entity to help in further classification tasks. All annotators work destructively on the receiving object, and store their result in the `@features` hash of that object. Each annotator is available only on specific types of entities (it makes no sense to get the synonyms of a sentence, or the topics of a word). This section is split by entity type, and lists the annotations that are available on each particular type of entity. 
@@ -606,13 +579,13 @@ Note that in many of the following examples, transparent string-to-entity castin
 You can set your own arbitrary annotations on any entity by using `set`, check if an annotation is defined on an entity by using `has?`, and retrieve an annotation by using `get`:
 
 ```ruby
-w = Word('hello')
+w = word('hello')
 w.set  :topic, "conversation"
 w.has? :topic  # => true
 w.get  :topic  # => "conversation"
 ```
 
-###Non-Specific Annotations
+###Annotations Available on All Entities
 
 __Language__
 
@@ -740,6 +713,8 @@ __Ordinals & Cardinals__
 20.cardinal			# => "twenty"
 ```
 
+### Annotations Available on Groups
+
 __Named Entity Tags__
 
 The annotation `:name_tag` allows to retrieve person, location and time expressions in texts. 
@@ -748,10 +723,15 @@ The annotation `:name_tag` allows to retrieve person, location and time expressi
     p = paragraph "Obama and Sarkozy met on January 1st to investigate the possibility of a new rescue plan." +
         "President Sarkozy is to meet Merkel next Tuesday in Berlin."
 
-    p.do(:chunk, :segment, :tokenize, :name_tag)
+    p.apply(:chunk, :segment, :tokenize, :name_tag)
 ```
 
-## Annotations Available on Groups (Sentences, Phrases and Fragments)
+***Available Annotators***
+
+<table>
+<tr>
+<td>stanford</td><td>A Conditional Random Field sequence model, together with well-engineered features for Named Entity Recognition in English and German.</td></tr>
+</table>
 
 __Date and Time__
 
@@ -760,7 +740,7 @@ The annotation `:time` allows to retrieve natural language expressions describin
 ```ruby
     s = section  "A bad day for leaders\n2011-12-23 - Obama and Sarkozy announced that they will start meeting every Tuesday."
    
-    s.do(:chunk, :segment, :parse, :time)
+    s.apply(:chunk, :segment, :parse, :time)
 ```
 
 ***Available Annotators***
@@ -779,6 +759,8 @@ time parser.</td></tr>
 
 __TF*IDF__
 
+_Not considered stable. API may change._
+
 The annotation `:tf_idf` allows to get the TF*IDF score of a word within its parent collection.
 
 ```ruby
@@ -787,15 +769,17 @@ The annotation `:tf_idf` allows to get the TF*IDF score of a word within its par
     c.words[0].tf_idf
 ```
 
-### Annotations Available on documents, sections and Zones
+### Annotations Available on Documents, Sections and Zones
 
 __Keywords__
 
-The annotation `:keywords` allows to retrieve the keywords of a document, section or zone. Uses a naive TF*IDF approach, i.e. the relevant document/section/zone must 
+_Not considered stable. API may change._
+
+The annotation `:keywords` allows to retrieve the keywords of a document, section or zone. Uses a naive TF*IDF approach, i.e. the relevant document/section/zone must tokenized beforehand.
 
 ```ruby
     c = collection('economist')
-    c.do(:chunk, :segment, :tokenize, :keywords)
+    c.apply(:chunk, :segment, :tokenize, :keywords)
 ```
 
 __General Topic__
@@ -804,7 +788,7 @@ The annotation `:topic` allows to retrieve the general topic of a document, sect
 
 ```ruby
     s = paragraph 'Michigan, Ohio (Reuters) - Unfortunately, the RadioShack is closing.'
-    s.do(:segment, :tokenize, :topics)
+    s.apply(:segment, :tokenize, :topics)
 ```
 
 ### Annotations Available on collections
@@ -815,7 +799,7 @@ The annotation `:topic_words` allows you to retrieve clusters of topics within d
 
 ```ruby
     c = collection('economist')
-    c.do(:chunk, :segment, :tokenize)
+    c.apply(:chunk, :segment, :tokenize)
     puts c.topic_words(
       :lda,
       :num_topics => 10,
@@ -824,13 +808,13 @@ The annotation `:topic_words` allows you to retrieve clusters of topics within d
     ).inspect
 ```
 
-### Computers
+## Computers
 
 **About Computers**
 
 By contrast with processors and annotators, which modify the receiving object, computers perform operations that leave the receiving entity untouched. [Work in progress.]
 
-## Computers Available on All Entities
+### Computers Available on All Entities
 
 __Serializers__
 
@@ -838,14 +822,16 @@ Serializers allow to persist entities on disk or in a database.
 
 ```ruby
 d = document('index.html')
-d.serialize :format
+d.serialize :xml, file: 'test.xml'
 ```
 
-### Computers Available on collections
+Currently, XML, YAML and MongoDB serialization is supported.
+
+### Computers Available on Collections
 
 __Indexers__
 
-This builds a searchable index for a collection.
+The `index` computer builds a searchable index for a collection.
 
 ```ruby
 c = collection('folder')
@@ -854,7 +840,7 @@ c.index
 
 __Searchers__
 
-This allows to retrieve documents inside a collection by searching through the index.
+This `search` computer allows to retrieve documents inside a collection by searching through a previously built index (see above).
 
 ```ruby
 c.search(:q => 'some query').each do |doc|
@@ -864,7 +850,9 @@ end
 
 ## Support for Other Languages
 
-Current support for other languages is as follows, _in theory_ (most of these models are untested):
+By default, Treat considers any input to be in English. However, by changing the default language or turning language detection on (refer to the Configuration), plugins for other languages can be leveraged as well. Note that Treat's multilingual features are currently relatively limited; help is more than welcome!
+
+Current support for other languages is as follows:
 
 - Parsers: English, German, [French, Arabic, Chinese on the way].
 - Segmenters: most models available work for all Latin languages.
@@ -872,25 +860,28 @@ Current support for other languages is as follows, _in theory_ (most of these mo
 
 Note that the Penn Treebank tag set is used for English, the Stuttgart-Tübingen tag set for German, and the Paris7 tag set for French.
 
-By default, Treat considers any input to be in English. However, by changing the default language or turning language detection on (refer to the Configuration), plugins for other languages can be leveraged as well. Note that Treat's multilingual features are currently relatively limited; help is more than welcome!
-
-***Example: POS Tagging with Language Detection***
+***Example: German, English and French Parsing***
 
 ```ruby
-
 Treat.core.language.detect = true
 
-s1 = "I want to know God's thoughts; the rest are details - AE. "
-s2 = "Bienvenue au château! Mettez-vous tous bien à l'aise - SI."
-par = paragraph (s1 + s2)
+# Penn Tree Bank tags.
+sent = "This is an English sentence, prove it to me!"
+sent.apply(:parse).print_tree
 
-par.do :segment, :tag, :category
+# Stutgart-Tubingen tags.
+sent = "Wegen ihres Jahrestages bereiten wir unseren " +
+       "Eltern eine Exkursion nach München vor."
+sent.apply(:parse).print_tree
 
+# Paris7 tags.
+sent = "Une phrase en Français pour entourlouper les Anglais."
+sent.apply(:tokenize, :tag).print_tree
 ```
 
 ##Dynamically Extending Treat
 
-Extending Treat with your own processors, annotators or computers is extremely simple. You can dynamically define your own pluggable workers by adding them in the right group. Once this is done, the algorithm will be available on the right types of entities. For example, if you add a stemmer, it will be callable on words or strings representing words. If you add a tokenizer, it will be callable on any phrase/sentence or a string representing one.
+Extending Treat with your own processors, annotators or computers is extremely simple. You can dynamically define your own pluggable workers by adding them in the right group. Once this is done, the algorithm will be available on the right types of entities. Due to transparent string-to-entity casting, it will also be available on the "right type" of string.
 
 ***Stemmer Example***
 
