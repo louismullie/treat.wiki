@@ -839,7 +839,7 @@ The annotation `:name_tag` allows to retrieve person, location and time expressi
 
 <table>
 <tr>
-<td>stanford</td><td>A Conditional Random Field sequence model, together with well-engineered features for Named Entity Recognition in English and German.</td></tr>
+<td>stanford</td><td>A Conditional Random Field sequence model, together with well-engineered features for Named Entity Recognition in English and German.</td><td> Heeyoung Lee, Yves Peirsman, Angel Chang, Nathanael Chambers, Mihai Surdeanu, Dan Jurafsky. Stanford's Multi-Pass Sieve Coreference Resolution System at the CoNLL-2011 Shared Task. In Proceedings of the CoNLL-2011 Shared Task, 2011.</td></tr>
 </table>
 
 __Date and Time__
