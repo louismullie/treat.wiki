@@ -81,9 +81,14 @@ If language detection is turned on, the worker to perform the task is determined
 
 ```ruby
 Treat.core.language.detect = true
+
 sent = "Une phrase en Français pour entourlouper les Anglais."
-# Stanford French tagger will be used.
-sent.apply :tokenize, :tag
+sent.apply(:tokenize, :tag).print_tree
+
+sent = sentence "Wegen ihres Jahrestages bereiten wir unseren " +
+       "Eltern eine Exkursion nach München vor."
+
+sent.apply(:parse).print_tree
 ```
 
 **Iterating Entities**
