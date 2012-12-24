@@ -47,19 +47,11 @@ Or choose a specific language to spec as follows ("agnostic" is also valid):
 rake treat:spec[language]
 ```
 
-###Running the Benchmarks
+###Ruby Interpreter Compatibility
 
-You can run the benchmarks for all languages:
+The Treat core is pure Ruby and is tested on Ruby 1.9.2, 1.9.3 as well as JRuby 1.7.1. Previous versions of JRuby and Rubinius implementations are not tested, and may or may not work.
 
-```
-rake treat:benchmark
-```
-
-Or choose a specific language to benchmark as follows:
-
-```
-rake treat:benchmark[language]
-```
+The workers that use C extensions cannot be run on JRuby - these include `ferret`, `lda-ruby`, `rb-libsvm`, `ruby-fann`, `linkparser`, `tf-idf-similarity`, `rbtagger` and `ruby-stemmer`.
 
 ###Installing Binaries
 
