@@ -575,6 +575,8 @@ Segmenters split a **zone** of text (a **title** or a **paragraph**) into senten
 p = paragraph('A walk in the park. A trip on a boat.').segment
 ```
 
+[![Segmentation Example](http://www.louismullie.com/treat/examples/segment.png)](http://www.louismullie.com/treat/examples/segment.pdf)
+
 ***Available Processors***
 <table>
 <tr><td><b>Name</b></td><td><b>Description</b></td><td><b>Reference</b></td></tr>
@@ -623,6 +625,8 @@ Tokenizers split a **group** of words (a **sentence**, **phrase** or **fragment*
 s = sentence('An uninteresting sentence, yes it is.').tokenize
 ```
 
+[![Tokenization Example](http://www.louismullie.com/treat/examples/tokenize.png)](http://www.louismullie.com/treat/examples/tokenize.pdf)
+
 ***Available Processors***
 <table>
 <tr><td><b>Name</b></td><td><b>Description</b></td><td><b>Reference</b></td></tr>
@@ -654,6 +658,8 @@ Parsers parse a **group** of words (a **sentence**, **phrase** or **fragment**) 
 s = sentence('The prospect of an Asian arms race is genuinely frightening.').parse
 ```
 
+[![Parsing Example](http://www.louismullie.com/treat/examples/parse.png)](http://www.louismullie.com/treat/examples/parse.pdf)
+
 ###Chains
 
 You can chain any number of processors using `do`. This allows rapid splitting of any textual entity down to the desired granularity. The tree of the receiver will be recursively searched for entities to which each of the supplied processors can be applied.
@@ -668,6 +674,8 @@ sect = section  "A walk in the park\n"+
 sect.do(:chunk, :segment, :parse)
 
 ```
+
+[![Chaining Example](http://www.louismullie.com/treat/examples/chain.png)](http://www.louismullie.com/treat/examples/chain.pdf)
 
 ##Annotations
 
