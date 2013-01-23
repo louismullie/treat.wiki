@@ -671,7 +671,7 @@ sect = section  "A walk in the park\n"+
 'the possibility of a new rescue plan. The French ' +
 'president Sarkozy is to meet Merkel next Tuesday.'
 
-sect.do(:chunk, :segment, :parse)
+sect.do(:chunk, :segment, :tokenize, :parse)
 
 ```
 
@@ -849,7 +849,7 @@ The annotation `:time` allows to retrieve natural language expressions describin
 ```ruby
     s = section  "A bad day for leaders\n2011-12-23 - Obama and Sarkozy announced that they will start meeting every Tuesday."
    
-    s.apply(:chunk, :segment, :parse, :time)
+    s.apply(:chunk, :segment, :tokenize, :parse, :time)
 ```
 
 ***Available Annotators***
@@ -976,12 +976,12 @@ Treat.core.language.detect = true
 
 # Penn Tree Bank tags.
 sent = "This is an English sentence, prove it to me!"
-sent.apply(:parse).print_tree
+sent.apply(:tokenize, :parse).print_tree
 
 # Stutgart-Tubingen tags.
 sent = "Wegen ihres Jahrestages bereiten wir unseren " +
        "Eltern eine Exkursion nach München vor."
-sent.apply(:parse).print_tree
+sent.apply(:tokenize, :parse).print_tree
 
 # Paris7 tags.
 sent = "Une phrase en Français pour entourlouper les Anglais."
