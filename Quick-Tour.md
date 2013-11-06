@@ -6,7 +6,7 @@ Treat is built around a tree structure that represents a wide variety of structu
 c = collection './folder'
 ```
 
-Documents can be created from [various formats](https://github.com/louismullie/treat/tree/master/lib/treat/workers/formatters/readers). The .txt format is supported natively, but HTML, DOC, PDF are also supported with the proper [binaries] (https://github.com/louismullie/treat/wiki/Installation).
+Documents can be created from [various formats](https://github.com/louismullie/treat/tree/master/lib/treat/workers/formatters/readers). The .txt format is supported natively, but HTML, DOC, PDF are also supported with the proper [binaries] (https://github.com/louismullie/treat/wiki/Manual#installing-binaries).
 
 ```ruby
 d = document 'text.txt'
