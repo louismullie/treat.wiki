@@ -82,7 +82,7 @@ If language detection is turned on, the worker to perform the task is determined
 sent = "This is an English sentence, prove it to me!"
 sent.apply(:parse).print_tree
 
-# Stutgart-Tubingen tags.
+# Stuttgart-Tübingen tags.
 sent = "Wegen ihres Jahrestages bereiten wir unseren " +
        "Eltern eine Exkursion nach München vor."
 sent.apply(:parse).print_tree
