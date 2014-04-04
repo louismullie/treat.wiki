@@ -5,10 +5,10 @@ Here is a list of ideas for contributing to the project.
 _In no particular order._
 
   - Link Parser - "The Link Grammar Parser is a syntactic parser of English, based on link grammar." (http://www.link.cs.cmu.edu/link/api/index.html)
-  - YOMU - "A library for extracting text and metadata from files and documents using the Apache Tika content analysis toolkit." (https://github.com/Erol/yomu).
+  - ~~YOMU - "A library for extracting text and metadata from files and documents using the Apache Tika content analysis toolkit." (https://github.com/Erol/yomu).~~
   - JAWS - "Java API for Wordnet Searching" (http://lyle.smu.edu/~tspell/jaws/index.html) or YAWNI - "Yawni is a pure Java object-oriented interface to the WordNet database of lexical relationships." (http://yawni.sourceforge.net/wiki/index.php).
   - Wapiti - "Fast conditional random fields (CRFs) for Ruby" - (https://github.com/inukshuk/wapiti-ruby).
-  - OpenNLP - "The Apache OpenNLP library is a machine learning based toolkit for the processing of natural language text. "(http://incubator.apache.org/opennlp/).
+  - ~~OpenNLP - "The Apache OpenNLP library is a machine learning based toolkit for the processing of natural language text. "(http://incubator.apache.org/opennlp/).~~
   - Spidr gem - "Spidr is a versatile Ruby web spidering library that can spider a site, multiple domains, certain links or infinitely." (http://spidr.rubyforge.org/).
   - Ariel - "Ariel is a Ruby library that allows you to extract information from semi-structured documents (such as websites)." (http://ariel.rubyforge.org/).
   - BoilerPipe - Readability-like HTML boilerplate removal (http://code.google.com/p/boilerpipe/).
