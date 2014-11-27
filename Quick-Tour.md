@@ -83,12 +83,12 @@ sent = sentence "This is an English sentence, prove it to me!"
 sent.apply(:parse).print_tree
 
 # Stuttgart-Tübingen tags.
-sent = "Wegen ihres Jahrestages bereiten wir unseren " +
-       "Eltern eine Exkursion nach München vor."
+sent = sentence "Wegen ihres Jahrestages bereiten wir unseren " +
+                "Eltern eine Exkursion nach München vor."
 sent.apply(:parse).print_tree
 
 # Paris7 tags.
-sent = "Une phrase en Français pour entourlouper les Anglais."
+sent = sentence "Une phrase en Français pour entourlouper les Anglais."
 sent.apply(:tokenize, :tag).print_tree
 ```
 
