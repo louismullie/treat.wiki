@@ -758,7 +758,7 @@ __Part of Speech Tags__
 
 ```ruby
 'running'.tag			# => "VBG"
-'running'.category              # => "noun"
+'running'.category              # => "verb"
 'inflection'.tag		# => "NN"
 'inflection'.category		# => "noun"
 ```
