@@ -79,7 +79,7 @@ If language detection is turned on, the worker to perform the task is determined
 
 ```ruby
 # Penn Tree Bank tags.
-sent = "This is an English sentence, prove it to me!"
+sent = sentence "This is an English sentence, prove it to me!"
 sent.apply(:parse).print_tree
 
 # Stuttgart-Tübingen tags.
