@@ -36,9 +36,9 @@
 * [Support for Other Languages](Manual#support-for-other-languages)
 * [Dynamically Extending Treat](Manual#dynamically-extending-treat)
 
-##Installation
+## Installation
 
-###Installing Treat Core
+### Installing Treat Core
 
 You can install Treat as a gem:
 
@@ -52,7 +52,7 @@ Or clone the git repo:
 git clone git@github.com:louismullie/treat.git
 ```
 
-###Getting Language Packages
+### Getting Language Packages
 
 A language package is a set of dependencies that Treat uses for a given language. This can include gems, JAR files and training models. 
 
@@ -71,7 +71,7 @@ rake treat:install[english]
 
 If no language is specified, English will be assumed.
 
-###Running the Specs
+### Running the Specs
 
 You can run all the core spec tests:
 
@@ -85,13 +85,13 @@ Or choose a specific language to spec as follows ("agnostic" is also valid):
 rake treat:spec[language]
 ```
 
-###Ruby Interpreter Compatibility
+### Ruby Interpreter Compatibility
 
 The Treat core is pure Ruby and is tested on Ruby 1.9.2, 1.9.3 as well as JRuby 1.7.1. Previous versions of JRuby and Rubinius implementations are not tested, and may or may not work.
 
 The workers that use C extensions cannot be run on JRuby - these include `ferret`, `lda-ruby`, `rb-libsvm`, `ruby-fann`, `linkparser`, `tf-idf-similarity`, `rbtagger` and `ruby-stemmer`.
 
-###Installing Binaries
+### Installing Binaries
 
 You may want to install some of the following libraries and make the binary files available in your path. This is only necessary if you plan on using the feature supplied by the relevant binary.
 
@@ -109,9 +109,9 @@ Alternatively you can use `brew` to install all but the `ocropus` library, e.g.:
 
     brew install poppler antiword graphviz
 
-##Manual Installation
+## Manual Installation
 
-###Download JARs and Models 
+### Download JARs and Models 
 
 Any necessary JARs and model files will be downloaded when installing a language package (see above). The next section explains how to download them manually.
 
@@ -137,14 +137,14 @@ You can download a general topic classification model trained on a corpus of Reu
 
 Place all the model files under `/models/reuters/`.
 
-##Configuration
+## Configuration
 
-###Encoding
+### Encoding
 
 Ruby 1.9 does not parse files with non-ASCII characters unless you specify the encoding. 
 You can do so by adding a Ruby comment at the very top of the file, with the appropriate encoding, e.g.: `# encoding: utf-8`
 
-###Verbosity
+### Verbosity
 
 <table>
     <tr>
@@ -164,7 +164,7 @@ You can do so by adding a Ruby comment at the very top of the file, with the app
     </tr>
 </table>
 
-###Languages
+### Languages
 
 <table>
     <tr>
@@ -189,7 +189,7 @@ You can do so by adding a Ruby comment at the very top of the file, with the app
     </tr>
 </table>
 
-###Paths
+### Paths
 
 <table>
     <tr>
@@ -373,7 +373,7 @@ Consider the following examples to further illustrate how casting works.
 </tr>
 </table>
 
-###DSL Reference
+### DSL Reference
 
 **Creating Entities from Strings**
 
@@ -587,7 +587,7 @@ sentence.serialize :yaml, file: 'test.yml'
 </tr>
 </table>
 
-##Text Processing
+## Text Processing
 
 **About Text Processors**
 
@@ -597,7 +597,7 @@ The first step once a textual entity has been created is usually to split it int
 
 When called without any options, a processing task will be done using the default worker. The default worker will be determined based on the format of the supplied file (for chunkers) or the language of the text (for segmenters, tokenizers and parsers). You can specify a non-default worker by passing it as a symbol to the method, e.g. `paragraph.segment :punkt`, `sentence.parse :enju`, `sentence.tokenize :stanford`, etc.
 
-###Chunkers
+### Chunkers
 
 Chunkers split a **document** or **section** into its logical subdivisions, which may include zones (titles, paragraphs, lists) and/or other sections (pages, blocks, lists).
 
@@ -605,7 +605,7 @@ Chunkers split a **document** or **section** into its logical subdivisions, whic
 d = document('doc.html').chunk
 ```
 
-###Segmenters
+### Segmenters
 
 Segmenters split a **zone** of text (a **title** or a **paragraph**) into sentences.
 
@@ -688,7 +688,7 @@ tokenizer' gem.</td><td>-</td></tr>
 <td>punkt</td><td>Tokenization script from the 'punkt-segmenter' Ruby gem.</td><td>-</td></tr>
 </table>
 
-###Parsers
+### Parsers
 
 Parsers parse a **group** of words (a **sentence**, **phrase** or **fragment**) into its syntactical tree.
 
@@ -698,7 +698,7 @@ s = sentence('The prospect of an Asian arms race is genuinely frightening.').par
 
 [![Parsing Example](http://www.louismullie.com/treat/examples/parse.png)](http://www.louismullie.com/treat/examples/parse.pdf)
 
-###Chains
+### Chains
 
 You can chain any number of processors using `do`. This allows rapid splitting of any textual entity down to the desired granularity. The tree of the receiver will be recursively searched for entities to which each of the supplied processors can be applied.
 
@@ -715,13 +715,13 @@ sect.do(:chunk, :segment, :tokenize, :parse)
 
 [![Chaining Example](http://www.louismullie.com/treat/examples/chain.png)](http://www.louismullie.com/treat/examples/chain.pdf)
 
-##Annotations
+## Annotations
 
 Annotations are a type of metadata which can be grafted to a textual entity to help in further classification tasks. All annotators work destructively on the receiving object, and store their result in the `@features` hash of that object. Each annotator is available only on specific types of entities (it makes no sense to get the synonyms of a sentence, or the topics of a word). This section is split by entity type, and lists the annotations that are available on each particular type of entity. 
 
 Note that in many of the following examples, transparent string-to-entity casting is used. Refer to the relevant section above for more information.
 
-###Manual Annotations
+### Manual Annotations
 
 You can set your own arbitrary annotations on any entity by using `set`, check if an annotation is defined on an entity by using `has?`, and retrieve an annotation by using `get`:
 
@@ -732,7 +732,7 @@ w.has? :topic  # => true
 w.get  :topic  # => "conversation"
 ```
 
-###Annotations Available on All Entities
+### Annotations Available on All Entities
 
 __Language__
 
@@ -752,7 +752,7 @@ The "language" annotation is available on all types of entities. Note that `Trea
     puts d.language    # => :german
 ```
 
-###Annotations Available on Words
+### Annotations Available on Words
 
 __Part of Speech Tags__
 
@@ -1026,7 +1026,7 @@ sent = "Une phrase en Français pour entourlouper les Anglais."
 sent.apply(:tokenize, :tag).print_tree
 ```
 
-##Dynamically Extending Treat
+## Dynamically Extending Treat
 
 Extending Treat with your own processors, annotators or computers is extremely simple. You can dynamically define your own pluggable workers by adding them in the right group. Once this is done, the algorithm will be available on the right types of entities. Due to transparent string-to-entity casting, it will also be available on the "right type" of string.
 
