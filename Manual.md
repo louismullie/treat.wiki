@@ -655,7 +655,7 @@ sentence enders. The idea is to remove all cases of
 full stop before naively segmenting the text.</td><td>-</td></tr>
 </table>
 
-###Tokenizers
+### Tokenizers
 
 Tokenizers split a **group** of words (a **sentence**, **phrase** or **fragment**) into tokens.
 
